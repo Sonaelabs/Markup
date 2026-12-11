@@ -2,23 +2,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "markup",
+	name: "markup",
 
 	platforms: [
 		.macOS(.v26),
 	],
 
-    products: [
-        .library(name: "Markup", targets: ["Markup"]),
+	products: [
+		.library(name: "Markup", targets: ["Markup"]),
 
 		.library(name: "HTML", targets: ["HTML"]),
 		.library(name: "HTMX", targets: ["HTMX"]),
 
 		.library(name: "SVG", targets: ["SVG"]),
-    ],
+	],
 
 	targets: [
-        .target(name: "Markup"),
+		.target(name: "Markup"),
 
 		.target(
 			name: "HTML",
@@ -41,9 +41,9 @@ let package = Package(
 		),
 
 		.testTarget(
-            name: "HTMLTests",
-            dependencies: ["HTML"],
-        ),
+			name: "HTMLTests",
+			dependencies: ["HTML"],
+		),
 
 		.testTarget(
 			name: "HTMXTests",
@@ -54,5 +54,5 @@ let package = Package(
 			name: "SVGTests",
 			dependencies: ["SVG"],
 		),
-    ],
+	],
 )

@@ -6,7 +6,7 @@
 public import Markup
 
 /// A buffer that rendered HTML can be written into.
-public  protocol HTMLBuffer {
+public protocol HTMLBuffer {
 
 	/// Appends a single byte to the buffer.
 	mutating func append(_ byte: UInt8)
