@@ -123,7 +123,7 @@ extension Attribute where Tag: HTML.Tag {
 	}
 
 	/// Specifies the language of the content in an HTML element.
-	@inlinable public static func lang(_ value: consuming Language) -> Self {
+	@inlinable public static func lang(_ value: consuming String) -> Self {
 		.init(name: "lang", value: value)
 	}
 
@@ -440,7 +440,7 @@ extension HTML.Link: HTML.Trait.Hreflang {}
 extension Attribute where Tag: HTML.Trait.Hreflang {
 
 	/// Specifies the language of the linked document.
-	@inlinable public static func hrefLang(_ language: consuming Language) -> Self {
+	@inlinable public static func hrefLang(_ language: consuming String) -> Self {
 		.init(name: "hreflang", value: language)
 	}
 }
