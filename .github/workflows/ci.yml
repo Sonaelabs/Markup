@@ -32,6 +32,10 @@ jobs:
       - name: Test
         run: swift test --skip-build
 
+      # Most of Markup is @inlinable generic code, which the optimizer treats differently.
+      - name: Build (release)
+        run: swift build -c release
+
   notify:
     name: Notify Slack
     needs: [unit]
