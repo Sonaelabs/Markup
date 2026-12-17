@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Build & unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    # Keep in sync with SWIFT_VERSION and UBUNTU_RELEASE in the Applications Dockerfile.
+    container: swift:6.4.4-noble
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        run: swift test --skip-build
+
+      - name: Notify Slack on failure
+        if: failure() && github.ref == 'refs/heads/main'
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_CI_WEBHOOK }}
+          webhook-type: incoming-webhook
+          payload: |
+            text: "${{ github.event.repository.name }}: build or tests failed on ${{ github.ref_name }}"
+            blocks:
+              - type: section
+                text:
+                  type: mrkdwn
+                  text: "❌ *${{ github.event.repository.name }}*: build or tests failed on *${{ github.ref_name }}*"
+              - type: section
+                text:
+                  type: mrkdwn
+                  text: "*Commit* <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|`${{ github.sha }}`>\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View logs>"
