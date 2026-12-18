@@ -10,49 +10,54 @@ let package = Package(
 
 	products: [
 		.library(name: "Markup", targets: ["Markup"]),
-
+		.library(name: "Localization", targets: ["Localization"]),
 		.library(name: "HTML", targets: ["HTML"]),
 		.library(name: "HTMX", targets: ["HTMX"]),
-
 		.library(name: "SVG", targets: ["SVG"]),
 	],
 
 	targets: [
 		.target(name: "Markup"),
 
-		.target(
-			name: "HTML",
-			dependencies: ["Markup"]
-		),
+		.target(name: "Localization", dependencies: [
+			.target(name: "Markup"),
+		]),
 
-		.target(
-			name: "HTMX",
-			dependencies: ["HTML"]
-		),
+		.target(name: "HTML", dependencies: [
+			.target(name: "Markup"),
+		]),
 
-		.target(
-			name: "SVG",
-			dependencies: ["Markup", "HTML"]
-		),
+		.target(name: "HTMX", dependencies: [
+			.target(name: "HTML"),
+		]),
 
-		.testTarget(
-			name: "MarkupTests",
-			dependencies: ["Markup"],
-		),
+		.target(name: "SVG", dependencies: [
+			.target(name: "Markup"),
+			.target(name: "HTML"),
+		]),
 
-		.testTarget(
-			name: "HTMLTests",
-			dependencies: ["HTML"],
-		),
+		// MARK: - Test Targets
 
-		.testTarget(
-			name: "HTMXTests",
-			dependencies: ["HTMX"],
-		),
+		.testTarget(name: "MarkupTests", dependencies: [
+			.byName(name: "Markup")
+		]),
 
-		.testTarget(
-			name: "SVGTests",
-			dependencies: ["SVG"],
-		),
+		.testTarget(name: "LocalizationTests", dependencies: [
+			.byName(name: "Localization"),
+		], resources: [
+			.copy("Resources"),
+		]),
+
+		.testTarget(name: "HTMLTests", dependencies: [
+			.byName(name: "HTML"),
+		]),
+
+		.testTarget(name: "HTMXTests", dependencies: [
+			.byName(name: "HTMX"),
+		]),
+
+		.testTarget(name: "SVGTests", dependencies: [
+			.byName(name: "SVG"),
+		]),
 	],
 )
