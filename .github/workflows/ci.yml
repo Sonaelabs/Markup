@@ -58,7 +58,7 @@ jobs:
 
           if [ "$RESULT" != "success" ]; then
             echo "color=#D1242F" >> "$GITHUB_OUTPUT"
-            echo "headline=build or tests failed on *main*" >> "$GITHUB_OUTPUT"
+            echo "status=failed" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -68,7 +68,7 @@ jobs:
 
           if [ "$previous" = "failure" ]; then
             echo "color=#1A7F37" >> "$GITHUB_OUTPUT"
-            echo "headline=*main* is passing again" >> "$GITHUB_OUTPUT"
+            echo "status=passed" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Post to Slack
@@ -79,11 +79,11 @@ jobs:
           webhook-type: incoming-webhook
           # Slack shows named colors such as "danger" as gray here, so use hex values.
           payload: |
-            text: "*${{ github.event.repository.name }}*: ${{ steps.message.outputs.headline }}"
             attachments:
               - color: "${{ steps.message.outputs.color }}"
+                fallback: "${{ github.event.repository.name }} ${{ steps.message.outputs.status }} on ${{ github.ref_name }}."
                 blocks:
                   - type: section
                     text:
                       type: mrkdwn
-                      text: "*Commit* <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|`${{ steps.message.outputs.sha }}`>\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View logs>"
+                      text: "*${{ github.event.repository.name }}* ${{ steps.message.outputs.status }} on *${{ github.ref_name }}*.\n*Commit* <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|`${{ steps.message.outputs.sha }}`>\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View logs>"
