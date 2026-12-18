@@ -85,6 +85,46 @@ struct AttributeRenderingTests {
 		expect(p(.id("foo").when(true), .title("bar"), .hidden.when(false)) {}, #"<p id="foo" title="bar"></p>"#)
 	}
 
+	@Test func renderClassVariants() {
+		expect(p(.class("foo bar")) {}, #"<p class="foo bar"></p>"#)
+		expect(p(.class(["foo", "bar"])) {}, #"<p class="foo bar"></p>"#)
+		expect(p(.class([String]())) {}, #"<p class=""></p>"#)
+		expect(p(.class("foo", "bar", "baz")) {}, #"<p class="foo bar baz"></p>"#)
+	}
+
+	@Test func renderSlot() {
+		expect(p(.slot("header")) {}, #"<p slot="header"></p>"#)
+	}
+
+	@Test func renderOptionalSpellcheck() {
+		let enabled: Bool? = true
+		let disabled: Bool? = false
+		let unset: Bool? = nil
+
+		expect(p(.spellcheck(enabled)) {}, #"<p spellcheck="true"></p>"#)
+		expect(p(.spellcheck(disabled)) {}, #"<p spellcheck="false"></p>"#)
+		expect(p(.spellcheck(unset)) {}, "<p></p>")
+	}
+
+	@Test func renderAppendedIdentifier() {
+		let base: Identifier = "field"
+
+		expect(p(.id(base.appending("error"))) {}, #"<p id="field-error"></p>"#)
+	}
+
+	@Test func renderEdgeCaseGlobalValues() {
+		expect(p(.accessKey("ß")) {}, #"<p accesskey="ß"></p>"#)
+		expect(p(.tabIndex(-1)) {}, #"<p tabindex="-1"></p>"#)
+		expect(p(.tabIndex(0)) {}, #"<p tabindex="0"></p>"#)
+		expect(p(.title("")) {}, #"<p title=""></p>"#)
+		expect(p(.data("json", value: #"{"a":1}"#)) {}, #"<p data-json="{&quot;a&quot;:1}"></p>"#)
+		expect(p(.data("multi-part", value: "")) {}, #"<p data-multi-part=""></p>"#)
+	}
+
+	@Test func renderGlobalAttributesOnVoidElement() {
+		expect(img(.id("logo"), .class("brand"), .hidden), #"<img id="logo" class="brand" hidden>"#)
+	}
+
 	private func expect(_ html: some HTML.Node & Node , _ result: String, sourceLocation: SourceLocation = #_sourceLocation) {
 		#expect(html.write() == result, sourceLocation: sourceLocation)
 	}
