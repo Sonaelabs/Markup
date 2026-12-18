@@ -52,9 +52,9 @@ struct AttributeRenderingTests {
 		expect(p(.inputMode(.email)) {}, #"<p inputmode="email"></p>"#)
 		expect(p(.inputMode(.url)) {}, #"<p inputmode="url"></p>"#)
 
-		expect(p(.lang(.germanDE)) {}, #"<p lang="de-DE"></p>"#)
-		expect(p(.lang(.englishAU)) {}, #"<p lang="en-AU"></p>"#)
-		expect(p(.lang(.japanese)) {}, #"<p lang="ja"></p>"#)
+		expect(p(.lang("de-DE")) {}, #"<p lang="de-DE"></p>"#)
+		expect(p(.lang("en-AU")) {}, #"<p lang="en-AU"></p>"#)
+		expect(p(.lang("ja")) {}, #"<p lang="ja"></p>"#)
 
 		expect(p(.popover(.auto)) {}, #"<p popover="auto"></p>"#)
 		expect(p(.popover(.hint)) {}, #"<p popover="hint"></p>"#)
