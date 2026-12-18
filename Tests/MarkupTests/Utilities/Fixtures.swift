@@ -30,4 +30,21 @@ enum Fixtures {
 	static var text: Text {
 		.init("test")
 	}
+
+	/// `<bar></bar>`
+	static var singleElement: some Node {
+		bar {}
+	}
+
+	/// `<foo><bar></bar></foo>`
+	static var nestedElement: some Node {
+		foo {
+			bar {}
+		}
+	}
+
+	/// `<baz>`
+	static var voidElement: some Node {
+		baz()
+	}
 }
