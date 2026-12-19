@@ -93,6 +93,11 @@ extension Attribute.hx {
 	@inlinable public static func confirm(_ message: consuming String) -> Attribute<Tag> {
 		.init(name: "hx-confirm", value: message)
 	}
+
+	/// Creates a localized `hx-confirm` attribute.
+	@inlinable public static func confirm(localized message: consuming LocalizedText) -> Attribute<Tag> {
+		.init(name: "hx-confirm", value: message)
+	}
 }
 
 // MARK: - Data
