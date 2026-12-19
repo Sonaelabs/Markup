@@ -4,7 +4,7 @@
 //
 
 /// A node representing text.
-public struct Text: Node, Sendable {
+public struct Text: Node, Hashable, Sendable {
 
 	/// The text content of the node.
 	@usableFromInline let content: String
