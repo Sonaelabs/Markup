@@ -16,6 +16,7 @@ public struct Number: RawRepresentable, Sendable {
 
 extension Number: ExpressibleByFloatLiteral {
 
+	/// Creates an instance using a float literal.
 	@inlinable public init(floatLiteral value: Double) {
 		self.init(rawValue: .init(value))
 	}
@@ -25,6 +26,7 @@ extension Number: ExpressibleByFloatLiteral {
 
 extension Number: ExpressibleByIntegerLiteral {
 
+	/// Creates an instance using an integer literal.
 	@inlinable public init(integerLiteral value: Int) {
 		self.init(rawValue: .init(value))
 	}
@@ -33,7 +35,8 @@ extension Number: ExpressibleByIntegerLiteral {
 // MARK: -
 
 extension Number: ExpressibleByStringLiteral {
-	
+
+	/// Creates an instance using a string literal.
 	@inlinable public init(stringLiteral value: String) {
 		self.init(rawValue: value)
 	}
