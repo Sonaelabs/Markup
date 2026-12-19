@@ -20,13 +20,17 @@ public protocol HTMLBuffer {
 /// A `Renderer` that accumulates HTML into an in-memory byte buffer.
 public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
+	/// The localization provider.
+	@usableFromInline let localizations: any LocalizationProvider?
+
 	/// The buffer holding the rendered bytes.
 	@usableFromInline var buffer: Buffer
 
 	/// Creates an HTML renderer reserving the given buffer capacity.
 	///
 	/// - Parameter buffer: The buffer that rendered HTML will be written into.
-	@inlinable public init(using buffer: consuming Buffer) {
+	@inlinable public init(using buffer: consuming Buffer, localizations provider: any LocalizationProvider? = nil) {
+		self.localizations = provider
 		self.buffer = buffer
 	}
 
@@ -49,6 +53,18 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 	/// Renders an HTML text string.
 	@inlinable public mutating func append(text: consuming String) {
 		buffer.appendEscapedText(text)
+	}
+
+	/// Renders a localized HTML text string.
+	@inlinable public mutating func append(localized text: consuming LocalizedText) {
+		guard let localizations else {
+			assertionFailure("No localization provider for key '\(text.key)'")
+			append(text: text.key)
+			return
+		}
+
+		let localized = localizations.resolve(text)
+		append(text: localized)
 	}
 
 	/// Renders an HTML element's starting tag and attributes.

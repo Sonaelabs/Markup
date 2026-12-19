@@ -26,6 +26,8 @@ extension Empty: HTML.Node {}
 extension Raw: HTML.Node {}
 extension Text: HTML.Node {}
 
+extension LocalizedText: HTML.Node {}
+
 // MARK: - Main Root
 
 extension HTML: HTML.Tag { public static let name: StaticString = "html" }
