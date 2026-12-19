@@ -35,7 +35,7 @@ struct AttributeTests {
 		let test = FooAttribute(name: "hidden")
 
 		#expect(test.name == "hidden")
-		#expect(test.value == nil)
+		#expect(test.value == .empty)
 	}
 
 	@Test func initWithRawValue() async throws {

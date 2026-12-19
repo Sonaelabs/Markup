@@ -212,11 +212,11 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-history-elt`() {
-		expect(.hx.historyElt(), "hx-history-elt", nil)
+		expect(.hx.historyElt(), "hx-history-elt", .empty)
 	}
 
 	@Test func `hx-ignore`() {
-		expect(.hx.ignore(), "hx-ignore", nil)
+		expect(.hx.ignore(), "hx-ignore", .empty)
 	}
 
 	@Test func `hx-boost`() {
@@ -251,7 +251,7 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-preserve`() {
-		expect(.hx.preserve(), "hx-preserve", nil)
+		expect(.hx.preserve(), "hx-preserve", .empty)
 	}
 }
 
@@ -273,7 +273,7 @@ extension HTMXTests {
 
 extension HTMXTests {
 
-	private func expect(_ attribute: Attribute<HTML.Div>, _ name: String, _ value: String?, sourceLocation: SourceLocation = #_sourceLocation) {
+	private func expect(_ attribute: Attribute<HTML.Div>, _ name: String, _ value: Attribute<HTML.Div>.Value, sourceLocation: SourceLocation = #_sourceLocation) {
 		#expect(attribute.name == name, sourceLocation: sourceLocation)
 		#expect(attribute.value == value, sourceLocation: sourceLocation)
 	}

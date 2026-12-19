@@ -59,13 +59,7 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
 	/// Renders a localized HTML text string.
 	@inlinable public mutating func append(localized text: consuming LocalizedText) {
-		guard let localizations else {
-			assertionFailure("No localization provider for key '\(text.key)'")
-			append(text: text.key)
-			return
-		}
-
-		let localized = localizations.resolve(text)
+		let localized = resolve(text)
 		append(text: localized)
 	}
 
@@ -81,11 +75,19 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 			buffer.append(32) // space
 			append(raw: attribute.name)
 
-			if let value = attribute.value {
-				buffer.append(61) // =
-				buffer.append(34) // "
-				buffer.appendEscapedAttribute(value)
-				buffer.append(34) // "
+			switch attribute.value {
+				case .empty: break
+				case .localized(let text):
+					let value = resolve(text)
+					buffer.append(61) // =
+					buffer.append(34) // "
+					buffer.appendEscapedAttribute(value)
+					buffer.append(34) // "
+				case .text(let value):
+					buffer.append(61) // =
+					buffer.append(34) // "
+					buffer.appendEscapedAttribute(value)
+					buffer.append(34) // "
 			}
 		}
 
@@ -115,6 +117,21 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 	/// - Returns: The buffered bytes without copying.
 	@inlinable public consuming func finish() -> Buffer {
 		buffer
+	}
+}
+
+// MARK: -
+
+extension HTMLRenderer {
+
+	/// Resolves localized text through the provider, or falls back to its key without one.
+	@usableFromInline func resolve(_ text: consuming LocalizedText) -> String {
+		guard let localizations else {
+			assertionFailure("No localization provider for key '\(text.key)'")
+			return text.key
+		}
+
+		return localizations.resolve(text)
 	}
 }
 

@@ -35,7 +35,7 @@ struct RecordingRenderer: Renderer {
 	}
 
 	mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {
-		let recordedAttributes = attributes.map { RecordedAttribute($0.name, $0.value) }
+		let recordedAttributes = attributes.map { RecordedAttribute($0.name, .init($0.value)) }
 		let recordedTerminator = terminator.map(\.description)
 		events.append(.start(tag.name.description, attributes: recordedAttributes, terminator: recordedTerminator))
 	}
@@ -49,10 +49,30 @@ struct RecordingRenderer: Renderer {
 
 /// An attribute as received by `RecordingRenderer`, independent of its tag.
 struct RecordedAttribute: Equatable {
-	let name: String
-	let value: String?
 
-	init(_ name: String, _ value: String? = nil) {
+	/// A tag-independent copy of `Attribute.Value`.
+	enum Value: Equatable, ExpressibleByStringLiteral {
+		case empty
+		case text(String)
+		case localized(LocalizedText)
+
+		init(stringLiteral value: String) {
+			self = .text(value)
+		}
+
+		init<Tag>(_ value: Attribute<Tag>.Value) {
+			switch value {
+				case .empty: self = .empty
+				case .text(let text): self = .text(text)
+				case .localized(let text): self = .localized(text)
+			}
+		}
+	}
+
+	let name: String
+	let value: Value
+
+	init(_ name: String, _ value: Value = .empty) {
 		self.name = name
 		self.value = value
 	}

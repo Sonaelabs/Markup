@@ -6,22 +6,51 @@
 /// A structure representing an attribute in a markup document.
 public struct Attribute<Tag>: Equatable, Sendable {
 
+	/// The value of an attribute.
+	public enum Value: Hashable, Sendable {
+
+		/// An empty value.
+		case empty
+
+		/// A localized text value.
+		case localized(LocalizedText)
+
+		/// A string value.
+		case text(String)
+	}
+
 	/// The name of the attribute.
 	public let name: String
 
 	/// The value of the attribute.
-	public let value: String?
+	public let value: Value
 
 	/// Creates an attribute with a name and a value.
 	@inlinable public init(name: consuming String, value: consuming String) {
+		self.value = .text(value)
 		self.name = name
-		self.value = value
+	}
+
+	/// Creates an attribute with a name and a localized value.
+	@inlinable public init(name: consuming String, value: consuming LocalizedText) {
+		self.value = .localized(value)
+		self.name = name
 	}
 
 	/// Creates an attribute with a name and no value.
 	@inlinable public init(name: consuming String) {
+		self.value = .empty
 		self.name = name
-		self.value = nil
+	}
+}
+
+// MARK: -
+
+extension Attribute.Value: ExpressibleByStringLiteral {
+
+	/// Creates a text value from a string literal.
+	@inlinable public init(stringLiteral value: String) {
+		self = .text(value)
 	}
 }
 

@@ -106,6 +106,11 @@ extension Attribute.aria {
 		.init(name: "aria-label", value: label)
 	}
 
+	/// Creates a localized `aria-label` attribute.
+	@inlinable public static func label(_ label: consuming LocalizedText) -> Attribute<Tag> {
+		.init(name: "aria-label", value: label)
+	}
+
 	/// Creates an `aria-labelledby` attribute.
 	@inlinable public static func labelled(by id: consuming Identifier) -> Attribute<Tag> {
 		.init(name: "aria-labelledby", value: id)
