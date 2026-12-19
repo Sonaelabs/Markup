@@ -3,7 +3,11 @@
 // Released under the MIT License.
 //
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 /// A language the app supports, defined by the app.
 ///
