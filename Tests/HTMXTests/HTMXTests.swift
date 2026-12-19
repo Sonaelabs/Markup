@@ -172,6 +172,7 @@ struct HTMXTests {
 
 	@Test func `hx-confirm`() {
 		expect(.hx.confirm("Hello World"), "hx-confirm", "Hello World")
+		expect(.hx.confirm(localized: LocalizedText(key: "booking.delete")), "hx-confirm", .localized(LocalizedText(key: "booking.delete")))
 	}
 
 	@Test func `hx-vals`() {
@@ -276,5 +277,22 @@ extension HTMXTests {
 	private func expect(_ attribute: Attribute<HTML.Div>, _ name: String, _ value: Attribute<HTML.Div>.Value, sourceLocation: SourceLocation = #_sourceLocation) {
 		#expect(attribute.name == name, sourceLocation: sourceLocation)
 		#expect(attribute.value == value, sourceLocation: sourceLocation)
+	}
+}
+
+// MARK: - Localization
+
+extension HTMXTests {
+
+	private struct StubProvider: LocalizationProvider {
+		func resolve(_ text: consuming LocalizedText) -> String {
+			text.key == "booking.delete" ? #"Delete "Mixing" & all sessions?"# : text.key
+		}
+	}
+
+	@Test func `hx-confirm localized and escaped`() {
+		let node = button(.hx.confirm(localized: LocalizedText(key: "booking.delete"))) {}
+
+		#expect(node.write(localizations: StubProvider()) == #"<button hx-confirm="Delete &quot;Mixing&quot; &amp; all sessions?"></button>"#)
 	}
 }
