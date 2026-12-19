@@ -3,9 +3,9 @@
 // Released under the MIT License.
 //
 
-import Testing
 import HTML
 import Markup
+import Testing
 
 struct ContainerRenderingTests {
 

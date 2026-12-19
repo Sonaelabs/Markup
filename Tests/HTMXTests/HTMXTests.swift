@@ -3,9 +3,9 @@
 // Released under the MIT License.
 //
 
-import Testing
 import HTML
 import HTMX
+import Testing
 
 struct HTMXTests {
 

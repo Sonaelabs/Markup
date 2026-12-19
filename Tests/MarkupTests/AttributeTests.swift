@@ -3,8 +3,8 @@
 // Released under the MIT License.
 //
 
-import Testing
 @testable import Markup
+import Testing
 
 struct AttributeTests {
 

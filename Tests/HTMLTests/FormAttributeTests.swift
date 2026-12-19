@@ -3,8 +3,8 @@
 // Released under the MIT License.
 //
 
-import Testing
 import HTML
+import Testing
 
 struct FormAttributeTests {
 
