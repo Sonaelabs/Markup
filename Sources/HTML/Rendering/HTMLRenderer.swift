@@ -28,7 +28,9 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
 	/// Creates an HTML renderer reserving the given buffer capacity.
 	///
-	/// - Parameter buffer: The buffer that rendered HTML will be written into.
+	/// - Parameters:
+	///   - buffer: The buffer that rendered HTML will be written into.
+	///   - localizations: The provider to resolve localized text.
 	@inlinable public init(using buffer: consuming Buffer, localizations provider: any LocalizationProvider? = nil) {
 		self.localizations = provider
 		self.buffer = buffer
