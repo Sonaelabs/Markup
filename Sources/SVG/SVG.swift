@@ -28,6 +28,8 @@ extension Empty: SVG.Node {}
 extension Raw: SVG.Node {}
 extension Text: SVG.Node {}
 
+extension LocalizedText: SVG.Node {}
+
 // MARK: -
 
 extension SVG: SVG.Tag, HTML.Tag { public static let name: StaticString = "svg" }

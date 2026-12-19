@@ -11,6 +11,7 @@ struct RecordingRenderer: Renderer {
 		case comment(String)
 		case raw(String)
 		case text(String)
+		case localized(LocalizedText)
 		case start(String, attributes: [RecordedAttribute] = [], terminator: String? = nil)
 		case end(String)
 	}
@@ -27,6 +28,10 @@ struct RecordingRenderer: Renderer {
 
 	mutating func append(text: consuming String) {
 		events.append(.text(text))
+	}
+
+	mutating func append(localized text: consuming LocalizedText) {
+		events.append(.localized(text))
 	}
 
 	mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {

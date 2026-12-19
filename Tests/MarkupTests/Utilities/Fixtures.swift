@@ -31,6 +31,10 @@ enum Fixtures {
 		.init("test")
 	}
 
+	static var localizedText: LocalizedText {
+		.init(key: "test", arguments: ["a", 1])
+	}
+
 	/// `<bar></bar>`
 	static var singleElement: some Node {
 		bar {}
