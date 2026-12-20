@@ -10,7 +10,6 @@ let package = Package(
 
 	products: [
 		.library(name: "Markup", targets: ["Markup"]),
-		.library(name: "Localization", targets: ["Localization"]),
 		.library(name: "HTML", targets: ["HTML"]),
 		.library(name: "HTMX", targets: ["HTMX"]),
 		.library(name: "SVG", targets: ["SVG"]),
@@ -18,10 +17,6 @@ let package = Package(
 
 	targets: [
 		.target(name: "Markup"),
-
-		.target(name: "Localization", dependencies: [
-			.target(name: "Markup"),
-		]),
 
 		.target(name: "HTML", dependencies: [
 			.target(name: "Markup"),
@@ -40,12 +35,6 @@ let package = Package(
 
 		.testTarget(name: "MarkupTests", dependencies: [
 			.byName(name: "Markup")
-		]),
-
-		.testTarget(name: "LocalizationTests", dependencies: [
-			.byName(name: "Localization"),
-		], resources: [
-			.copy("Resources"),
 		]),
 
 		.testTarget(name: "HTMLTests", dependencies: [
