@@ -63,13 +63,11 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 			buffer.append(32) // space
 			append(raw: attribute.name)
 
-			switch attribute.value {
-				case .empty: break
-				case .text(let value):
-					buffer.append(61) // =
-					buffer.append(34) // "
-					buffer.appendEscapedAttribute(value)
-					buffer.append(34) // "
+			if case let .text(value) = attribute.value {
+				buffer.append(61) // =
+				buffer.append(34) // "
+				buffer.appendEscapedAttribute(value)
+				buffer.append(34) // "
 			}
 		}
 
