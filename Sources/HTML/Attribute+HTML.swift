@@ -163,11 +163,6 @@ extension Attribute where Tag: HTML.Tag {
 		.init(name: "title", value: value)
 	}
 
-	/// Specifies localized extra information about an HTML element.
-	@inlinable public static func title(localized value: consuming LocalizedText) -> Self {
-		.init(name: "title", value: value)
-	}
-
 	/// Specifies whether the content of an HTML element should be translated or not.
 	@inlinable public static func translate(_ enable: consuming Bool) -> Self {
 		.init(name: "translate", value: enable ? "yes" : "no")
@@ -184,11 +179,6 @@ extension Attribute where Tag: HTML.Trait.Alt {
 
 	/// Specifies information for an image if a user for some reason cannot view it.
 	@inlinable public static func alt(_ text: consuming String) -> Self {
-		.init(name: "alt", value: text)
-	}
-
-	/// Specifies localized information for an image if a user for some reason cannot view it.
-	@inlinable public static func alt(localized text: consuming LocalizedText) -> Self {
 		.init(name: "alt", value: text)
 	}
 }
@@ -467,11 +457,6 @@ extension Attribute where Tag: HTML.Trait.Label {
 	@inlinable public static func label(_ text: consuming String) -> Self {
 		.init(name: "label", value: text)
 	}
-
-	/// Specifies a localized label.
-	@inlinable public static func label(localized text: consuming LocalizedText) -> Self {
-		.init(name: "label", value: text)
-	}
 }
 
 // MARK: -
@@ -588,12 +573,6 @@ extension Attribute where Tag: HTML.Trait.Placeholder {
 	/// Specifies a short hint that describes the expected value of an input field or a textarea.
 	@inlinable public static func placeholder(_ text: consuming String?) -> Self? {
 		guard let text, !text.isEmpty else { return nil }
-		return .init(name: "placeholder", value: text)
-	}
-
-	/// Specifies a localized short hint that describes the expected value of an input field or a textarea.
-	@inlinable public static func placeholder(localized text: consuming LocalizedText?) -> Self? {
-		guard let text else { return nil }
 		return .init(name: "placeholder", value: text)
 	}
 }
@@ -1027,11 +1006,6 @@ extension Attribute where Tag == HTML.Meta {
 		.init(name: "content", value: value)
 	}
 
-	/// Specifies a localized value for text metadata, such as `description` or `og:title`.
-	@inlinable public static func content(localized value: consuming LocalizedText) -> Self {
-		.init(name: "content", value: value)
-	}
-
 	/// Specifies an HTTP header for the information/value of the content attribute.
 	@inlinable public static func httpEquiv(_ value: consuming String) -> Self {
 		.init(name: "http-equiv", value: value)
@@ -1190,11 +1164,6 @@ extension Attribute where Tag == HTML.Th {
 
 	/// Specifies a short alternative label for a header cell.
 	@inlinable public static func abbr(_ text: consuming String) -> Self {
-		.init(name: "abbr", value: text)
-	}
-
-	/// Specifies a localized short alternative label for a header cell.
-	@inlinable public static func abbr(localized text: consuming LocalizedText) -> Self {
 		.init(name: "abbr", value: text)
 	}
 }

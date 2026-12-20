@@ -106,18 +106,8 @@ extension Attribute.aria {
 		.init(name: "aria-label", value: label)
 	}
 
-	/// Creates a localized `aria-label` attribute.
-	@inlinable public static func label(localized label: consuming LocalizedText) -> Attribute<Tag> {
-		.init(name: "aria-label", value: label)
-	}
-
 	/// Creates an `aria-description` attribute.
 	@inlinable public static func description(_ description: consuming String) -> Attribute<Tag> {
-		.init(name: "aria-description", value: description)
-	}
-
-	/// Creates a localized `aria-description` attribute.
-	@inlinable public static func description(localized description: consuming LocalizedText) -> Attribute<Tag> {
 		.init(name: "aria-description", value: description)
 	}
 
@@ -126,28 +116,13 @@ extension Attribute.aria {
 		.init(name: "aria-placeholder", value: placeholder)
 	}
 
-	/// Creates a localized `aria-placeholder` attribute.
-	@inlinable public static func placeholder(localized placeholder: consuming LocalizedText) -> Attribute<Tag> {
-		.init(name: "aria-placeholder", value: placeholder)
-	}
-
 	/// Creates an `aria-roledescription` attribute.
 	@inlinable public static func roleDescription(_ description: consuming String) -> Attribute<Tag> {
 		.init(name: "aria-roledescription", value: description)
 	}
 
-	/// Creates a localized `aria-roledescription` attribute.
-	@inlinable public static func roleDescription(localized description: consuming LocalizedText) -> Attribute<Tag> {
-		.init(name: "aria-roledescription", value: description)
-	}
-
 	/// Creates an `aria-valuetext` attribute.
 	@inlinable public static func valueText(_ text: consuming String) -> Attribute<Tag> {
-		.init(name: "aria-valuetext", value: text)
-	}
-
-	/// Creates a localized `aria-valuetext` attribute.
-	@inlinable public static func valueText(localized text: consuming LocalizedText) -> Attribute<Tag> {
 		.init(name: "aria-valuetext", value: text)
 	}
 

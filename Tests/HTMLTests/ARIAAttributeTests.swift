@@ -60,6 +60,10 @@ struct ARIAAttributeTests {
 		expect(input(.aria.described(by: missing)), "<input>")
 	}
 
+	@Test func renderDescription() {
+		expect(div(.aria.description("Opens a dialog")) {}, #"<div aria-description="Opens a dialog"></div>"#)
+	}
+
 	@Test func renderStateFlags() {
 		expect(button(.aria.disabled) {}, #"<button aria-disabled="true"></button>"#)
 		expect(div(.aria.hidden) {}, #"<div aria-hidden="true"></div>"#)
@@ -102,6 +106,10 @@ struct ARIAAttributeTests {
 		expect(div(.aria.live(.off)) {}, #"<div aria-live="off"></div>"#)
 	}
 
+	@Test func renderPlaceholder() {
+		expect(div(.aria.placeholder("Search")) {}, #"<div aria-placeholder="Search"></div>"#)
+	}
+
 	@Test func renderExpanded() {
 		expect(button(.aria.expanded(true)) {}, #"<button aria-expanded="true"></button>"#)
 		expect(button(.aria.expanded(false)) {}, #"<button aria-expanded="false"></button>"#)
@@ -120,6 +128,14 @@ struct ARIAAttributeTests {
 		expect(th(.aria.sort(.descending)) {}, #"<th aria-sort="descending"></th>"#)
 		expect(th(.aria.sort(.other)) {}, #"<th aria-sort="other"></th>"#)
 		expect(th(.aria.sort(.none)) {}, #"<th aria-sort="none"></th>"#)
+	}
+
+	@Test func renderRoleDescription() {
+		expect(div(.aria.roleDescription("slide")) {}, #"<div aria-roledescription="slide"></div>"#)
+	}
+
+	@Test func renderValueText() {
+		expect(div(.aria.valueText("3 of 5")) {}, #"<div aria-valuetext="3 of 5"></div>"#)
 	}
 
 	@Test func renderRoleWithARIA() {

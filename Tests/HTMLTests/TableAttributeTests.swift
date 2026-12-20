@@ -34,6 +34,10 @@ struct TableAttributeTests {
 		expect(th(.scope(.colgroup)) {}, #"<th scope="colgroup"></th>"#)
 	}
 
+	@Test func renderAbbr() {
+		expect(th(.abbr("Dur.")) { "Duration" }, #"<th abbr="Dur.">Duration</th>"#)
+	}
+
 	@Test func renderTable() {
 		let test = table {
 			thead {

@@ -11,7 +11,6 @@ struct RecordingRenderer: Renderer {
 		case comment(String)
 		case raw(String)
 		case text(String)
-		case localized(LocalizedText)
 		case start(String, attributes: [RecordedAttribute] = [], terminator: String? = nil)
 		case end(String)
 	}
@@ -28,10 +27,6 @@ struct RecordingRenderer: Renderer {
 
 	mutating func append(text: consuming String) {
 		events.append(.text(text))
-	}
-
-	mutating func append(localized text: consuming LocalizedText) {
-		events.append(.localized(text))
 	}
 
 	mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {
@@ -54,7 +49,6 @@ struct RecordedAttribute: Equatable {
 	enum Value: Equatable, ExpressibleByStringLiteral {
 		case empty
 		case text(String)
-		case localized(LocalizedText)
 
 		init(stringLiteral value: String) {
 			self = .text(value)
@@ -64,7 +58,6 @@ struct RecordedAttribute: Equatable {
 			switch value {
 				case .empty: self = .empty
 				case .text(let text): self = .text(text)
-				case .localized(let text): self = .localized(text)
 			}
 		}
 	}

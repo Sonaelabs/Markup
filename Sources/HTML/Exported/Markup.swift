@@ -13,6 +13,3 @@
 @_exported import struct Markup::Fragment
 @_exported import struct Markup::Raw
 @_exported import struct Markup::Text
-@_exported import struct Markup::LocalizedText
-
-@_exported import protocol Markup::LocalizationProvider

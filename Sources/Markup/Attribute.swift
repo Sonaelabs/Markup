@@ -12,9 +12,6 @@ public struct Attribute<Tag>: Equatable, Sendable {
 		/// An empty value.
 		case empty
 
-		/// A localized text value.
-		case localized(LocalizedText)
-
 		/// A string value.
 		case text(String)
 	}
@@ -28,12 +25,6 @@ public struct Attribute<Tag>: Equatable, Sendable {
 	/// Creates an attribute with a name and a value.
 	@inlinable public init(name: consuming String, value: consuming String) {
 		self.value = .text(value)
-		self.name = name
-	}
-
-	/// Creates an attribute with a name and a localized value.
-	@inlinable public init(name: consuming String, value: consuming LocalizedText) {
-		self.value = .localized(value)
 		self.name = name
 	}
 

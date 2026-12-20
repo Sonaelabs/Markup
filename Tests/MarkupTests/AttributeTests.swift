@@ -68,14 +68,6 @@ struct AttributeTests {
 		#expect(FooAttribute(name: "key", value: Character("k")).value == "k")
 	}
 
-	@Test func initWithLocalizedText() async throws {
-		let text = LocalizedText(key: "people.remove", arguments: ["Alex"])
-		let test = FooAttribute(name: "aria-label", value: text)
-
-		#expect(test.name == "aria-label")
-		#expect(test.value == .localized(text))
-	}
-
 	// MARK: - Values
 
 	@Test func valueFromStringLiteral() async throws {
@@ -88,12 +80,6 @@ struct AttributeTests {
 		#expect(FooAttribute.Value.empty != .text(""))
 		#expect(FooAttribute(name: "hidden").value == .empty)
 		#expect(FooAttribute(name: "title", value: "").value == .text(""))
-	}
-
-	@Test func localizedIsNotText() async throws {
-		let localized = FooAttribute.Value.localized(LocalizedText(key: "foo"))
-
-		#expect(localized != .text("foo"))
 	}
 
 	// MARK: - Conditions
@@ -121,10 +107,5 @@ struct AttributeTests {
 		#expect(FooAttribute(name: "id", value: "foo") != FooAttribute(name: "id", value: "bar"))
 		#expect(FooAttribute(name: "id", value: "foo") != FooAttribute(name: "title", value: "foo"))
 		#expect(FooAttribute(name: "hidden") != FooAttribute(name: "hidden", value: ""))
-
-		let text = LocalizedText(key: "foo")
-		#expect(FooAttribute(name: "title", value: text) == FooAttribute(name: "title", value: text))
-		#expect(FooAttribute(name: "title", value: text) != FooAttribute(name: "title", value: "foo"))
-		#expect(FooAttribute(name: "title", value: text) != FooAttribute(name: "title", value: LocalizedText(key: "bar")))
 	}
 }

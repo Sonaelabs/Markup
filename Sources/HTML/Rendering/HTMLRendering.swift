@@ -13,13 +13,11 @@ extension HTMLRenderer where Buffer == [UInt8] {
 
 	/// Creates a renderer backed by an array, reserving the given capacity.
 	///
-	/// - Parameters:
-	///   - localizations: The provider to resolve localized text.
-	///   - capacity: The number of bytes to reserve up front.
-	@inlinable public init(reservingCapacity capacity: Int, localizations provider: any LocalizationProvider? = nil) {
+	/// - Parameter capacity: The number of bytes to reserve up front.
+	@inlinable public init(reservingCapacity capacity: Int) {
 		var buffer = Buffer()
 		buffer.reserveCapacity(capacity)
-		self.init(using: buffer, localizations: provider)
+		self.init(using: buffer)
 	}
 
 	/// Consumes the renderer and decodes the rendered bytes into a string.
@@ -36,10 +34,9 @@ extension HTML.Node {
 
 	/// Renders the node into an HTML string.
 	///
-	/// - Parameter localizations: The provider to resolve localized text.
 	/// - Returns: The rendered html.
-	public consuming func write(localizations provider: any LocalizationProvider? = nil) -> String {
-		var buffer = HTMLRenderer(reservingCapacity: 8 * 1024, localizations: provider)
+	public consuming func write() -> String {
+		var buffer = HTMLRenderer(reservingCapacity: 8 * 1024)
 		render(using: &buffer)
 		return buffer.read()
 	}

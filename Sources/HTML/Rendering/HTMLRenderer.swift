@@ -20,19 +20,13 @@ public protocol HTMLBuffer {
 /// A `Renderer` that accumulates HTML into an in-memory byte buffer.
 public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
-	/// The localization provider.
-	@usableFromInline let localizations: any LocalizationProvider?
-
 	/// The buffer holding the rendered bytes.
 	@usableFromInline var buffer: Buffer
 
 	/// Creates an HTML renderer reserving the given buffer capacity.
 	///
-	/// - Parameters:
-	///   - buffer: The buffer that rendered HTML will be written into.
-	///   - localizations: The provider to resolve localized text.
-	@inlinable public init(using buffer: consuming Buffer, localizations provider: any LocalizationProvider? = nil) {
-		self.localizations = provider
+	/// - Parameter buffer: The buffer that rendered HTML will be written into.
+	@inlinable public init(using buffer: consuming Buffer) {
 		self.buffer = buffer
 	}
 
@@ -57,12 +51,6 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 		buffer.appendEscapedText(text)
 	}
 
-	/// Renders a localized HTML text string.
-	@inlinable public mutating func append(localized text: consuming LocalizedText) {
-		let localized = resolve(text)
-		append(text: localized)
-	}
-
 	/// Renders an HTML element's starting tag and attributes.
 	@inlinable public mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {
 		buffer.append(60) // <
@@ -77,12 +65,6 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
 			switch attribute.value {
 				case .empty: break
-				case .localized(let text):
-					let value = resolve(text)
-					buffer.append(61) // =
-					buffer.append(34) // "
-					buffer.appendEscapedAttribute(value)
-					buffer.append(34) // "
 				case .text(let value):
 					buffer.append(61) // =
 					buffer.append(34) // "
@@ -117,21 +99,6 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 	/// - Returns: The buffered bytes without copying.
 	@inlinable public consuming func finish() -> Buffer {
 		buffer
-	}
-}
-
-// MARK: -
-
-extension HTMLRenderer {
-
-	/// Resolves localized text through the provider, or falls back to its key without one.
-	@usableFromInline func resolve(_ text: consuming LocalizedText) -> String {
-		guard let localizations else {
-			assertionFailure("No localization provider for key '\(text.key)'")
-			return text.key
-		}
-
-		return localizations.resolve(text)
 	}
 }
 
