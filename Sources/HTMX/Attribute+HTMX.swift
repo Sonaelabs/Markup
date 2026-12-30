@@ -48,16 +48,6 @@ extension Attribute.hx {
 	@inlinable public static func query(_ url: consuming String) -> Attribute<Tag> {
 		.init(name: "hx-query", value: url)
 	}
-
-	/// Creates an `hx-action` attribute.
-	@inlinable public static func action(_ url: consuming String) -> Attribute<Tag> {
-		.init(name: "hx-action", value: url)
-	}
-
-	/// Creates an `hx-method` attribute.
-	@inlinable public static func method(_ method: consuming HTMX.Method) -> Attribute<Tag> {
-		.init(name: "hx-method", value: method)
-	}
 }
 
 // MARK: - Request Control
@@ -236,6 +226,16 @@ extension Attribute.hx {
 	/// Creates an `hx-morph-skip-children` attribute.
 	@inlinable public static func morphSkipChildren() -> Attribute<Tag> {
 		.init(name: "hx-morph-skip-children")
+	}
+
+	/// Creates an `hx-action` attribute.
+	@inlinable public static func action(_ url: consuming String) -> Attribute<Tag> {
+		.init(name: "hx-action", value: url)
+	}
+
+	/// Creates an `hx-method` attribute.
+	@inlinable public static func method(_ method: consuming HTMX.Method) -> Attribute<Tag> {
+		.init(name: "hx-method", value: method)
 	}
 
 	// TODO: hx-config

@@ -34,25 +34,6 @@ struct HTMXTests {
 		expect(.hx.delete("/test"), "hx-delete", "/test")
 	}
 
-	@Test func `hx-action`() {
-		expect(.hx.action("/"),     "hx-action", "/")
-		expect(.hx.action("/test"), "hx-action", "/test")
-	}
-
-	@Test func `hx-method`() {
-		expect(.hx.method(.get),    "hx-method", "get")
-		expect(.hx.method(.post),   "hx-method", "post")
-		expect(.hx.method(.put),    "hx-method", "put")
-		expect(.hx.method(.patch),  "hx-method", "patch")
-		expect(.hx.method(.delete), "hx-method", "delete")
-		expect(.hx.method(.query),  "hx-method", "query")
-	}
-
-	@Test func `hx-action and hx-method render together`() {
-		let html = form(.hx.action("/search"), .hx.method(.query)) {}
-		#expect(html.write() == #"<form hx-action="/search" hx-method="query"></form>"#)
-	}
-
 	@Test func `hx-trigger`() {
 		expect(.hx.trigger(.load),                            "hx-trigger", "load")
 		expect(.hx.trigger(.load, .click.delay(.seconds(1))), "hx-trigger", "load, click delay:1s")
@@ -305,6 +286,25 @@ struct HTMXTests {
 
 		let html = div(.hx.morphSkipChildren()) {}
 		#expect(html.write() == "<div hx-morph-skip-children></div>")
+	}
+
+	@Test func `hx-action`() {
+		expect(.hx.action("/"),     "hx-action", "/")
+		expect(.hx.action("/test"), "hx-action", "/test")
+	}
+
+	@Test func `hx-method`() {
+		expect(.hx.method(.get),    "hx-method", "get")
+		expect(.hx.method(.post),   "hx-method", "post")
+		expect(.hx.method(.put),    "hx-method", "put")
+		expect(.hx.method(.patch),  "hx-method", "patch")
+		expect(.hx.method(.delete), "hx-method", "delete")
+		expect(.hx.method(.query),  "hx-method", "query")
+	}
+
+	@Test func `hx-action and hx-method render together`() {
+		let html = form(.hx.action("/search"), .hx.method(.query)) {}
+		#expect(html.write() == #"<form hx-action="/search" hx-method="query"></form>"#)
 	}
 }
 
