@@ -99,7 +99,6 @@ extension Attribute.hx {
 
 extension Attribute.hx {
 
-	// TODO: add simple json decoding
 	/// Creates an `hx-vals` attribute.
 	@inlinable public static func vals(_ json: consuming HTMX.Vals) -> Attribute<Tag> {
 		.init(name: "hx-vals", value: json.rawValue)
@@ -116,8 +115,9 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-headers` attribute.
-	@inlinable public static func headers(_ json: consuming String) -> Attribute<Tag> {
-		.init(name: "hx-headers", value: json)
+	@inlinable public static func headers(_ headers: KeyValuePairs<String, String>) -> Attribute<Tag> {
+		let pairs = headers.map { (key: $0.key, value: HTMX.JSON.string($0.value)) }
+		return .init(name: "hx-headers", value: HTMX.JSON.object(pairs).encoded)
 	}
 
 	/// Creates an `hx-encoding` attribute.
