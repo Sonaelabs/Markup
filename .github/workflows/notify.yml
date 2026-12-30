@@ -1,0 +1,82 @@
+name: Notify
+
+# Separate from CI, so that pull requests don't list it as a skipped check.
+# Has access to secrets, so never check out or run code here.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  checks: read
+
+jobs:
+  slack:
+    name: Notify Slack
+    # A pull request from a fork can also come from a branch called main.
+    if: ${{ github.event.workflow_run.event != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      # Posts every failure, and the first passing run after a failure.
+      - name: Choose message
+        id: message
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+        run: |
+          echo "sha=${HEAD_SHA::7}" >> "$GITHUB_OUTPUT"
+
+          # A timed out job also ends as "cancelled". Only its annotation tells it apart
+          # from a run that was cancelled by hand or replaced by a newer one.
+          if [ "$CONCLUSION" = "cancelled" ]; then
+            messages=$(gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[].id' \
+              | while read -r job; do
+                  gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message'
+                done)
+
+            case "$messages" in
+              *"maximum execution time"*) ;;
+              *) exit 0 ;;
+            esac
+          fi
+
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "color=#D1242F" >> "$GITHUB_OUTPUT"
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The run that triggered this one is already completed, so only look at older runs.
+          previous=$(gh run list --workflow "$WORKFLOW_ID" --branch main --status completed --limit 20 \
+            --json databaseId,conclusion,event \
+            --jq "map(select(.databaseId < $RUN_ID and .event != \"pull_request\" and (.conclusion == \"success\" or .conclusion == \"failure\"))) | .[0].conclusion")
+
+          if [ "$previous" = "failure" ]; then
+            echo "color=#1A7F37" >> "$GITHUB_OUTPUT"
+            echo "status=passed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post to Slack
+        if: steps.message.outputs.color != ''
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_CI_WEBHOOK }}
+          webhook-type: incoming-webhook
+          # Slack shows named colors such as "danger" as gray here, so use hex values.
+          payload: |
+            attachments:
+              - color: "${{ steps.message.outputs.color }}"
+                fallback: "${{ github.event.repository.name }} ${{ steps.message.outputs.status }} on ${{ github.event.workflow_run.head_branch }}."
+                blocks:
+                  - type: section
+                    text:
+                      type: mrkdwn
+                      text: "*${{ github.event.repository.name }}* ${{ steps.message.outputs.status }} on *${{ github.event.workflow_run.head_branch }}*.\n*Commit* <${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.workflow_run.head_sha }}|`${{ steps.message.outputs.sha }}`>\n<${{ github.event.workflow_run.html_url }}|View logs>"
