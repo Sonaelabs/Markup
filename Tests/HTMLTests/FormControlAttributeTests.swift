@@ -126,6 +126,10 @@ struct FormControlAttributeTests {
 		expect(input(.maxLength(64)), #"<input maxlength="64">"#)
 		expect(textarea(.maxLength(500)) {}, #"<textarea maxlength="500"></textarea>"#)
 
+		expect(input(.minLength(8)), #"<input minlength="8">"#)
+		expect(textarea(.minLength(20)) {}, #"<textarea minlength="20"></textarea>"#)
+		expect(input(.type(.password), .minLength(8), .maxLength(64)), #"<input type="password" minlength="8" maxlength="64">"#)
+
 		expect(input(.size(20)), #"<input size="20">"#)
 		expect(select(.size(3)) {}, #"<select size="3"></select>"#)
 	}
