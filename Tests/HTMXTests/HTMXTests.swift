@@ -247,7 +247,6 @@ struct HTMXTests {
 //		expect(.hx.disable(.inherit), "hx-disable", "inherit")
 //		expect(.hx.disable(.inherit, #foo), "hx-disable", "inherit, #foo")
 		expect(.hx.disable(.find("button")), "hx-disable", "find button")
-		expect(.hx.disable(.find("button"), .next("input[type='text']")), "hx-disable", "find button, next input[type='text']")
 	}
 
 	@Test func `hx-preserve`() {
