@@ -27,6 +27,14 @@ extension HTMX.FromSelector {
 	/// Creates a `window` selector.
 	@inlinable public static var window: Self { "window" }
 
+	/// Creates a `self` selector, which ignores events from child elements.
+	///
+	/// Named `itself`, because Swift reserves `.self`.
+	@inlinable public static var itself: Self { "self" }
+
+	/// Creates an `outside` selector, which reacts to events outside of the element.
+	@inlinable public static var outside: Self { "outside" }
+
 	/// Creates a `next` selector.
 	@inlinable public static var next: Self { "next" }
 

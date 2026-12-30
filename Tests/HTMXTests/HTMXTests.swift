@@ -69,6 +69,11 @@ struct HTMXTests {
 		expect(.hx.trigger(.click.from(.previous("input"))), "hx-trigger", "click from:'previous input'")
 		expect(.hx.trigger(.click.from(.next)),              "hx-trigger", "click from:next")
 		expect(.hx.trigger(.click.from(.previous)),          "hx-trigger", "click from:previous")
+		expect(.hx.trigger(.click.from(.itself)),            "hx-trigger", "click from:self")
+		expect(.hx.trigger(.click.from(.outside)),           "hx-trigger", "click from:outside")
+
+		expect(.hx.trigger(.click.halt()),                "hx-trigger", "click halt")
+		expect(.hx.trigger(.click.from(.outside).halt()), "hx-trigger", "click from:outside halt")
 
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
@@ -77,6 +82,11 @@ struct HTMXTests {
 		expect(.hx.trigger(.intersect(root: "closest .list")),       "hx-trigger", "intersect root:'closest .list'")
 		expect(.hx.trigger(.intersect(rootMargin: "10px")),          "hx-trigger", "intersect rootMargin:10px")
 		expect(.hx.trigger(.intersect(rootMargin: "0px 0px -10px")), "hx-trigger", "intersect rootMargin:'0px 0px -10px'")
+
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5)),                                 "hx-trigger", "intersect root:#list threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", rootMargin: "10px", threshold: 0.5)),             "hx-trigger", "intersect root:#list rootMargin:10px threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "closest .list", rootMargin: "0px 10px", threshold: 0.5)), "hx-trigger", "intersect root:'closest .list' rootMargin:'0px 10px' threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5).once()),                          "hx-trigger", "intersect root:#list threshold:0.5 once")
 
 		expect(.hx.trigger(.load, .click.from(".foo, .bar").once(), .keyUp), "hx-trigger", "load, click from:'.foo, .bar' once, keyup")
 
