@@ -49,7 +49,7 @@ extension Paint {
 
 	/// Returns paint formated as `rgb(r g b / a%)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: Percentage) -> Self {
-		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a))")
+		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a.rawValue))")
 	}
 }
 
