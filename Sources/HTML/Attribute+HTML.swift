@@ -1008,10 +1008,29 @@ extension Attribute where Tag == HTML.Form {
 
 extension Attribute where Tag == HTML.Iframe {
 
-	// TODO: add support for proper sandboxing
-	/// Enables an extra set of restrictions.
-	@inlinable public static func sandbox(_ value: consuming String) -> Self {
-		.init(name: "sandbox", value: value)
+	/// Specifies the permissions policy of the frame, e.g. `fullscreen; autoplay`.
+	@inlinable public static func allow(_ policy: consuming String) -> Self {
+		.init(name: "allow", value: policy)
+	}
+
+	/// Restricts what the frame may do. Each token allows something again.
+	///
+	/// Without a token, all restrictions apply.
+	///
+	/// - Warning: Never combine `scripts` and `sameOrigin` for content from your own origin.
+	///   The frame could then remove its own sandbox.
+	@inlinable public static func sandbox(_ tokens: consuming [Sandbox]) -> Self {
+		.init(name: "sandbox", values: tokens, separator: " ")
+	}
+
+	/// Restricts what the frame may do. Each token allows something again.
+	///
+	/// Without a token, all restrictions apply.
+	///
+	/// - Warning: Never combine `scripts` and `sameOrigin` for content from your own origin.
+	///   The frame could then remove its own sandbox.
+	@inlinable public static func sandbox(_ tokens: Sandbox...) -> Self {
+		.init(name: "sandbox", values: tokens, separator: " ")
 	}
 
 	// TODO: add support for html input
