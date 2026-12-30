@@ -162,6 +162,29 @@ struct FormControlAttributeTests {
 		expect(select(.size(3)) {}, #"<select size="3"></select>"#)
 	}
 
+	@Test func renderDecimalLimits() {
+		expect(input(.type(.number), .min(0), .max(1.5), .step(0.5)), #"<input type="number" min="0" max="1.5" step="0.5">"#)
+		expect(input(.min(-0.5)), #"<input min="-0.5">"#)
+		expect(meter(.min(0), .max(1), .low(0.25), .high(0.75), .value("0.5")) {}, #"<meter min="0" max="1" low="0.25" high="0.75" value="0.5"></meter>"#)
+		expect(meter(.min(0.5), .max(2.5), .optimum(1.5)) {}, #"<meter min="0.5" max="2.5" optimum="1.5"></meter>"#)
+		expect(progress(.max(1.5)) {}, #"<progress max="1.5"></progress>"#)
+	}
+
+	@Test func renderDateAndTimeLimits() {
+		expect(input(.type(.date), .min("2027-01-01"), .max("2027-12-31")), #"<input type="date" min="2027-01-01" max="2027-12-31">"#)
+		expect(input(.type(.time), .max("18:00"), .step(.any)), #"<input type="time" max="18:00" step="any">"#)
+	}
+
+	@Test func renderLimitsFromVariables() {
+		let integer = 2
+		let decimal = 2.5
+		let date = "2027-01-01"
+
+		expect(input(.min(integer), .max(integer), .step(integer)), #"<input min="2" max="2" step="2">"#)
+		expect(input(.min(decimal), .max(decimal), .step(decimal)), #"<input min="2.5" max="2.5" step="2.5">"#)
+		expect(input(.min(date), .max(date)), #"<input min="2027-01-01" max="2027-01-01">"#)
+	}
+
 	@Test func renderFor() {
 		expect(label(.for("email")) {}, #"<label for="email"></label>"#)
 		expect(output(.for("a")) {}, #"<output for="a"></output>"#)
