@@ -110,6 +110,21 @@ extension HTMX.Swap {
 
 extension HTMX.Swap {
 
+	/// Specifies the element to swap, overriding `hx-target`.
+	@inlinable public consuming func target(_ selector: consuming HTMX.FooSelector) -> Self {
+		appending("target", selector.rawValue.quotedModifierValue)
+	}
+
+	/// Specifies whether to remove the outermost element of the response before the swap.
+	@inlinable public consuming func strip(_ enable: consuming Bool = true) -> Self {
+		appending("strip", .init(enable))
+	}
+
+	/// Specifies whether to also swap when the response has no content left, e.g. after its out of band items were removed.
+	@inlinable public consuming func swapEmpty(_ enable: consuming Bool = true) -> Self {
+		appending("swapEmpty", .init(enable))
+	}
+
 	/// Specifies use of the new View Transitions API when a swap occurs.
 	@inlinable public consuming func transition(_ enable: consuming Bool = true) -> Self {
 		appending("transition", .init(enable))
