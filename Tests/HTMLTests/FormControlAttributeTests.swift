@@ -249,7 +249,8 @@ struct FormControlAttributeTests {
 	// MARK: - Other Controls
 
 	@Test func renderTextareaAttributes() {
-		expect(textarea(.cols(40), .rows(5), .wrap("hard")) {}, #"<textarea cols="40" rows="5" wrap="hard"></textarea>"#)
+		expect(textarea(.cols(40), .rows(5), .wrap(.hard)) {}, #"<textarea cols="40" rows="5" wrap="hard"></textarea>"#)
+		expect(textarea(.wrap(.soft)) {}, #"<textarea wrap="soft"></textarea>"#)
 	}
 
 	@Test func renderOptionSelected() {
