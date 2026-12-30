@@ -50,6 +50,12 @@ struct FormAttributeTests {
 		expect(form(.rel(.prev)) {}, #"<form rel="prev"></form>"#)
 		expect(form(.rel(.search)) {}, #"<form rel="search"></form>"#)
 		expect(form(.rel(.license)) {}, #"<form rel="license"></form>"#)
+		expect(form(.rel(.noreferrer)) {}, #"<form rel="noreferrer"></form>"#)
+	}
+
+	@Test func renderMultipleFormRelationships() {
+		expect(form(.rel(.noopener, .noreferrer)) {}, #"<form rel="noopener noreferrer"></form>"#)
+		expect(form(.rel([.noreferrer, .external])) {}, #"<form rel="noreferrer external"></form>"#)
 	}
 
 	@Test func renderNameAndTarget() {

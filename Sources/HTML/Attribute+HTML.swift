@@ -841,6 +841,16 @@ extension Attribute where Tag == HTML.A {
 	@inlinable public static func rel(_ value: consuming HyperlinkRelationship) -> Self {
 		.init(name: "rel", value: value)
 	}
+
+	/// Specifies the relationship of the `<a>` element.
+	@inlinable public static func rel(_ values: consuming [HyperlinkRelationship]) -> Self {
+		.init(name: "rel", values: values, separator: " ")
+	}
+
+	/// Specifies the relationship of the `<a>` element.
+	@inlinable public static func rel(_ values: HyperlinkRelationship...) -> Self {
+		.init(name: "rel", values: values, separator: " ")
+	}
 }
 
 // MARK: -
@@ -856,6 +866,16 @@ extension Attribute where Tag == HTML.Area {
 	/// Specifies the relationship of the `<area>` element.
 	@inlinable public static func rel(_ value: consuming HyperlinkRelationship) -> Self {
 		.init(name: "rel", value: value)
+	}
+
+	/// Specifies the relationship of the `<area>` element.
+	@inlinable public static func rel(_ values: consuming [HyperlinkRelationship]) -> Self {
+		.init(name: "rel", values: values, separator: " ")
+	}
+
+	/// Specifies the relationship of the `<area>` element.
+	@inlinable public static func rel(_ values: HyperlinkRelationship...) -> Self {
+		.init(name: "rel", values: values, separator: " ")
 	}
 
 	/// Specifies the shape of an area in an image map.
@@ -922,6 +942,16 @@ extension Attribute where Tag == HTML.Form {
 	/// Specifies the relationship of the `<form>` element.
 	@inlinable public static func rel(_ value: consuming FormRelationship) -> Self {
 		.init(name: "rel", value: value)
+	}
+
+	/// Specifies the relationship of the `<form>` element.
+	@inlinable public static func rel(_ values: consuming [FormRelationship]) -> Self {
+		.init(name: "rel", values: values, separator: " ")
+	}
+
+	/// Specifies the relationship of the `<form>` element.
+	@inlinable public static func rel(_ values: FormRelationship...) -> Self {
+		.init(name: "rel", values: values, separator: " ")
 	}
 }
 
@@ -994,6 +1024,16 @@ extension Attribute where Tag == HTML.Link {
 	/// Specifies the relationship of the `<link>` element.
 	@inlinable public static func rel(_ value: consuming LinkRelationship) -> Self {
 		.init(name: "rel", value: value)
+	}
+
+	/// Specifies the relationship of the `<link>` element.
+	@inlinable public static func rel(_ values: consuming [LinkRelationship]) -> Self {
+		.init(name: "rel", values: values, separator: " ")
+	}
+
+	/// Specifies the relationship of the `<link>` element.
+	@inlinable public static func rel(_ values: LinkRelationship...) -> Self {
+		.init(name: "rel", values: values, separator: " ")
 	}
 }
 

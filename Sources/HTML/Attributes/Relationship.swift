@@ -57,6 +57,7 @@ public enum FormRelationship: String, Sendable {
 	case nofollow
 	case noopener
 	case opener
+	case noreferrer
 	case help
 	case next
 	case prev

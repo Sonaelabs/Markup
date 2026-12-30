@@ -107,6 +107,15 @@ struct LinkAttributeTests {
 		expect(link(.rel(.termsOfService)), #"<link rel="terms-of-service">"#)
 	}
 
+	@Test func renderMultipleRelationships() {
+		expect(a(.rel(.noopener, .noreferrer)) {}, #"<a rel="noopener noreferrer"></a>"#)
+		expect(a(.rel([.noreferrer, .noopener])) {}, #"<a rel="noreferrer noopener"></a>"#)
+		expect(area(.rel(.nofollow, .external)), #"<area rel="nofollow external">"#)
+		expect(area(.rel([.external, .nofollow])), #"<area rel="external nofollow">"#)
+		expect(link(.rel(.alternate, .stylesheet)), #"<link rel="alternate stylesheet">"#)
+		expect(link(.rel([.stylesheet, .alternate])), #"<link rel="stylesheet alternate">"#)
+	}
+
 	@Test func renderExternalLink() {
 		expect(a(.href("https://example.com"), .target(._blank), .rel(.noopener)) { "Example" }, #"<a href="https://example.com" target="_blank" rel="noopener">Example</a>"#)
 	}
