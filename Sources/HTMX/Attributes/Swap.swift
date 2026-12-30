@@ -11,13 +11,13 @@ extension HTMX {
 		/// A type representing a swap strategy.
 		public enum Strategy: String, Sendable {
 
-			/// Specifies the inner html of the target element.
+			/// Replaces the inner HTML of the target element.
 			case innerHTML
 
-			/// Specifies the entire target element with the response.
+			/// Replaces the entire target element with the response.
 			case outerHTML
 
-			/// Specifies the text content of the target element, without parsing the response as HTML.
+			/// Replaces the text content of the target element, without parsing the response as HTML.
 			case textContent
 
 			/// Before the target element.
@@ -66,10 +66,10 @@ extension HTMX {
 
 extension HTMX.Swap {
 
-	/// Applies default from `htmx.config.defaultSwapStyle`.
+	/// Applies default from `htmx.config.defaultSwap`.
 	@inlinable public static var `default`: Self { "" }
 
-	/// Replace inner html of the target element.
+	/// Replace inner HTML of the target element.
 	@inlinable public static var innerHTML: Self { .init(strategy: .innerHTML) }
 
 	/// Replace entire target element with the response.
@@ -115,47 +115,47 @@ extension HTMX.Swap {
 		appending("transition", .init(enable))
 	}
 
-	/// Specifies the duration before doing the swap after it is received.
+	/// Specifies the delay between receiving the response and swapping it in.
 	@inlinable public consuming func swap(_ delay: consuming Duration) -> Self {
 		appending("swap", delay.cssTime)
 	}
 
-	/// Specifies the duration before doing the settle after it is received.
+	/// Specifies the delay between swapping the response in and settling it.
 	@inlinable public consuming func settle(_ delay: consuming Duration) -> Self {
 		appending("settle", delay.cssTime)
 	}
 
-	/// Specifies wether the title of the page will be updated.
+	/// Specifies whether to ignore the title in the response, leaving the title of the page unchanged.
 	@inlinable public consuming func ignoreTitle(_ enable: consuming Bool = true) -> Self {
 		appending("ignoreTitle", .init(enable))
 	}
 
-	/// Specifies scrolling behavior of the target element.
+	/// Specifies to scroll the content of the target element to its top or bottom.
 	@inlinable public consuming func scroll(_ direction: consuming HTMX.Direction) -> Self {
 		appending("scroll", direction.rawValue)
 	}
 
-	/// Specifies scrolling behavior of the target element.
+	/// Specifies to scroll the content of the selected element to its top or bottom.
 	@inlinable public consuming func scroll(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
-		appending("scroll:\(selector.rawValue)", direction.rawValue)
+		appending("scroll", direction.rawValue).appending("scrollTarget", selector.rawValue.quotedModifierValue)
 	}
 
-	/// Specifies scrolling behavior of the target element.
+	/// Specifies to scroll the top or bottom of the target element into view.
 	@inlinable public consuming func show(_ direction: consuming HTMX.Direction) -> Self {
 		appending("show", direction.rawValue)
 	}
 
-	/// Specifies scrolling behavior of the target element.
+	/// Specifies to scroll the top or bottom of the selected element into view.
 	@inlinable public consuming func show(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
-		appending("show:\(selector.rawValue)", direction.rawValue)
+		appending("show", direction.rawValue).appending("showTarget", selector.rawValue.quotedModifierValue)
 	}
 
-	/// Specifies to preserves focus between requests for inputs that have a defined id attribute.
+	/// Specifies whether to scroll to the focused element when its focus is restored after the swap.
 	@inlinable public consuming func focusScroll(_ enable: consuming Bool) -> Self {
-		appending("focus-scroll", .init(enable))
+		appending("focusScroll", .init(enable))
 	}
 
-	/// Specifies not to scroll.
+	/// Specifies not to scroll the target element into view.
 	@inlinable public consuming func showNone() -> Self {
 		appending("show", "none")
 	}

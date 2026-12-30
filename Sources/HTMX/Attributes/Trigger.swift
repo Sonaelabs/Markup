@@ -32,12 +32,12 @@ extension HTMX.Trigger {
 
 	/// Creates a `intersect root:` event trigger.
 	@inlinable public static func intersect(root selector: consuming String) -> Self {
-		.intersect.appending("root", value: selector)
+		.intersect.appending("root", value: selector.quotedModifierValue)
 	}
 
 	/// Creates a `intersect rootMargin:` event trigger.
 	@inlinable public static func intersect(rootMargin selector: consuming String) -> Self {
-		.intersect.appending("rootMargin", value: selector)
+		.intersect.appending("rootMargin", value: selector.quotedModifierValue)
 	}
 
 	/// Creates a `intersect threshold:` event trigger.
@@ -278,12 +278,12 @@ extension HTMX.Trigger {
 	// TODO: support from:document
 	/// Specifies a request to come from another element in the document.
 	@inlinable public consuming func from(_ selector: consuming HTMX.FromSelector) -> Self {
-		appending("from", value: selector.rawValue)
+		appending("from", value: selector.rawValue.quotedModifierValue)
 	}
 
 	/// Specifies a filter via a selector on the target of the event.
 	@inlinable public consuming func target(_ selector: consuming String) -> Self {
-		appending("target", value: selector)
+		appending("target", value: selector.quotedModifierValue)
 	}
 
 	/// Specifies the event will call `preventDefault()`.
