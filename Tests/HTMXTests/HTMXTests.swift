@@ -273,6 +273,39 @@ struct HTMXTests {
 	@Test func `hx-preserve`() {
 		expect(.hx.preserve(), "hx-preserve", .empty)
 	}
+
+	@Test func `hx-morph-skip`() {
+		expect(.hx.morphSkip(), "hx-morph-skip", .empty)
+
+		let html = div(.hx.morphSkip()) {}
+		#expect(html.write() == "<div hx-morph-skip></div>")
+	}
+
+	@Test func `hx-morph-skip-children`() {
+		expect(.hx.morphSkipChildren(), "hx-morph-skip-children", .empty)
+
+		let html = div(.hx.morphSkipChildren()) {}
+		#expect(html.write() == "<div hx-morph-skip-children></div>")
+	}
+
+	@Test func `hx-action`() {
+		expect(.hx.action("/"),     "hx-action", "/")
+		expect(.hx.action("/test"), "hx-action", "/test")
+	}
+
+	@Test func `hx-method`() {
+		expect(.hx.method(.get),    "hx-method", "get")
+		expect(.hx.method(.post),   "hx-method", "post")
+		expect(.hx.method(.put),    "hx-method", "put")
+		expect(.hx.method(.patch),  "hx-method", "patch")
+		expect(.hx.method(.delete), "hx-method", "delete")
+		expect(.hx.method(.query),  "hx-method", "query")
+	}
+
+	@Test func `hx-action and hx-method render together`() {
+		let html = form(.hx.action("/search"), .hx.method(.query)) {}
+		#expect(html.write() == #"<form hx-action="/search" hx-method="query"></form>"#)
+	}
 }
 
 // MARK: - Server Sent Events

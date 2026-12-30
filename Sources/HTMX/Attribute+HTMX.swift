@@ -218,9 +218,25 @@ extension Attribute.hx {
 		.init(name: "hx-preserve")
 	}
 
-	// TODO: hx-morph-skip
-	// TODO: hx-morph-skip-children
-	// TODO: hx-action
-	// TODO: hx-method
+	/// Creates an `hx-morph-skip` attribute.
+	@inlinable public static func morphSkip() -> Attribute<Tag> {
+		.init(name: "hx-morph-skip")
+	}
+
+	/// Creates an `hx-morph-skip-children` attribute.
+	@inlinable public static func morphSkipChildren() -> Attribute<Tag> {
+		.init(name: "hx-morph-skip-children")
+	}
+
+	/// Creates an `hx-action` attribute.
+	@inlinable public static func action(_ url: consuming String) -> Attribute<Tag> {
+		.init(name: "hx-action", value: url)
+	}
+
+	/// Creates an `hx-method` attribute.
+	@inlinable public static func method(_ method: consuming HTMX.Method) -> Attribute<Tag> {
+		.init(name: "hx-method", value: method)
+	}
+
 	// TODO: hx-config
 }
