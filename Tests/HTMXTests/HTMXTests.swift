@@ -63,15 +63,22 @@ struct HTMXTests {
 		expect(.hx.trigger(.click.from(.document)),          "hx-trigger", "click from:document")
 		expect(.hx.trigger(.click.from(.window)),            "hx-trigger", "click from:window")
 		expect(.hx.trigger(.click.from("#foo")),             "hx-trigger", "click from:#foo")
-		expect(.hx.trigger(.click.from(.closest(".foo"))),   "hx-trigger", "click from:closest .foo")
-		expect(.hx.trigger(.click.from(.find(".child"))),    "hx-trigger", "click from:find .child")
-		expect(.hx.trigger(.click.from(.next("input"))),     "hx-trigger", "click from:next input")
-		expect(.hx.trigger(.click.from(.previous("input"))), "hx-trigger", "click from:previous input")
+		expect(.hx.trigger(.click.from(.closest(".foo"))),   "hx-trigger", "click from:'closest .foo'")
+		expect(.hx.trigger(.click.from(.find(".child"))),    "hx-trigger", "click from:'find .child'")
+		expect(.hx.trigger(.click.from(.next("input"))),     "hx-trigger", "click from:'next input'")
+		expect(.hx.trigger(.click.from(.previous("input"))), "hx-trigger", "click from:'previous input'")
 		expect(.hx.trigger(.click.from(.next)),              "hx-trigger", "click from:next")
 		expect(.hx.trigger(.click.from(.previous)),          "hx-trigger", "click from:previous")
 
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
+
+		expect(.hx.trigger(.click.target(".foo, .bar")),             "hx-trigger", "click target:'.foo, .bar'")
+		expect(.hx.trigger(.intersect(root: "closest .list")),       "hx-trigger", "intersect root:'closest .list'")
+		expect(.hx.trigger(.intersect(rootMargin: "10px")),          "hx-trigger", "intersect rootMargin:10px")
+		expect(.hx.trigger(.intersect(rootMargin: "0px 0px -10px")), "hx-trigger", "intersect rootMargin:'0px 0px -10px'")
+
+		expect(.hx.trigger(.load, .click.from(".foo, .bar").once(), .keyUp), "hx-trigger", "load, click from:'.foo, .bar' once, keyup")
 
 		expect(.hx.trigger("my-custom-event"), "hx-trigger", "my-custom-event")
 	}
@@ -93,18 +100,19 @@ struct HTMXTests {
 
 		expect(.hx.swap(.beforeEnd.scroll(.top)),                    "hx-swap", "beforeend scroll:top")
 		expect(.hx.swap(.beforeEnd.scroll(.bottom)),                 "hx-swap", "beforeend scroll:bottom")
-		expect(.hx.swap(.innerHTML.scroll(.top, "window")),          "hx-swap", "innerHTML scroll:window:top")
-		expect(.hx.swap(.innerHTML.scroll(.bottom, "#container")),   "hx-swap", "innerHTML scroll:#container:bottom")
-		expect(.hx.swap(.innerHTML.scroll(.top, .closest(".list"))), "hx-swap", "innerHTML scroll:closest .list:top")
+		expect(.hx.swap(.innerHTML.scroll(.top, "window")),          "hx-swap", "innerHTML scroll:top scrollTarget:window")
+		expect(.hx.swap(.innerHTML.scroll(.bottom, "#container")),   "hx-swap", "innerHTML scroll:bottom scrollTarget:#container")
+		expect(.hx.swap(.innerHTML.scroll(.top, .closest(".list"))), "hx-swap", "innerHTML scroll:top scrollTarget:'closest .list'")
 
 		expect(.hx.swap(.innerHTML.show(.top)),               "hx-swap", "innerHTML show:top")
 		expect(.hx.swap(.innerHTML.show(.bottom)),            "hx-swap", "innerHTML show:bottom")
-		expect(.hx.swap(.innerHTML.show(.top, "window")),     "hx-swap", "innerHTML show:window:top")
-		expect(.hx.swap(.innerHTML.show(.bottom, "#result")), "hx-swap", "innerHTML show:#result:bottom")
+		expect(.hx.swap(.innerHTML.show(.top, "window")),     "hx-swap", "innerHTML show:top showTarget:window")
+		expect(.hx.swap(.innerHTML.show(.bottom, "#result")), "hx-swap", "innerHTML show:bottom showTarget:#result")
+		expect(.hx.swap(.innerHTML.show(.top, .closest(".list"))), "hx-swap", "innerHTML show:top showTarget:'closest .list'")
 		expect(.hx.swap(.outerHTML.showNone()),               "hx-swap", "outerHTML show:none")
 
-		expect(.hx.swap(.outerHTML.focusScroll(true)),  "hx-swap", "outerHTML focus-scroll:true")
-		expect(.hx.swap(.outerHTML.focusScroll(false)), "hx-swap", "outerHTML focus-scroll:false")
+		expect(.hx.swap(.outerHTML.focusScroll(true)),  "hx-swap", "outerHTML focusScroll:true")
+		expect(.hx.swap(.outerHTML.focusScroll(false)), "hx-swap", "outerHTML focusScroll:false")
 
 		expect(.hx.swap(.outerHTML.ignoreTitle()),      "hx-swap", "outerHTML ignoreTitle:true")
 		expect(.hx.swap(.outerHTML.ignoreTitle(true)),  "hx-swap", "outerHTML ignoreTitle:true")
@@ -117,7 +125,7 @@ struct HTMXTests {
 		expect(.hx.swap(.innerHTML.transition(true).swap(.milliseconds(200))),                        "hx-swap", "innerHTML transition:true swap:200ms")
 		expect(.hx.swap(.innerHTML.swap(.milliseconds(200)).settle(.milliseconds(100)).scroll(.top)), "hx-swap", "innerHTML swap:200ms settle:100ms scroll:top")
 		expect(.hx.swap(.innerHTML.scroll(.top).settle(.milliseconds(100)).swap(.milliseconds(200))), "hx-swap", "innerHTML scroll:top settle:100ms swap:200ms")
-		expect(.hx.swap(.outerHTML.transition(true).ignoreTitle().focusScroll(true)),                 "hx-swap", "outerHTML transition:true ignoreTitle:true focus-scroll:true")
+		expect(.hx.swap(.outerHTML.transition(true).ignoreTitle().focusScroll(true)),                 "hx-swap", "outerHTML transition:true ignoreTitle:true focusScroll:true")
 	}
 
 	@Test func `hx-target`() {

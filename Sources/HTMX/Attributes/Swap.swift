@@ -137,7 +137,7 @@ extension HTMX.Swap {
 
 	/// Specifies scrolling behavior of the target element.
 	@inlinable public consuming func scroll(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
-		appending("scroll:\(selector.rawValue)", direction.rawValue)
+		appending("scroll", direction.rawValue).appending("scrollTarget", selector.rawValue.quotedModifierValue)
 	}
 
 	/// Specifies scrolling behavior of the target element.
@@ -147,12 +147,12 @@ extension HTMX.Swap {
 
 	/// Specifies scrolling behavior of the target element.
 	@inlinable public consuming func show(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
-		appending("show:\(selector.rawValue)", direction.rawValue)
+		appending("show", direction.rawValue).appending("showTarget", selector.rawValue.quotedModifierValue)
 	}
 
 	/// Specifies to preserves focus between requests for inputs that have a defined id attribute.
 	@inlinable public consuming func focusScroll(_ enable: consuming Bool) -> Self {
-		appending("focus-scroll", .init(enable))
+		appending("focusScroll", .init(enable))
 	}
 
 	/// Specifies not to scroll.
