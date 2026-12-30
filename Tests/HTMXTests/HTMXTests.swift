@@ -45,6 +45,10 @@ struct HTMXTests {
 		expect(.hx.trigger(.intersect(root: "#scroll-container")), "hx-trigger", "intersect root:#scroll-container")
 		expect(.hx.trigger(.intersect(threshold: 0.5)),            "hx-trigger", "intersect threshold:0.5")
 
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5)),                     "hx-trigger", "intersect root:#list threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", rootMargin: "10px", threshold: 0.5)), "hx-trigger", "intersect root:#list rootMargin:10px threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5).once()),              "hx-trigger", "intersect root:#list threshold:0.5 once")
+
 		expect(.hx.trigger(.every(.seconds(1))),        "hx-trigger", "every 1s")
 		expect(.hx.trigger(.every(.milliseconds(200))), "hx-trigger", "every 200ms")
 
@@ -58,10 +62,13 @@ struct HTMXTests {
 		expect(.hx.trigger(.click.changed()),                    "hx-trigger", "click changed")
 		expect(.hx.trigger(.click.delay(.seconds(2))),           "hx-trigger", "click delay:2s")
 		expect(.hx.trigger(.click.throttle(.milliseconds(300))), "hx-trigger", "click throttle:300ms")
+		expect(.hx.trigger(.click.halt()),                       "hx-trigger", "click halt")
 
 		expect(.hx.trigger(.click.from("body")),             "hx-trigger", "click from:body")
 		expect(.hx.trigger(.click.from(.document)),          "hx-trigger", "click from:document")
 		expect(.hx.trigger(.click.from(.window)),            "hx-trigger", "click from:window")
+		expect(.hx.trigger(.click.from(.itself)),            "hx-trigger", "click from:self")
+		expect(.hx.trigger(.click.from(.outside)),           "hx-trigger", "click from:outside")
 		expect(.hx.trigger(.click.from("#foo")),             "hx-trigger", "click from:#foo")
 		expect(.hx.trigger(.click.from(.closest(".foo"))),   "hx-trigger", "click from:'closest .foo'")
 		expect(.hx.trigger(.click.from(.find(".child"))),    "hx-trigger", "click from:'find .child'")
