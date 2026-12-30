@@ -143,6 +143,7 @@ struct HTMXTests {
 		expect(.hx.swap(.innerHTML.target("li:first-child")),       "hx-swap", "innerHTML target:li:first-child")
 		expect(.hx.swap(.innerHTML.target("#list li:first-child")), "hx-swap", "innerHTML target:'#list li:first-child'")
 		expect(.hx.swap(.innerHTML.target(.closest(".list"))),      "hx-swap", "innerHTML target:'closest .list'")
+		expect(.hx.swap(.innerHTML.target(.global(.next(".list")))), "hx-swap", "innerHTML target:'global next .list'")
 		expect(.hx.swap(.default.target("#list")),                  "hx-swap", "target:#list")
 
 		expect(.hx.swap(.innerHTML.strip()),      "hx-swap", "innerHTML strip:true")
@@ -192,6 +193,13 @@ struct HTMXTests {
 		expect(.hx.target(.previous(#".item"#)),         "hx-target", "previous .item")
 		expect(.hx.target(.previous(#"tr"#)),            "hx-target", "previous tr")
 		expect(.hx.target(.previous(#"[data-active]"#)), "hx-target", "previous [data-active]")
+
+		expect(.hx.target(.findAll(".item")), "hx-target", "findAll .item")
+		expect(.hx.target(.host),             "hx-target", "host")
+
+		expect(.hx.target(.global("#result")),         "hx-target", "global #result")
+		expect(.hx.target(.global(.next(".panel"))),   "hx-target", "global next .panel")
+		expect(.hx.target(.global(.closest(".card"))), "hx-target", "global closest .card")
 	}
 
 	@Test func `hx-select`() {
@@ -268,8 +276,12 @@ struct HTMXTests {
 		expect(.hx.include(.next("#foo")),     "hx-include", "next #foo")
 		expect(.hx.include(.previous("#foo")), "hx-include", "previous #foo")
 		expect(.hx.include(.name("foo")),      "hx-include", "[name='foo']")
+		expect(.hx.include(.findAll("input")), "hx-include", "findAll input")
+		expect(.hx.include(.host),             "hx-include", "host")
+		expect(.hx.include(.global("#foo")),   "hx-include", "global #foo")
 
 		expect(.hx.include(.this, .name("foo")), "hx-include", "this, [name='foo']")
+		expect(.hx.include(.findAll("input"), "#foo"), "hx-include", "findAll input, #foo")
 	}
 
 	@Test func `hx-headers`() {
@@ -309,6 +321,13 @@ struct HTMXTests {
 	@Test func `hx-indicator`() {
 		expect(.hx.indicator(.closest(".foo")),         "hx-indicator", "closest .foo")
 		expect(.hx.indicator(.closest(".foo"), "#ind"), "hx-indicator", "closest .foo, #ind")
+
+		expect(.hx.indicator(.find(".foo")),     "hx-indicator", "find .foo")
+		expect(.hx.indicator(.next),             "hx-indicator", "next")
+		expect(.hx.indicator(.next(".foo")),     "hx-indicator", "next .foo")
+		expect(.hx.indicator(.previous),         "hx-indicator", "previous")
+		expect(.hx.indicator(.previous(".foo")), "hx-indicator", "previous .foo")
+		expect(.hx.indicator(.findAll(".foo")),  "hx-indicator", "findAll .foo")
 	}
 
 	@Test func `hx-sync`() {

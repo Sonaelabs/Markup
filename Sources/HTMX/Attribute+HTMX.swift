@@ -70,7 +70,7 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-target` attribute.
-	@inlinable public static func target(_ selector: consuming HTMX.FooSelector) -> Attribute<Tag> {
+	@inlinable public static func target(_ selector: consuming HTMX.ElementSelector) -> Attribute<Tag> {
 		.init(name: "hx-target", value: selector)
 	}
 
@@ -106,12 +106,12 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-include` attribute.
-	@inlinable public static func include(_ value: consuming HTMX.Include) -> Attribute<Tag> {
+	@inlinable public static func include(_ value: consuming HTMX.ElementSelector) -> Attribute<Tag> {
 		.init(name: "hx-include", value: value)
 	}
 
 	/// Creates an `hx-include` attribute.
-	@inlinable public static func include(_ values: HTMX.Include...) -> Attribute<Tag> {
+	@inlinable public static func include(_ values: HTMX.ElementSelector...) -> Attribute<Tag> {
 		.init(name: "hx-include", values: values, separator: ", ")
 	}
 
@@ -176,24 +176,24 @@ extension Attribute.hx {
 extension Attribute.hx {
 
 	/// Creates an `hx-indicator` attribute.
-	@inlinable public static func indicator(_ value: consuming HTMX.Indicator) -> Attribute<Tag> {
+	@inlinable public static func indicator(_ value: consuming HTMX.ElementSelector) -> Attribute<Tag> {
 		.init(name: "hx-indicator", value: value)
 	}
 
 	/// Creates an `hx-indicator` attribute.
-	@inlinable public static func indicator(_ values: HTMX.Indicator...) -> Attribute<Tag> {
+	@inlinable public static func indicator(_ values: HTMX.ElementSelector...) -> Attribute<Tag> {
 		.init(name: "hx-indicator", values: values, separator: ", ")
 	}
 
 	// TODO: hx-status
 
 	/// Creates an `hx-sync` attribute.
-	@inlinable public static func sync(_ selector: consuming HTMX.FooSelector) -> Attribute<Tag> {
+	@inlinable public static func sync(_ selector: consuming HTMX.ElementSelector) -> Attribute<Tag> {
 		.init(name: "hx-sync", value: selector)
 	}
 
 	/// Creates an `hx-sync` attribute.
-	@inlinable public static func sync(_ selector: consuming HTMX.FooSelector, _ strategy: consuming HTMX.SyncStrategy) -> Attribute<Tag> {
+	@inlinable public static func sync(_ selector: consuming HTMX.ElementSelector, _ strategy: consuming HTMX.SyncStrategy) -> Attribute<Tag> {
 		let modification = selector.rawValue + ":\(strategy.rawValue)"
 		return .init(name: "hx-sync", value: modification)
 	}
@@ -204,7 +204,7 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-disable` attribute.
-	@inlinable public static func disable(_ selector: consuming HTMX.FooSelector) -> Attribute<Tag> {
+	@inlinable public static func disable(_ selector: consuming HTMX.ElementSelector) -> Attribute<Tag> {
 		.init(name: "hx-disable", value: selector)
 	}
 
