@@ -19,5 +19,5 @@ public enum LineJoin: String, Sendable {
 	case arcs
 
 	/// Specifies a `miter-clip` join.
-	case miterClip
+	case miterClip = "miter-clip"
 }

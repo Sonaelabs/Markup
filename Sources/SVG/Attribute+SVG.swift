@@ -123,7 +123,7 @@ extension Attribute where Tag: SVG.Trait.Fill {
 
 	/// Creates a `fill-rule` attribute.
 	@inlinable public static func fill(rule: consuming FillRule) -> Self {
-		.init(name: "fill-opacity", value: rule)
+		.init(name: "fill-rule", value: rule)
 	}
 }
 
