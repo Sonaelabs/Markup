@@ -88,12 +88,12 @@ struct ValueTypeTests {
 	@Test func booleanLiteralValues() {
 		let editable: ContentEditable = true
 		let notEditable: ContentEditable = false
-		let current: Current = true
-		let notCurrent: Current = false
-		let popup: HasPopup = true
-		let noPopup: HasPopup = false
-		let pressed: Pressed = true
-		let notPressed: Pressed = false
+		let current: ARIA.Current = true
+		let notCurrent: ARIA.Current = false
+		let popup: ARIA.HasPopup = true
+		let noPopup: ARIA.HasPopup = false
+		let pressed: ARIA.Pressed = true
+		let notPressed: ARIA.Pressed = false
 
 		#expect(editable == .enabled)
 		#expect(notEditable == .disabled)
