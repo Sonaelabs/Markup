@@ -492,6 +492,11 @@ extension Attribute where Tag: HTML.Trait.Max {
 	@inlinable public static func max(_ value: consuming Int) -> Self {
 		.init(name: "max", value: value)
 	}
+
+	/// Specifies the maximum value.
+	@inlinable public static func max(_ value: consuming Double) -> Self {
+		.init(name: "max", value: value)
+	}
 }
 
 // MARK: -
@@ -531,6 +536,11 @@ extension Attribute where Tag: HTML.Trait.Min {
 
 	/// Specifies how much work the task requires in total.
 	@inlinable public static func min(_ value: consuming Int) -> Self {
+		.init(name: "min", value: value)
+	}
+
+	/// Specifies the minimum value.
+	@inlinable public static func min(_ value: consuming Double) -> Self {
 		.init(name: "min", value: value)
 	}
 }
@@ -1025,6 +1035,16 @@ extension Attribute where Tag == HTML.Input {
 		.init(name: "list", value: id)
 	}
 
+	/// Specifies the maximum value, e.g. a date or time.
+	@inlinable public static func max(_ value: consuming String) -> Self {
+		.init(name: "max", value: value)
+	}
+
+	/// Specifies the minimum value, e.g. a date or time.
+	@inlinable public static func min(_ value: consuming String) -> Self {
+		.init(name: "min", value: value)
+	}
+
 	/// Specifies a regular expression that the value is checked against.
 	@inlinable public static func pattern(_ value: consuming String) -> Self {
 		.init(name: "pattern", value: value)
@@ -1032,6 +1052,16 @@ extension Attribute where Tag == HTML.Input {
 
 	/// Specifies the legal number intervals.
 	@inlinable public static func step(_ value: consuming Int) -> Self {
+		.init(name: "step", value: value)
+	}
+
+	/// Specifies the legal number intervals.
+	@inlinable public static func step(_ value: consuming Double) -> Self {
+		.init(name: "step", value: value)
+	}
+
+	/// Specifies that any value is allowed, without a fixed interval.
+	@inlinable public static func step(_ value: consuming Step) -> Self {
 		.init(name: "step", value: value)
 	}
 
@@ -1095,13 +1125,28 @@ extension Attribute where Tag == HTML.Meter {
 		.init(name: "high", value: value)
 	}
 
+	/// Specifies the range where the gauge's value is considered to be a high value.
+	@inlinable public static func high(_ value: consuming Double) -> Self {
+		.init(name: "high", value: value)
+	}
+
 	/// Specifies the range where the gauge's value is considered to be a low value.
 	@inlinable public static func low(_ value: consuming Int) -> Self {
 		.init(name: "low", value: value)
 	}
 
+	/// Specifies the range where the gauge's value is considered to be a low value.
+	@inlinable public static func low(_ value: consuming Double) -> Self {
+		.init(name: "low", value: value)
+	}
+
 	/// Specifies the range where the gauge's value is considered to be an optimal value.
 	@inlinable public static func optimum(_ value: consuming Int) -> Self {
+		.init(name: "optimum", value: value)
+	}
+
+	/// Specifies the range where the gauge's value is considered to be an optimal value.
+	@inlinable public static func optimum(_ value: consuming Double) -> Self {
 		.init(name: "optimum", value: value)
 	}
 }
