@@ -27,6 +27,7 @@ extension HTML.Trait {
 	public protocol Maxlength {}
 	public protocol Media {}
 	public protocol Min {}
+	public protocol Minlength {}
 	public protocol Multiple {}
 	public protocol Name {}
 	public protocol Open {}
@@ -511,6 +512,19 @@ extension Attribute where Tag: HTML.Trait.Min {
 	/// Specifies how much work the task requires in total.
 	@inlinable public static func min(_ value: consuming Int) -> Self {
 		.init(name: "min", value: value)
+	}
+}
+
+// MARK: -
+
+extension HTML.Input: HTML.Trait.Minlength {}
+extension HTML.Textarea: HTML.Trait.Minlength {}
+
+extension Attribute where Tag: HTML.Trait.Minlength {
+
+	/// Specifies the minimum number of characters allowed in the element.
+	@inlinable public static func minLength(_ count: consuming Int) -> Self {
+		.init(name: "minlength", value: count)
 	}
 }
 
