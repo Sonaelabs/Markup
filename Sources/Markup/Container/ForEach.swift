@@ -25,19 +25,3 @@ public struct ForEach<Content: Node>: Node {
 		}
 	}
 }
-
-//// MARK: -
-//
-//extension ForEach {
-//
-//	/// Creates a node that builds content based on data of a `Sequence`.
-//	///
-//	/// - Parameters:
-//	///   - data: The data source that will be mapped using `build`.
-//	///   - build: The closure that transforms data elements into nodes.
-//	@inlinable public init<Data: Sequence, Content: Node>(_ data: Data, @ContentBuilder build: (Data.Element) -> Content)
-//	where Source == LazyMapSequence<Data, Content>, Data.Element: Sendable {
-//		let source = data.lazy.map(build)
-//		self.init(source)
-//	}
-//}
