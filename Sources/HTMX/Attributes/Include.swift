@@ -19,14 +19,6 @@ extension HTMX {
 
 // MARK: -
 
-extension HTMX.Include {
-
-	/// Creates an `inherit` attribute value.
-	@inlinable public static var inherit: Self { "inherit" }
-}
-
-// MARK: -
-
 extension HTMX.Include: ExpressibleByStringLiteral {
 
 	/// Creates an instance using a string literal.

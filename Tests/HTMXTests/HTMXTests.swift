@@ -195,7 +195,7 @@ struct HTMXTests {
 		expect(.hx.include(.previous("#foo")), "hx-include", "previous #foo")
 		expect(.hx.include(.name("foo")),      "hx-include", "[name='foo']")
 
-		expect(.hx.include(.inherit, .name("foo")), "hx-include", "inherit, [name='foo']")
+		expect(.hx.include(.this, .name("foo")), "hx-include", "this, [name='foo']")
 	}
 
 	@Test func `hx-headers`() {
@@ -233,9 +233,8 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-indicator`() {
-		expect(.hx.indicator(.inherit),         "hx-indicator", "inherit")
-		expect(.hx.indicator(.closest(".foo")), "hx-indicator", "closest .foo")
-		expect(.hx.indicator(.inherit, "#ind"), "hx-indicator", "inherit, #ind")
+		expect(.hx.indicator(.closest(".foo")),         "hx-indicator", "closest .foo")
+		expect(.hx.indicator(.closest(".foo"), "#ind"), "hx-indicator", "closest .foo, #ind")
 	}
 
 	@Test func `hx-sync`() {
@@ -252,8 +251,6 @@ struct HTMXTests {
 
 	@Test func `hx-disable`() {
 		expect(.hx.disable(.this), "hx-disable", "this")
-//		expect(.hx.disable(.inherit), "hx-disable", "inherit")
-//		expect(.hx.disable(.inherit, #foo), "hx-disable", "inherit, #foo")
 		expect(.hx.disable(.find("button")), "hx-disable", "find button")
 	}
 
