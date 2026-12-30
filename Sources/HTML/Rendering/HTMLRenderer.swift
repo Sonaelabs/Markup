@@ -52,9 +52,6 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 	}
 
 	/// Renders an HTML element's starting tag and attributes.
-	///
-	/// In debug builds, an assertion checks that no attribute name occurs more than once,
-	/// because browsers only use the first one.
 	@inlinable public mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {
 		assert(attributes.duplicateName() == nil, "The element `\(tag.name)` must not have more than one `\(attributes.duplicateName() ?? "")` attribute")
 
