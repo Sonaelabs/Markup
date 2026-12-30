@@ -59,6 +59,10 @@ struct AttributeRenderingTests {
 		#expect(rect(.x(1), .y(2)).draw() == #"<rect x="1" y="2" />"#)
 		#expect(rect(.x(1, .cm), .y(2, .em)).draw() == #"<rect x="1cm" y="2em" />"#)
 		#expect(rect(.x(10%), .y(20%)).draw() == #"<rect x="10%" y="20%" />"#)
+
+		#expect(pattern(.x(1), .y(2)).draw() == #"<pattern x="1" y="2" />"#)
+		#expect(pattern(.x(1, .cm), .y(2, .em)).draw() == #"<pattern x="1cm" y="2em" />"#)
+		#expect(pattern(.x(10%), .y(20%)).draw() == #"<pattern x="10%" y="20%" />"#)
 	}
 
 	@Test func renderPoints() {
@@ -79,6 +83,10 @@ struct AttributeRenderingTests {
 		#expect(rect(.width(1), .height(2)).draw() == #"<rect width="1" height="2" />"#)
 		#expect(rect(.width(1, .cm), .height(2, .em)).draw() == #"<rect width="1cm" height="2em" />"#)
 		#expect(rect(.width(10%), .height(20%)).draw() == #"<rect width="10%" height="20%" />"#)
+
+		#expect(pattern(.width(1), .height(2)).draw() == #"<pattern width="1" height="2" />"#)
+		#expect(pattern(.width(1, .cm), .height(2, .em)).draw() == #"<pattern width="1cm" height="2em" />"#)
+		#expect(pattern(.width(10%), .height(20%)).draw() == #"<pattern width="10%" height="20%" />"#)
 	}
 
 	@Test func renderStroke() {
