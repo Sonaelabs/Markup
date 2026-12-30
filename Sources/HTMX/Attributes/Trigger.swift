@@ -240,6 +240,16 @@ extension HTMX.Trigger {
 	@inlinable public static var unload: Self { "unload" }
 }
 
+// MARK: - Custom Events
+
+extension HTMX.Trigger {
+
+	/// Creates a trigger that listens for a custom event by name.
+	@inlinable public static func event(_ name: consuming String) -> Self {
+		.init(rawValue: name)
+	}
+}
+
 // MARK: - Polling
 
 extension HTMX.Trigger {
