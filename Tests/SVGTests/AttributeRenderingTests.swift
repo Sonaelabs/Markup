@@ -13,16 +13,134 @@ struct AttributeRenderingTests {
 		#expect(rect(.x(1), .y(2), .width(30%), .height(4, .cm)).draw() == #"<rect x="1" y="2" width="30%" height="4cm" />"#)
 	}
 
-	@Test func renderFillRule() {
+	@Test func renderCenter() {
+		#expect(circle(.cx(1), .cy(2)).draw() == #"<circle cx="1" cy="2" />"#)
+		#expect(circle(.cx(1, .cm), .cy(2, .em)).draw() == #"<circle cx="1cm" cy="2em" />"#)
+		#expect(circle(.cx(10%), .cy(20%)).draw() == #"<circle cx="10%" cy="20%" />"#)
+	}
+
+	@Test func renderCorner() {
+		#expect(rect(.rx(1), .ry(2)).draw() == #"<rect rx="1" ry="2" />"#)
+		#expect(rect(.rx(1, .cm), .ry(2, .em)).draw() == #"<rect rx="1cm" ry="2em" />"#)
+		#expect(rect(.rx(10%), .ry(20%)).draw() == #"<rect rx="10%" ry="20%" />"#)
+	}
+
+	@Test func renderFill() {
+		#expect(path(.fill(.none)).draw() == #"<path fill="none" />"#)
+		#expect(path(.fill(opacity: 0.5)).draw() == #"<path fill-opacity="0.5" />"#)
+		#expect(path(.fill(opacity: "50%")).draw() == #"<path fill-opacity="50%" />"#)
+
 		#expect(path(.fill(rule: .nonzero)).draw() == #"<path fill-rule="nonzero" />"#)
 		#expect(path(.fill(rule: .evenodd)).draw() == #"<path fill-rule="evenodd" />"#)
 	}
 
-	@Test func renderMiterClipLineJoin() {
+	@Test func renderLinear() {
+		#expect(line(.x1(1), .y1(2)).draw() == #"<line x1="1" y1="2" />"#)
+		#expect(line(.x1(1, .cm), .y1(2, .em)).draw() == #"<line x1="1cm" y1="2em" />"#)
+		#expect(line(.x1(10%), .y1(20%)).draw() == #"<line x1="10%" y1="20%" />"#)
+
+		#expect(line(.x2(1), .y2(2)).draw() == #"<line x2="1" y2="2" />"#)
+		#expect(line(.x2(1, .cm), .y2(2, .em)).draw() == #"<line x2="1cm" y2="2em" />"#)
+		#expect(line(.x2(10%), .y2(20%)).draw() == #"<line x2="10%" y2="20%" />"#)
+	}
+
+	@Test func renderOpacity() {
+		#expect(g(.opacity(0.5)).draw() == #"<g opacity="0.5" />"#)
+		#expect(g(.opacity("50%")).draw() == #"<g opacity="50%" />"#)
+	}
+
+	@Test func renderOrigin() {
+		#expect(rect(.x(1), .y(2)).draw() == #"<rect x="1" y="2" />"#)
+		#expect(rect(.x(1, .cm), .y(2, .em)).draw() == #"<rect x="1cm" y="2em" />"#)
+		#expect(rect(.x(10%), .y(20%)).draw() == #"<rect x="10%" y="20%" />"#)
+	}
+
+	@Test func renderPoints() {
+		#expect(polygon(.points("0,0 10,0 5,10")).draw() == #"<polygon points="0,0 10,0 5,10" />"#)
+	}
+
+	@Test func renderRadius() {
+		#expect(circle(.r(1)).draw() == #"<circle r="1" />"#)
+		#expect(circle(.r(1, .cm)).draw() == #"<circle r="1cm" />"#)
+		#expect(circle(.r(10%)).draw() == #"<circle r="10%" />"#)
+	}
+
+	@Test func renderSize() {
+		#expect(rect(.width(1), .height(2)).draw() == #"<rect width="1" height="2" />"#)
+		#expect(rect(.width(1, .cm), .height(2, .em)).draw() == #"<rect width="1cm" height="2em" />"#)
+		#expect(rect(.width(10%), .height(20%)).draw() == #"<rect width="10%" height="20%" />"#)
+	}
+
+	@Test func renderStroke() {
+		#expect(path(.stroke(.currentColor)).draw() == #"<path stroke="currentColor" />"#)
+		#expect(path(.stroke(dashArray: "4 2")).draw() == #"<path stroke-dasharray="4 2" />"#)
+		#expect(path(.stroke(dashOffset: "1")).draw() == #"<path stroke-dashoffset="1" />"#)
+		#expect(path(.stroke(miterLimit: "4")).draw() == #"<path stroke-miterlimit="4" />"#)
+		#expect(path(.stroke(opacity: 0.5)).draw() == #"<path stroke-opacity="0.5" />"#)
+		#expect(path(.stroke(width: 1.5)).draw() == #"<path stroke-width="1.5" />"#)
+		#expect(path(.stroke(width: 10%)).draw() == #"<path stroke-width="10%" />"#)
+
+		#expect(path(.stroke(lineCap: .butt)).draw() == #"<path stroke-linecap="butt" />"#)
+		#expect(path(.stroke(lineCap: .round)).draw() == #"<path stroke-linecap="round" />"#)
+		#expect(path(.stroke(lineCap: .square)).draw() == #"<path stroke-linecap="square" />"#)
+
+		#expect(path(.stroke(lineJoin: .miter)).draw() == #"<path stroke-linejoin="miter" />"#)
+		#expect(path(.stroke(lineJoin: .round)).draw() == #"<path stroke-linejoin="round" />"#)
+		#expect(path(.stroke(lineJoin: .bevel)).draw() == #"<path stroke-linejoin="bevel" />"#)
+		#expect(path(.stroke(lineJoin: .arcs)).draw() == #"<path stroke-linejoin="arcs" />"#)
 		#expect(path(.stroke(lineJoin: .miterClip)).draw() == #"<path stroke-linejoin="miter-clip" />"#)
 	}
 
-	@Test func renderPaintWithPercentageAlpha() {
+	@Test func renderViewBox() {
+		#expect(symbol(.viewBox(-1, 0, 24, 16)).draw() == #"<symbol viewBox="-1 0 24 16" />"#)
+	}
+
+	@Test func renderSVGAttributes() {
+		#expect(svg(.preserveAspectRatio("xMidYMid meet")).draw() == #"<svg preserveAspectRatio="xMidYMid meet" />"#)
+		#expect(svg(.xmlns("http://www.w3.org/2000/svg")).draw() == #"<svg xmlns="http://www.w3.org/2000/svg" />"#)
+	}
+
+	@Test func renderPathData() {
+		#expect(path(.d("M0 0L10 10Z")).draw() == #"<path d="M0 0L10 10Z" />"#)
+	}
+
+	@Test func renderLength() {
+		#expect(rect(.x(1, .px)).draw() == #"<rect x="1px" />"#)
+		#expect(rect(.x(1, .pt)).draw() == #"<rect x="1pt" />"#)
+		#expect(rect(.x(1, .pc)).draw() == #"<rect x="1pc" />"#)
+		#expect(rect(.x(1, .in)).draw() == #"<rect x="1in" />"#)
+		#expect(rect(.x(1, .cm)).draw() == #"<rect x="1cm" />"#)
+		#expect(rect(.x(1, .mm)).draw() == #"<rect x="1mm" />"#)
+		#expect(rect(.x(1, .Q)).draw() == #"<rect x="1Q" />"#)
+
+		#expect(rect(.x(1, .em)).draw() == #"<rect x="1em" />"#)
+		#expect(rect(.x(1, .ex)).draw() == #"<rect x="1ex" />"#)
+		#expect(rect(.x(1, .ch)).draw() == #"<rect x="1ch" />"#)
+		#expect(rect(.x(1, .cap)).draw() == #"<rect x="1cap" />"#)
+		#expect(rect(.x(1, .rem)).draw() == #"<rect x="1rem" />"#)
+
+		#expect(rect(.x(1, .vw)).draw() == #"<rect x="1vw" />"#)
+		#expect(rect(.x(1, .vh)).draw() == #"<rect x="1vh" />"#)
+		#expect(rect(.x(1, .vmin)).draw() == #"<rect x="1vmin" />"#)
+		#expect(rect(.x(1, .vmax)).draw() == #"<rect x="1vmax" />"#)
+	}
+
+	@Test func renderPaint() {
+		#expect(path(.fill(.none)).draw() == #"<path fill="none" />"#)
+		#expect(path(.fill(.transparent)).draw() == #"<path fill="transparent" />"#)
+		#expect(path(.fill(.currentColor)).draw() == #"<path fill="currentColor" />"#)
+
+		#expect(path(.fill(.inherit)).draw() == #"<path fill="inherit" />"#)
+		#expect(path(.fill(.initial)).draw() == #"<path fill="initial" />"#)
+		#expect(path(.fill(.unset)).draw() == #"<path fill="unset" />"#)
+		#expect(path(.fill(.revert)).draw() == #"<path fill="revert" />"#)
+		#expect(path(.fill(.revertLayer)).draw() == #"<path fill="revert-layer" />"#)
+
+		#expect(path(.fill(.rgb(255, 0, 0))).draw() == #"<path fill="rgb(255 0 0)" />"#)
+		#expect(path(.fill(.rgb(100%, 0%, 50%))).draw() == #"<path fill="rgb(100% 0% 50%)" />"#)
+		#expect(path(.fill(.rgb(255, 0, 0, 0.5))).draw() == #"<path fill="rgb(255 0 0 / 0.5)" />"#)
 		#expect(path(.fill(.rgb(255, 0, 0, 50%))).draw() == #"<path fill="rgb(255 0 0 / 50%)" />"#)
+
+		#expect(path(.fill("#ff0000")).draw() == ##"<path fill="#ff0000" />"##)
 	}
 }
