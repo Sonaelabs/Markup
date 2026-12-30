@@ -13,6 +13,12 @@ struct AttributeRenderingTests {
 		#expect(rect(.x(1), .y(2), .width(30%), .height(4, .cm)).draw() == #"<rect x="1" y="2" width="30%" height="4cm" />"#)
 	}
 
+	@Test func renderPatternAttributes() {
+		#expect(pattern(.x(1), .y(2), .width(3), .height(4)).draw() == #"<pattern x="1" y="2" width="3" height="4" />"#)
+		#expect(pattern(.x(1, .cm), .y(2, .em), .width(3, .px), .height(4, .mm)).draw() == #"<pattern x="1cm" y="2em" width="3px" height="4mm" />"#)
+		#expect(pattern(.x(10%), .y(20%), .width(30%), .height(40%)).draw() == #"<pattern x="10%" y="20%" width="30%" height="40%" />"#)
+	}
+
 	@Test func renderCenter() {
 		#expect(circle(.cx(1), .cy(2)).draw() == #"<circle cx="1" cy="2" />"#)
 		#expect(circle(.cx(1, .cm), .cy(2, .em)).draw() == #"<circle cx="1cm" cy="2em" />"#)
@@ -63,6 +69,10 @@ struct AttributeRenderingTests {
 		#expect(circle(.r(1)).draw() == #"<circle r="1" />"#)
 		#expect(circle(.r(1, .cm)).draw() == #"<circle r="1cm" />"#)
 		#expect(circle(.r(10%)).draw() == #"<circle r="10%" />"#)
+
+		#expect(radialGradient(.r(1)).draw() == #"<radialGradient r="1" />"#)
+		#expect(radialGradient(.r(1, .cm)).draw() == #"<radialGradient r="1cm" />"#)
+		#expect(radialGradient(.r(10%)).draw() == #"<radialGradient r="10%" />"#)
 	}
 
 	@Test func renderSize() {
