@@ -26,7 +26,7 @@ public struct Percentage: PercentRepresentable, Equatable, Sendable {
 postfix operator %
 
 public postfix func %<T: PercentRepresentable>(value: Double) -> T {
-	.init(rawValue: "\(value)%")
+	.init(rawValue: "\(value.formatted)%")
 }
 
 public postfix func %<T: PercentRepresentable>(value: Int) -> T {

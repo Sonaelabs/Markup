@@ -18,7 +18,7 @@ extension Number: ExpressibleByFloatLiteral {
 
 	/// Creates an instance using a float literal.
 	@inlinable public init(floatLiteral value: Double) {
-		self.init(rawValue: .init(value))
+		self.init(rawValue: value.formatted)
 	}
 }
 

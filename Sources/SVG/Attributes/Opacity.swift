@@ -17,7 +17,7 @@ public struct Opacity: RawRepresentable, Sendable {
 extension Opacity: ExpressibleByFloatLiteral {
 
 	@inlinable public init(floatLiteral value: Double) {
-		self.init(rawValue: .init(value))
+		self.init(rawValue: value.formatted)
 	}
 }
 
