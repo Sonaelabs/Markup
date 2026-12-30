@@ -189,6 +189,18 @@ struct HTMXTests {
 	@Test func `hx-vals`() {
 		expect(.hx.vals(["foo": "bar"]),              "hx-vals", #"{"foo": "bar"}"#)
 		expect(.hx.vals(["foo": "bar", "baz": "13"]), "hx-vals", #"{"foo": "bar", "baz": "13"}"#)
+
+		expect(.hx.vals([#"a"b"#: "foo"]), "hx-vals", #"{"a\"b": "foo"}"#)
+		expect(.hx.vals(["foo": #"a"b"#]), "hx-vals", #"{"foo": "a\"b"}"#)
+		expect(.hx.vals([#"a\b"#: "foo"]), "hx-vals", #"{"a\\b": "foo"}"#)
+		expect(.hx.vals(["foo": #"a\b"#]), "hx-vals", #"{"foo": "a\\b"}"#)
+		expect(.hx.vals(["a\nb": "foo"]),  "hx-vals", #"{"a\nb": "foo"}"#)
+		expect(.hx.vals(["foo": "a\nb"]),  "hx-vals", #"{"foo": "a\nb"}"#)
+	}
+
+	@Test func `hx-vals escapes for JSON and HTML`() {
+		let html = div(.hx.vals(["name": #"a "b""#])) {}
+		#expect(html.write() == #"<div hx-vals="{&quot;name&quot;: &quot;a \&quot;b\&quot;&quot;}"></div>"#)
 	}
 
 	@Test func `hx-include`() {

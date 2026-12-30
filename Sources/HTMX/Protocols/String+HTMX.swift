@@ -14,4 +14,30 @@ extension String {
 		guard contains("\"") else { return "\"\(self)\"" }
 		return "<\(self)/>"
 	}
+
+	/// The string as a JSON string literal, including the surrounding quotes.
+	///
+	/// Only escapes for JSON. The renderer escapes the quotes for the attribute.
+	@usableFromInline var jsonStringLiteral: String {
+		var literal = "\""
+
+		// Not characters: "\r\n" is a single `Character`.
+		for scalar in unicodeScalars {
+			switch scalar {
+				case "\"": literal.append("\\\"")
+				case "\\": literal.append("\\\\")
+				case "\n": literal.append("\\n")
+				case "\r": literal.append("\\r")
+				case "\t": literal.append("\\t")
+				case ..<" ":
+					let digits = String(scalar.value, radix: 16, uppercase: true)
+					literal.append(scalar.value < 0x10 ? "\\u000" : "\\u00")
+					literal.append(digits)
+				default: literal.unicodeScalars.append(scalar)
+			}
+		}
+
+		literal.append("\"")
+		return literal
+	}
 }
