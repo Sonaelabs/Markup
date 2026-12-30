@@ -58,6 +58,11 @@ extension Attribute where Tag: HTML.Tag {
 		.init(name: "accesskey", value: .init(value))
 	}
 
+	/// Specifies how text input is automatically capitalized by a virtual keyboard.
+	@inlinable public static func autocapitalize(_ value: consuming Autocapitalize) -> Self {
+		.init(name: "autocapitalize", value: value)
+	}
+
 	/// Specifies that an element should automatically get focus when the page loads.
 	@inlinable public static var autofocus: Self {
 		.init(name: "autofocus")
