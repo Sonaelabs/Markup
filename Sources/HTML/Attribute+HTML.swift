@@ -89,7 +89,10 @@ extension Attribute where Tag: HTML.Tag {
 	}
 
 	/// Specifies custom data private to the page or application.
-	@inlinable public static func data(_ key: consuming String, value: consuming String) -> Self {
+	///
+	/// The key is a `StaticString`, because it becomes part of the attribute name
+	/// and must not come from user input.
+	@inlinable public static func data(_ key: consuming StaticString, value: consuming String) -> Self {
 		.init(name: "data-\(key)", value: value)
 	}
 

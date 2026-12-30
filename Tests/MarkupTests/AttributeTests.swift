@@ -68,6 +68,45 @@ struct AttributeTests {
 		#expect(FooAttribute(name: "key", value: Character("k")).value == "k")
 	}
 
+	// MARK: - Names
+
+	@Test(arguments: ["hx-status:422", "data-a&b", "@click", "viewBox", "data-größe"])
+	func acceptsValidName(name: String) {
+		#expect(FooAttribute(name: name).name == name)
+		#expect(FooAttribute(name: name, value: "foo").name == name)
+	}
+
+	@Test(arguments: ["", " ", "a b", "a\tb", "a\nb", "a\r\nb", "a\u{A0}b", "a\0", "a\u{7F}", "a\"", "a'", "a>", "a/", "a=", "a=\u{301}"])
+	func detectsInvalidName(name: String) {
+		#expect(!name.isAttributeName)
+	}
+
+	#if DEBUG
+	@Test func rejectsEmptyName() async {
+		await #expect(processExitsWith: .failure) {
+			_ = Attribute<Tags.foo>(name: "")
+		}
+	}
+
+	@Test func rejectsInvalidName() async {
+		await #expect(processExitsWith: .failure) {
+			_ = Attribute<Tags.foo>(name: "a b")
+		}
+	}
+
+	@Test func rejectsInvalidNameWithValue() async {
+		await #expect(processExitsWith: .failure) {
+			_ = Attribute<Tags.foo>(name: "a>", value: "foo")
+		}
+	}
+
+	@Test func rejectsInvalidNameWithConvertedValue() async {
+		await #expect(processExitsWith: .failure) {
+			_ = Attribute<Tags.foo>(name: "a=", value: 42)
+		}
+	}
+	#endif
+
 	// MARK: - Values
 
 	@Test func valueFromStringLiteral() async throws {

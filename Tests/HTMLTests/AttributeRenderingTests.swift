@@ -127,6 +127,14 @@ struct AttributeRenderingTests {
 		expect(p(.data("multi-part", value: "")) {}, #"<p data-multi-part=""></p>"#)
 	}
 
+	#if DEBUG
+	@Test func dataRejectsInvalidKey() async {
+		await #expect(processExitsWith: .failure) {
+			_ = Attribute<HTML.P>.data("a b", value: "")
+		}
+	}
+	#endif
+
 	@Test func renderGlobalAttributesOnVoidElement() {
 		expect(img(.id("logo"), .class("brand"), .hidden), #"<img id="logo" class="brand" hidden>"#)
 	}
