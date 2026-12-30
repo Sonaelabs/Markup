@@ -3,6 +3,7 @@
 // Released under the MIT License.
 //
 
+import enum HTML.HTML
 import Testing
 import SVG
 
@@ -160,6 +161,37 @@ struct AttributeRenderingTests {
 		#expect(path(.fill(.rgb(255, 0, 0, 50%))).draw() == #"<path fill="rgb(255 0 0 / 50%)" />"#)
 
 		#expect(path(.fill("#ff0000")).draw() == ##"<path fill="#ff0000" />"##)
+	}
+
+	@Test func renderSharedAttributes() {
+		#expect(g(.id("grid"), .class("lines")).draw() == #"<g id="grid" class="lines" />"#)
+		#expect(linearGradient(.id("sky")).draw() == #"<linearGradient id="sky" />"#)
+
+		#expect(path(.class("thin", "dashed")).draw() == #"<path class="thin dashed" />"#)
+		#expect(path(.class(["thin", "dashed"])).draw() == #"<path class="thin dashed" />"#)
+
+		#expect(text(.lang("de-DE")).draw() == #"<text lang="de-DE" />"#)
+		#expect(path(.tabIndex(0)).draw() == #"<path tabindex="0" />"#)
+		#expect(path(.autofocus).draw() == #"<path autofocus />"#)
+		#expect(path(.data("series", value: "a")).draw() == #"<path data-series="a" />"#)
+	}
+
+	@Test func renderAccessibilityAttributes() {
+		#expect(path(.role(.img), .aria.label("Arrow")).draw() == #"<path role="img" aria-label="Arrow" />"#)
+		#expect(g(.aria.labelled(by: "name", "unit")).draw() == #"<g aria-labelledby="name unit" />"#)
+		#expect(g(.aria.hidden).draw() == #"<g aria-hidden="true" />"#)
+	}
+
+	@Test func renderSharedAttributesOnRoot() {
+		#expect(svg(.id("logo"), .role(.img), .hidden, .viewBox(0, 0, 24, 24)).draw() == #"<svg id="logo" role="img" hidden viewBox="0 0 24 24" />"#)
+	}
+
+	@Test func childElementsAreNotHTMLTags() {
+		let root: Any.Type = SVG.self
+		let child: Any.Type = SVG.G.self
+
+		#expect(root is any HTML.Tag.Type)
+		#expect(!(child is any HTML.Tag.Type))
 	}
 
 	#if DEBUG

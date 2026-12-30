@@ -37,6 +37,7 @@ extension HTML.Trait {
 	public protocol Readonly {}
 	public protocol Required {}
 	public protocol Rowspan {}
+	public protocol Shared {}
 	public protocol Size {}
 	public protocol Sizes {}
 	public protocol Sizing {}
@@ -47,6 +48,54 @@ extension HTML.Trait {
 	public protocol `Type` {}
 	public protocol Usemap {}
 	public protocol Value {}
+}
+
+// MARK: -
+
+extension Attribute where Tag: HTML.Trait.Shared {
+
+	/// Specifies that an element should automatically get focus when the page loads.
+	@inlinable public static var autofocus: Self {
+		.init(name: "autofocus")
+	}
+
+	/// Specifies one or more class names for an element.
+	@inlinable public static func `class`(_ value: consuming String) -> Self {
+		.init(name: "class", value: value)
+	}
+
+	/// Specifies one or more class names for an element.
+	@inlinable public static func `class`(_ values: consuming [String]) -> Self {
+		.class(values.joined(separator: " "))
+	}
+
+	/// Specifies one or more class names for an element.
+	@inlinable public static func `class`(_ values: String...) -> Self {
+		.class(values)
+	}
+
+	/// Specifies custom data private to the page or application.
+	///
+	/// The key is a `StaticString`, because it becomes part of the attribute name
+	/// and must not come from user input.
+	@inlinable public static func data(_ key: consuming StaticString, value: consuming String) -> Self {
+		.init(name: "data-\(key)", value: value)
+	}
+
+	/// Specifies a unique id for an element.
+	@inlinable public static func id(_ id: consuming Identifier) -> Self {
+		.init(name: "id", value: id)
+	}
+
+	/// Specifies the language of the content in an element.
+	@inlinable public static func lang(_ value: consuming String) -> Self {
+		.init(name: "lang", value: value)
+	}
+
+	/// Specifies the tab order of an element.
+	@inlinable public static func tabIndex(_ value: consuming Int) -> Self {
+		.init(name: "tabindex", value: value)
+	}
 }
 
 // MARK: -
@@ -63,37 +112,9 @@ extension Attribute where Tag: HTML.Tag {
 		.init(name: "autocapitalize", value: value)
 	}
 
-	/// Specifies that an element should automatically get focus when the page loads.
-	@inlinable public static var autofocus: Self {
-		.init(name: "autofocus")
-	}
-
-	/// Specifies one or more class names for an HTML element.
-	@inlinable public static func `class`(_ value: consuming String) -> Self {
-		.init(name: "class", value: value)
-	}
-
-	/// Specifies one or more class names for an HTML element.
-	@inlinable public static func `class`(_ values: consuming [String]) -> Self {
-		.class(values.joined(separator: " "))
-	}
-
-	/// Specifies one or more class names for an HTML element.
-	@inlinable public static func `class`(_ values: String...) -> Self {
-		.class(values)
-	}
-
 	/// Specifies whether the content of an HTML element is editable or not.
 	@inlinable public static func contentEditable(_ value: consuming ContentEditable) -> Self {
 		.init(name: "contenteditable", value: value.rawValue)
-	}
-
-	/// Specifies custom data private to the page or application.
-	///
-	/// The key is a `StaticString`, because it becomes part of the attribute name
-	/// and must not come from user input.
-	@inlinable public static func data(_ key: consuming StaticString, value: consuming String) -> Self {
-		.init(name: "data-\(key)", value: value)
 	}
 
 	/// Specifies the direction of the text in an HTML element.
@@ -116,11 +137,6 @@ extension Attribute where Tag: HTML.Tag {
 		.init(name: "hidden")
 	}
 
-	/// Specifies a unique id for an HTML element.
-	@inlinable public static func id(_ id: consuming Identifier) -> Self {
-		.init(name: "id", value: id)
-	}
-
 	/// Disables an HTML element and all the elements inside.
 	@inlinable public static var inert: Self {
 		.init(name: "inert")
@@ -129,11 +145,6 @@ extension Attribute where Tag: HTML.Tag {
 	/// Specifies the appearance of the keyboard on a phone or tablet.
 	@inlinable public static func inputMode(_ value: consuming InputMode) -> Self {
 		.init(name: "inputmode", value: value)
-	}
-
-	/// Specifies the language of the content in an HTML element.
-	@inlinable public static func lang(_ value: consuming String) -> Self {
-		.init(name: "lang", value: value)
 	}
 
 	/// Defines an HTML element as a popover element.
@@ -160,11 +171,6 @@ extension Attribute where Tag: HTML.Tag {
 	@inlinable public static func spellcheck(_ enable: consuming Bool?) -> Self? {
 		guard let enable else { return nil }
 		return .spellcheck(enable)
-	}
-
-	/// Specifies the tab order of an HTML element.
-	@inlinable public static func tabIndex(_ value: consuming Int) -> Self {
-		.init(name: "tabindex", value: value)
 	}
 
 	/// Specifies extra information about an HTML element.

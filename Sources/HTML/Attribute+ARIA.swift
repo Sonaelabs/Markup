@@ -9,7 +9,7 @@ public enum ARIA {}
 
 // MARK: -
 
-extension Attribute where Tag: HTML.Tag {
+extension Attribute where Tag: HTML.Trait.Shared {
 
 	/// A namespace for aria attributes.
 	public enum aria {}

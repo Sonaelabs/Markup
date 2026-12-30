@@ -48,6 +48,7 @@ let package = Package(
 		]),
 
 		.testTarget(name: "SVGTests", dependencies: [
+			.byName(name: "HTML"),
 			.byName(name: "SVG"),
 		]),
 	],

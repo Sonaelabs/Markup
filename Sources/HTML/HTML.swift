@@ -7,7 +7,7 @@ public import Markup
 
 public enum HTML {
 	public protocol Node: Markup.Node {}
-	public protocol Tag: TagDefinition {}
+	public protocol Tag: TagDefinition, HTML.Trait.Shared {}
 	public enum Trait {}
 }
 
