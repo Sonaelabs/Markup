@@ -85,8 +85,10 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-select-oob` attribute.
-	@inlinable public static func selectOOB(_ selector: consuming String) -> Attribute<Tag> {
-		.init(name: "hx-select-oob", value: selector)
+	///
+	/// A selector must not contain a comma or a colon. htmx splits the value there and has no way to quote it.
+	@inlinable public static func selectOOB(_ elements: HTMX.SelectOOB...) -> Attribute<Tag> {
+		.init(name: "hx-select-oob", values: elements, separator: ",")
 	}
 
 	/// Creates an `hx-confirm` attribute.

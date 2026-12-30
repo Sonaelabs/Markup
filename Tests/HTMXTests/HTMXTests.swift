@@ -205,6 +205,15 @@ struct HTMXTests {
 
 	@Test func `hx-selectOOB`() {
 		expect(.hx.selectOOB("foo"), "hx-select-oob", "foo")
+
+		expect(.hx.selectOOB("#alert"),                       "hx-select-oob", "#alert")
+		expect(.hx.selectOOB(.element("#count", .innerHTML)), "hx-select-oob", "#count:innerHTML")
+
+		expect(.hx.selectOOB("#alert", "#count"),                                                 "hx-select-oob", "#alert,#count")
+		expect(.hx.selectOOB(.element("#alert", .outerMorph), .element("#messages", .beforeEnd)), "hx-select-oob", "#alert:outerMorph,#messages:beforeend")
+
+		expect(.hx.selectOOB("#alert", .element("#count", .innerHTML)), "hx-select-oob", "#alert,#count:innerHTML")
+		expect(.hx.selectOOB(.element("#count", .innerHTML), "#alert"), "hx-select-oob", "#count:innerHTML,#alert")
 	}
 
 	@Test func `hx-swapOOB`() {
