@@ -88,9 +88,29 @@ struct MediaAttributeTests {
 	}
 
 	@Test func renderIframeAttributes() {
-		expect(iframe(.sandbox("allow-scripts allow-forms")) {}, #"<iframe sandbox="allow-scripts allow-forms"></iframe>"#)
-		expect(iframe(.sandbox("")) {}, #"<iframe sandbox=""></iframe>"#)
+		expect(iframe(.allow("fullscreen; autoplay")) {}, #"<iframe allow="fullscreen; autoplay"></iframe>"#)
 		expect(iframe(.srcDoc(#"<p class="x">Hi & bye</p>"#)) {}, #"<iframe srcdoc="<p class=&quot;x&quot;>Hi &amp; bye</p>"></iframe>"#)
+	}
+
+	@Test func renderIframeSandbox() {
+		expect(iframe(.sandbox()) {}, #"<iframe sandbox=""></iframe>"#)
+		expect(iframe(.sandbox([])) {}, #"<iframe sandbox=""></iframe>"#)
+		expect(iframe(.sandbox(.scripts, .forms)) {}, #"<iframe sandbox="allow-scripts allow-forms"></iframe>"#)
+		expect(iframe(.sandbox([.scripts, .forms])) {}, #"<iframe sandbox="allow-scripts allow-forms"></iframe>"#)
+
+		expect(iframe(.sandbox(.downloads)) {}, #"<iframe sandbox="allow-downloads"></iframe>"#)
+		expect(iframe(.sandbox(.forms)) {}, #"<iframe sandbox="allow-forms"></iframe>"#)
+		expect(iframe(.sandbox(.modals)) {}, #"<iframe sandbox="allow-modals"></iframe>"#)
+		expect(iframe(.sandbox(.orientationLock)) {}, #"<iframe sandbox="allow-orientation-lock"></iframe>"#)
+		expect(iframe(.sandbox(.pointerLock)) {}, #"<iframe sandbox="allow-pointer-lock"></iframe>"#)
+		expect(iframe(.sandbox(.popups)) {}, #"<iframe sandbox="allow-popups"></iframe>"#)
+		expect(iframe(.sandbox(.popupsToEscapeSandbox)) {}, #"<iframe sandbox="allow-popups-to-escape-sandbox"></iframe>"#)
+		expect(iframe(.sandbox(.presentation)) {}, #"<iframe sandbox="allow-presentation"></iframe>"#)
+		expect(iframe(.sandbox(.sameOrigin)) {}, #"<iframe sandbox="allow-same-origin"></iframe>"#)
+		expect(iframe(.sandbox(.scripts)) {}, #"<iframe sandbox="allow-scripts"></iframe>"#)
+		expect(iframe(.sandbox(.topNavigation)) {}, #"<iframe sandbox="allow-top-navigation"></iframe>"#)
+		expect(iframe(.sandbox(.topNavigationByUserActivation)) {}, #"<iframe sandbox="allow-top-navigation-by-user-activation"></iframe>"#)
+		expect(iframe(.sandbox(.topNavigationToCustomProtocols)) {}, #"<iframe sandbox="allow-top-navigation-to-custom-protocols"></iframe>"#)
 	}
 
 	@Test func renderObjectData() {
