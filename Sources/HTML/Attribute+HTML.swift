@@ -391,6 +391,26 @@ extension Attribute where Tag: HTML.Trait.Formaction {
 	@inlinable public static func formAction(_ url: consuming String) -> Self {
 		.init(name: "formaction", value: url)
 	}
+
+	/// Specifies the HTTP method to use, overriding the `method` of the form.
+	@inlinable public static func formMethod(_ value: consuming FormMethod) -> Self {
+		.init(name: "formmethod", value: value)
+	}
+
+	/// Specifies how the form-data should be encoded, overriding the `enctype` of the form.
+	@inlinable public static func formEncType(_ value: consuming EncType) -> Self {
+		.init(name: "formenctype", value: value)
+	}
+
+	/// Specifies that the form should not be validated when submitted with this button.
+	@inlinable public static var formNoValidate: Self {
+		.init(name: "formnovalidate")
+	}
+
+	/// Specifies where to open the response, overriding the `target` of the form.
+	@inlinable public static func formTarget(_ value: consuming Target) -> Self {
+		.init(name: "formtarget", value: value)
+	}
 }
 
 // MARK: -

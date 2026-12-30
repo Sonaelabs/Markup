@@ -28,6 +28,34 @@ struct FormControlAttributeTests {
 		expect(input(.formAction("/save")), #"<input formaction="/save">"#)
 	}
 
+	@Test func renderFormMethod() {
+		expect(button(.formMethod(.get)) {}, #"<button formmethod="get"></button>"#)
+		expect(input(.formMethod(.post)), #"<input formmethod="post">"#)
+	}
+
+	@Test func renderFormEncType() {
+		expect(button(.formEncType(.multipart)) {}, #"<button formenctype="multipart/form-data"></button>"#)
+		expect(input(.formEncType(.application)), #"<input formenctype="application/x-www-form-urlencoded">"#)
+	}
+
+	@Test func renderFormNoValidate() {
+		expect(button(.formNoValidate) {}, "<button formnovalidate></button>")
+		expect(input(.formNoValidate), "<input formnovalidate>")
+	}
+
+	@Test func renderFormTarget() {
+		expect(button(.formTarget(._blank)) {}, #"<button formtarget="_blank"></button>"#)
+		expect(input(.formTarget(._self)), #"<input formtarget="_self">"#)
+	}
+
+	@Test func renderSubmitButtonOverrides() {
+		let draft = button(.type(.submit), .formNoValidate, .formAction("/drafts")) { "Save as draft" }
+		let preview = button(.type(.submit), .formMethod(.get), .formTarget(._blank)) { "Preview" }
+
+		expect(draft, #"<button type="submit" formnovalidate formaction="/drafts">Save as draft</button>"#)
+		expect(preview, #"<button type="submit" formmethod="get" formtarget="_blank">Preview</button>"#)
+	}
+
 	@Test func renderName() {
 		expect(button(.name("n")) {}, #"<button name="n"></button>"#)
 		expect(details(.name("n")) {}, #"<details name="n"></details>"#)
