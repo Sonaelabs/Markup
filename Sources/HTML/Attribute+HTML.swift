@@ -525,6 +525,7 @@ extension Attribute where Tag: HTML.Trait.Maxlength {
 extension HTML.A: HTML.Trait.Media {}
 extension HTML.Area: HTML.Trait.Media {}
 extension HTML.Link: HTML.Trait.Media {}
+extension HTML.Meta: HTML.Trait.Media {}
 extension HTML.Source: HTML.Trait.Media {}
 
 extension Attribute where Tag: HTML.Trait.Media {
@@ -959,6 +960,16 @@ extension Attribute where Tag == HTML.Button {
 
 // MARK: -
 
+extension Attribute where Tag == HTML.Dialog {
+
+	/// Specifies which user actions close the dialog.
+	@inlinable public static func closedBy(_ value: consuming ClosedBy) -> Self {
+		.init(name: "closedby", value: value)
+	}
+}
+
+// MARK: -
+
 extension Attribute where Tag == HTML.Form {
 
 	/// Specifies the character encodings that are to be used for the form submission.
@@ -1226,6 +1237,11 @@ extension Attribute where Tag == HTML.Ol {
 	@inlinable public static func start(_ value: consuming Int) -> Self {
 		.init(name: "start", value: value)
 	}
+
+	/// Specifies the kind of marker used in the list.
+	@inlinable public static func type(_ value: consuming ListType) -> Self {
+		.init(name: "type", value: value)
+	}
 }
 
 // MARK: -
@@ -1258,7 +1274,7 @@ extension Attribute where Tag == HTML.Textarea {
 	}
 
 	/// Specifies how the text in a text area is to be wrapped when submitted in a form.
-	@inlinable public static func wrap(_ value: consuming String) -> Self {
+	@inlinable public static func wrap(_ value: consuming Wrap) -> Self {
 		.init(name: "wrap", value: value)
 	}
 }
@@ -1296,6 +1312,11 @@ extension Attribute where Tag == HTML.Track {
 // MARK: -
 
 extension Attribute where Tag == HTML.Video {
+
+	/// Specifies that the video plays within the page, instead of in fullscreen, on mobile devices.
+	@inlinable public static var playsInline: Self {
+		.init(name: "playsinline")
+	}
 
 	/// Specifies an image to be shown while the video is downloading, or until the user hits the play button.
 	/// If this is not included, the first frame of the video will be used instead.

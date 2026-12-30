@@ -70,6 +70,10 @@ struct MediaAttributeTests {
 		expect(video(.poster("poster.jpg")) {}, #"<video poster="poster.jpg"></video>"#)
 	}
 
+	@Test func renderVideoPlaysInline() {
+		expect(video(.src("/tour.mp4"), .playsInline) {}, #"<video src="/tour.mp4" playsinline></video>"#)
+	}
+
 	@Test func renderImageMaps() {
 		expect(img(.isMap), "<img ismap>")
 		expect(img(.useMap("#rooms")), "<img usemap=\"#rooms\">")

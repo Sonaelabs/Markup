@@ -50,6 +50,14 @@ struct MetadataAttributeTests {
 		expect(ol(.reversed, .start(3)) { li(.value("3")) { "c" } }, #"<ol reversed start="3"><li value="3">c</li></ol>"#)
 	}
 
+	@Test func renderOrderedListType() {
+		expect(ol(.type(.decimal)) {}, #"<ol type="1"></ol>"#)
+		expect(ol(.type(.lowerAlpha)) {}, #"<ol type="a"></ol>"#)
+		expect(ol(.type(.upperAlpha)) {}, #"<ol type="A"></ol>"#)
+		expect(ol(.type(.lowerRoman)) {}, #"<ol type="i"></ol>"#)
+		expect(ol(.type(.upperRoman)) {}, #"<ol type="I"></ol>"#)
+	}
+
 	@Test func renderDataValue() {
 		expect(data(.value("42")) { "Answer" }, #"<data value="42">Answer</data>"#)
 	}
@@ -59,6 +67,12 @@ struct MetadataAttributeTests {
 	@Test func renderOpen() {
 		expect(details(.open) {}, "<details open></details>")
 		expect(dialog(.open) {}, "<dialog open></dialog>")
+	}
+
+	@Test func renderClosedBy() {
+		expect(dialog(.closedBy(.any)) {}, #"<dialog closedby="any"></dialog>"#)
+		expect(dialog(.closedBy(.closeRequest)) {}, #"<dialog closedby="closerequest"></dialog>"#)
+		expect(dialog(.closedBy(.none)) {}, #"<dialog closedby="none"></dialog>"#)
 	}
 
 	@Test func renderDetails() {

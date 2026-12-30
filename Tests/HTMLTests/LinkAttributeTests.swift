@@ -44,6 +44,7 @@ struct LinkAttributeTests {
 		expect(a(.media("print")) {}, #"<a media="print"></a>"#)
 		expect(area(.media("screen")), #"<area media="screen">"#)
 		expect(link(.media("(prefers-color-scheme: dark)")), #"<link media="(prefers-color-scheme: dark)">"#)
+		expect(meta(.name("theme-color"), .content("#111111"), .media("(prefers-color-scheme: dark)")), ##"<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">"##)
 		expect(source(.media("(min-width: 800px)")), #"<source media="(min-width: 800px)">"#)
 	}
 
