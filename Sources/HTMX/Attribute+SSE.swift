@@ -31,7 +31,11 @@ extension Attribute.sse {
 extension HTMX.Trigger {
 
 	/// Creates a `sse` event trigger.
+	///
+	/// htmx dispatches the event on the element with `hx-sse:connect`, and it bubbles up from there.
+	/// An element inside of it doesn't receive the event and needs `from`,
+	/// e.g. `.sse("foo").from("#events")`.
 	@inlinable public static func sse(_ name: consuming String) -> Self {
-		.init(rawValue: "sse").appending(name)
+		.init(rawValue: name)
 	}
 }

@@ -274,6 +274,12 @@ extension HTMXTests {
 	@Test func `sse-close`() {
 		expect(.sse.close("foo"), "hx-sse:close", "foo")
 	}
+
+	@Test func `sse trigger`() {
+		expect(.hx.trigger(.sse("foo")),                 "hx-trigger", "foo")
+		expect(.hx.trigger(.sse("foo").from("#events")), "hx-trigger", "foo from:#events")
+		expect(.hx.trigger(.load, .sse("foo").once()),   "hx-trigger", "load, foo once")
+	}
 }
 
 // MARK: -
