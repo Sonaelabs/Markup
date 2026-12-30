@@ -124,6 +124,34 @@ struct HTMLRendererTests {
 	@Test func renderUnescapedAttributeNames() {
 		expect(p(.data("a&b", value: "c")) {}, #"<p data-a&b="c"></p>"#)
 	}
+
+	@Test func renderDuplicateAttributeWithFalseCondition() {
+		expect(p(.class("a"), .class("b").when(false)) {}, #"<p class="a"></p>"#)
+	}
+
+	#if DEBUG
+	@Test func rejectsDuplicateAttributes() async throws {
+		let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+			_ = p(.class("a"), .id("x"), .class("b")) {}.write()
+		}
+
+		let message = String(decoding: try #require(result).standardErrorContent, as: UTF8.self)
+
+		#expect(message.contains("The element `p` must not have more than one `class` attribute"))
+	}
+
+	@Test func rejectsDuplicateAttributeWithTrueCondition() async {
+		await #expect(processExitsWith: .failure) {
+			_ = p(.class("a"), .class("b").when(true)) {}.write()
+		}
+	}
+
+	@Test func rejectsDuplicateValuelessAttributesOnVoidElement() async {
+		await #expect(processExitsWith: .failure) {
+			_ = img(.hidden, .hidden).write()
+		}
+	}
+	#endif
 }
 
 // MARK: -

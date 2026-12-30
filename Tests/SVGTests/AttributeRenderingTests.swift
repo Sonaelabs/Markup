@@ -161,4 +161,16 @@ struct AttributeRenderingTests {
 
 		#expect(path(.fill("#ff0000")).draw() == ##"<path fill="#ff0000" />"##)
 	}
+
+	#if DEBUG
+	@Test func rejectsDuplicateAttributes() async throws {
+		let result = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+			_ = rect(.x(1), .y(2), .x(3)).draw()
+		}
+
+		let message = String(decoding: try #require(result).standardErrorContent, as: UTF8.self)
+
+		#expect(message.contains("The element `rect` must not have more than one `x` attribute"))
+	}
+	#endif
 }

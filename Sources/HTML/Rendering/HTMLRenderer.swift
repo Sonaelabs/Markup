@@ -53,6 +53,8 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 
 	/// Renders an HTML element's starting tag and attributes.
 	@inlinable public mutating func append<Tag: TagDefinition>(start tag: Tag.Type, attributes: consuming [Attribute<Tag>], terminator: StaticString?) {
+		assert(attributes.duplicateName() == nil, "The element `\(tag.name)` must not have more than one `\(attributes.duplicateName() ?? "")` attribute")
+
 		buffer.append(60) // <
 
 		tag.name.withUTF8Buffer { utf8 in
@@ -103,6 +105,17 @@ public struct HTMLRenderer<Buffer: HTMLBuffer>: Renderer {
 // MARK: -
 
 extension HTMLRenderer: Sendable where Buffer: Sendable {}
+
+// MARK: -
+
+extension Array {
+
+	/// The first attribute name that repeats an earlier one, or `nil` if all names are unique.
+	@usableFromInline func duplicateName<Tag>() -> String? where Element == Attribute<Tag> {
+		var names: Set<String> = []
+		return first { !names.insert($0.name).inserted }?.name
+	}
+}
 
 // MARK: -
 
