@@ -4,6 +4,7 @@
 //
 
 @_exported import protocol Markup::Component
+@_exported import protocol Markup::Node
 
 @_exported import struct Markup::ContentBuilder
 
