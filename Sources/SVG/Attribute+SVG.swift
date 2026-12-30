@@ -6,15 +6,15 @@
 public import Markup
 
 extension SVG.Trait {
-	public protocol Center {}	// TODO: conditional support for percentage
-	public protocol Corner {}	// TODO: conditional support for percentage
+	public protocol Center {}
+	public protocol Corner {}
 	public protocol Fill {}
 	public protocol Linear {}
 	public protocol Opacity {}
-	public protocol Origin {}	// TODO: conditional support for percentage
+	public protocol Origin {}
 	public protocol Points {}
-	public protocol Radius {}	// TODO: conditional support for percentage
-	public protocol Size {}		// TODO: conditional support for percentage
+	public protocol Radius {}
+	public protocol Size {}
 	public protocol Stroke {}
 	public protocol ViewBox {}
 }
@@ -230,7 +230,7 @@ extension SVG: SVG.Trait.Origin {}
 extension SVG.Filter: SVG.Trait.Origin {}
 extension SVG.Image: SVG.Trait.Origin {}
 extension SVG.Mask: SVG.Trait.Origin {}
-// extension SVG.Pattern: SVG.Trait.Origin {}
+extension SVG.Pattern: SVG.Trait.Origin {}
 extension SVG.Rect: SVG.Trait.Origin {}
 extension SVG.Text: SVG.Trait.Origin {}
 extension SVG.Tspan: SVG.Trait.Origin {}
@@ -298,6 +298,11 @@ extension Attribute where Tag: SVG.Trait.Radius {
 	@inlinable public static func r(_ r: consuming Number, _ unit: consuming Length) -> Self {
 		.init(name: "r", value: r.rawValue + unit.rawValue)
 	}
+
+	/// Creates an `r` attribute.
+	@inlinable public static func r(_ r: consuming Percentage) -> Self {
+		.init(name: "r", value: r)
+	}
 }
 
 // MARK: -
@@ -306,7 +311,7 @@ extension SVG: SVG.Trait.Size {}
 extension SVG.Filter: SVG.Trait.Size {}
 extension SVG.Image: SVG.Trait.Size {}
 extension SVG.Mask: SVG.Trait.Size {}
-// extension SVG.Pattern: SVG.Trait.Size {}
+extension SVG.Pattern: SVG.Trait.Size {}
 extension SVG.Rect: SVG.Trait.Size {}
 extension SVG.Use: SVG.Trait.Size {}
 
@@ -433,16 +438,6 @@ extension Attribute where Tag == SVG {
 	/// Creates an `xmlns` attribute.
 	@inlinable public static func xmlns(_ value: consuming String) -> Self {
 		.init(name: "xmlns", value: value) // TODO: add enum case http://www.w3.org/2000/svg
-	}
-}
-
-// MARK: -
-
-extension Attribute where Tag == SVG.Circle {
-
-	/// Creates an `r` attribute.
-	@inlinable public static func r(_ r: consuming Percentage) -> Self {
-		.init(name: "r", value: r)
 	}
 }
 

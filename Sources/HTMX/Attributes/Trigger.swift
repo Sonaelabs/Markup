@@ -30,13 +30,13 @@ extension HTMX.Trigger {
 	/// Creates a `intersect` event trigger.
 	@inlinable public static var intersect: Self { "intersect" }
 
-	/// Creates an `intersect` event trigger with options for the intersection observer.
+	/// Creates a `intersect` event trigger with options for the intersection observer.
 	///
 	/// - Parameters:
-	///   - root: A selector for the element used as the viewport.
+	///   - root: A selector for the element that is used as the viewport.
 	///   - rootMargin: The margin around the root, e.g. `0px 0px -10px`.
 	///   - threshold: The visible fraction of the element that triggers the event, from `0` to `1`.
-	@inlinable public static func intersect(root: consuming String? = nil, rootMargin: consuming String? = nil, threshold: consuming Double? = nil) -> Self {
+	@inlinable public static func intersect(root: String? = nil, rootMargin: String? = nil, threshold: Double? = nil) -> Self {
 		var trigger: Self = .intersect
 
 		if let root {
@@ -313,7 +313,7 @@ extension HTMX.Trigger {
 		appending("stop")
 	}
 
-	/// Specifies the event will call `preventDefault()` and `stopPropagation()`.
+	/// Specifies the event will call both `preventDefault()` and `stopPropagation()`.
 	@inlinable public consuming func halt() -> Self {
 		appending("halt")
 	}

@@ -45,6 +45,10 @@ struct HTMXTests {
 		expect(.hx.trigger(.intersect(root: "#scroll-container")), "hx-trigger", "intersect root:#scroll-container")
 		expect(.hx.trigger(.intersect(threshold: 0.5)),            "hx-trigger", "intersect threshold:0.5")
 
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5)),                     "hx-trigger", "intersect root:#list threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", rootMargin: "10px", threshold: 0.5)), "hx-trigger", "intersect root:#list rootMargin:10px threshold:0.5")
+		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5).once()),              "hx-trigger", "intersect root:#list threshold:0.5 once")
+
 		expect(.hx.trigger(.every(.seconds(1))),        "hx-trigger", "every 1s")
 		expect(.hx.trigger(.every(.milliseconds(200))), "hx-trigger", "every 200ms")
 
@@ -58,10 +62,13 @@ struct HTMXTests {
 		expect(.hx.trigger(.click.changed()),                    "hx-trigger", "click changed")
 		expect(.hx.trigger(.click.delay(.seconds(2))),           "hx-trigger", "click delay:2s")
 		expect(.hx.trigger(.click.throttle(.milliseconds(300))), "hx-trigger", "click throttle:300ms")
+		expect(.hx.trigger(.click.halt()),                       "hx-trigger", "click halt")
 
 		expect(.hx.trigger(.click.from("body")),             "hx-trigger", "click from:body")
 		expect(.hx.trigger(.click.from(.document)),          "hx-trigger", "click from:document")
 		expect(.hx.trigger(.click.from(.window)),            "hx-trigger", "click from:window")
+		expect(.hx.trigger(.click.from(.itself)),            "hx-trigger", "click from:self")
+		expect(.hx.trigger(.click.from(.outside)),           "hx-trigger", "click from:outside")
 		expect(.hx.trigger(.click.from("#foo")),             "hx-trigger", "click from:#foo")
 		expect(.hx.trigger(.click.from(.closest(".foo"))),   "hx-trigger", "click from:'closest .foo'")
 		expect(.hx.trigger(.click.from(.find(".child"))),    "hx-trigger", "click from:'find .child'")
@@ -69,11 +76,7 @@ struct HTMXTests {
 		expect(.hx.trigger(.click.from(.previous("input"))), "hx-trigger", "click from:'previous input'")
 		expect(.hx.trigger(.click.from(.next)),              "hx-trigger", "click from:next")
 		expect(.hx.trigger(.click.from(.previous)),          "hx-trigger", "click from:previous")
-		expect(.hx.trigger(.click.from(.itself)),            "hx-trigger", "click from:self")
-		expect(.hx.trigger(.click.from(.outside)),           "hx-trigger", "click from:outside")
-
-		expect(.hx.trigger(.click.halt()),                "hx-trigger", "click halt")
-		expect(.hx.trigger(.click.from(.outside).halt()), "hx-trigger", "click from:outside halt")
+		expect(.hx.trigger(.click.from(.outside).halt()),    "hx-trigger", "click from:outside halt")
 
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
 		expect(.hx.trigger(.click.target("#foo")), "hx-trigger", "click target:#foo")
@@ -83,10 +86,7 @@ struct HTMXTests {
 		expect(.hx.trigger(.intersect(rootMargin: "10px")),          "hx-trigger", "intersect rootMargin:10px")
 		expect(.hx.trigger(.intersect(rootMargin: "0px 0px -10px")), "hx-trigger", "intersect rootMargin:'0px 0px -10px'")
 
-		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5)),                                 "hx-trigger", "intersect root:#list threshold:0.5")
-		expect(.hx.trigger(.intersect(root: "#list", rootMargin: "10px", threshold: 0.5)),             "hx-trigger", "intersect root:#list rootMargin:10px threshold:0.5")
 		expect(.hx.trigger(.intersect(root: "closest .list", rootMargin: "0px 10px", threshold: 0.5)), "hx-trigger", "intersect root:'closest .list' rootMargin:'0px 10px' threshold:0.5")
-		expect(.hx.trigger(.intersect(root: "#list", threshold: 0.5).once()),                          "hx-trigger", "intersect root:#list threshold:0.5 once")
 
 		expect(.hx.trigger(.load, .click.from(".foo, .bar").once(), .keyUp), "hx-trigger", "load, click from:'.foo, .bar' once, keyup")
 
@@ -105,6 +105,9 @@ struct HTMXTests {
 		expect(.hx.swap(.afterBegin),  "hx-swap", "afterbegin")
 		expect(.hx.swap(.beforeEnd),   "hx-swap", "beforeend")
 		expect(.hx.swap(.afterEnd),    "hx-swap", "afterend")
+		expect(.hx.swap(.innerMorph),  "hx-swap", "innerMorph")
+		expect(.hx.swap(.outerMorph),  "hx-swap", "outerMorph")
+		expect(.hx.swap(.outerSync),   "hx-swap", "outerSync")
 		expect(.hx.swap(.delete),      "hx-swap", "delete")
 		expect(.hx.swap(.none),        "hx-swap", "none")
 
@@ -135,6 +138,22 @@ struct HTMXTests {
 		expect(.hx.swap(.outerHTML.transition()),      "hx-swap", "outerHTML transition:true")
 		expect(.hx.swap(.outerHTML.transition(true)),  "hx-swap", "outerHTML transition:true")
 		expect(.hx.swap(.outerHTML.transition(false)), "hx-swap", "outerHTML transition:false")
+
+		expect(.hx.swap(.innerHTML.target("#list")),                "hx-swap", "innerHTML target:#list")
+		expect(.hx.swap(.innerHTML.target("li:first-child")),       "hx-swap", "innerHTML target:li:first-child")
+		expect(.hx.swap(.innerHTML.target("#list li:first-child")), "hx-swap", "innerHTML target:'#list li:first-child'")
+		expect(.hx.swap(.innerHTML.target(.closest(".list"))),      "hx-swap", "innerHTML target:'closest .list'")
+		expect(.hx.swap(.default.target("#list")),                  "hx-swap", "target:#list")
+
+		expect(.hx.swap(.innerHTML.strip()),      "hx-swap", "innerHTML strip:true")
+		expect(.hx.swap(.innerHTML.strip(true)),  "hx-swap", "innerHTML strip:true")
+		expect(.hx.swap(.innerHTML.strip(false)), "hx-swap", "innerHTML strip:false")
+
+		expect(.hx.swap(.innerHTML.swapEmpty()),      "hx-swap", "innerHTML swapEmpty:true")
+		expect(.hx.swap(.innerHTML.swapEmpty(true)),  "hx-swap", "innerHTML swapEmpty:true")
+		expect(.hx.swap(.innerHTML.swapEmpty(false)), "hx-swap", "innerHTML swapEmpty:false")
+
+		expect(.hx.swap(.innerHTML.target("#list").strip()), "hx-swap", "innerHTML target:#list strip:true")
 
 		expect(.hx.swap(.innerHTML.transition(true).swap(.milliseconds(200))),                        "hx-swap", "innerHTML transition:true swap:200ms")
 		expect(.hx.swap(.innerHTML.swap(.milliseconds(200)).settle(.milliseconds(100)).scroll(.top)), "hx-swap", "innerHTML swap:200ms settle:100ms scroll:top")
@@ -190,6 +209,35 @@ struct HTMXTests {
 
 	@Test func `hx-swapOOB`() {
 		expect(.hx.swapOOB("foo"), "hx-swap-oob", "foo")
+
+		expect(.hx.swapOOB(.true),        "hx-swap-oob", "true")
+		expect(.hx.swapOOB(.innerHTML),   "hx-swap-oob", "innerHTML")
+		expect(.hx.swapOOB(.outerHTML),   "hx-swap-oob", "outerHTML")
+		expect(.hx.swapOOB(.textContent), "hx-swap-oob", "textContent")
+		expect(.hx.swapOOB(.beforeBegin), "hx-swap-oob", "beforebegin")
+		expect(.hx.swapOOB(.afterBegin),  "hx-swap-oob", "afterbegin")
+		expect(.hx.swapOOB(.beforeEnd),   "hx-swap-oob", "beforeend")
+		expect(.hx.swapOOB(.afterEnd),    "hx-swap-oob", "afterend")
+		expect(.hx.swapOOB(.innerMorph),  "hx-swap-oob", "innerMorph")
+		expect(.hx.swapOOB(.outerMorph),  "hx-swap-oob", "outerMorph")
+		expect(.hx.swapOOB(.outerSync),   "hx-swap-oob", "outerSync")
+		expect(.hx.swapOOB(.delete),      "hx-swap-oob", "delete")
+		expect(.hx.swapOOB(.none),        "hx-swap-oob", "none")
+
+		expect(.hx.swapOOB(.innerHTML("#list")),   "hx-swap-oob", "innerHTML target:#list")
+		expect(.hx.swapOOB(.outerHTML("#list")),   "hx-swap-oob", "outerHTML target:#list")
+		expect(.hx.swapOOB(.textContent("#list")), "hx-swap-oob", "textContent target:#list")
+		expect(.hx.swapOOB(.beforeBegin("#list")), "hx-swap-oob", "beforebegin target:#list")
+		expect(.hx.swapOOB(.afterBegin("#list")),  "hx-swap-oob", "afterbegin target:#list")
+		expect(.hx.swapOOB(.beforeEnd("#list")),   "hx-swap-oob", "beforeend target:#list")
+		expect(.hx.swapOOB(.afterEnd("#list")),    "hx-swap-oob", "afterend target:#list")
+		expect(.hx.swapOOB(.innerMorph("#list")),  "hx-swap-oob", "innerMorph target:#list")
+		expect(.hx.swapOOB(.outerMorph("#list")),  "hx-swap-oob", "outerMorph target:#list")
+		expect(.hx.swapOOB(.outerSync("#list")),   "hx-swap-oob", "outerSync target:#list")
+		expect(.hx.swapOOB(.delete("#list")),      "hx-swap-oob", "delete target:#list")
+
+		expect(.hx.swapOOB(.innerHTML("li:first-child")),        "hx-swap-oob", "innerHTML target:li:first-child")
+		expect(.hx.swapOOB(.innerMorph("#list li:first-child")), "hx-swap-oob", "innerMorph target:'#list li:first-child'")
 	}
 
 	@Test func `hx-confirm`() {
