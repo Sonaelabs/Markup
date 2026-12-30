@@ -38,10 +38,12 @@ let package = Package(
 		]),
 
 		.testTarget(name: "HTMLTests", dependencies: [
+			.byName(name: "Markup"),
 			.byName(name: "HTML"),
 		]),
 
 		.testTarget(name: "HTMXTests", dependencies: [
+			.byName(name: "HTML"),
 			.byName(name: "HTMX"),
 		]),
 
