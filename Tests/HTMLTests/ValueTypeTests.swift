@@ -68,6 +68,13 @@ struct ValueTypeTests {
 		#expect(Autocomplete.on.rawValue == "on")
 		#expect(Autocomplete.off.rawValue == "off")
 		#expect(Autocomplete.name.rawValue == "name")
+		#expect(Autocomplete.username.rawValue == "username")
+		#expect(Autocomplete.email.rawValue == "email")
+		#expect(Autocomplete.currentPassword.rawValue == "current-password")
+		#expect(Autocomplete.newPassword.rawValue == "new-password")
+		#expect(Autocomplete.oneTimeCode.rawValue == "one-time-code")
+		#expect(Autocomplete.tel.rawValue == "tel")
+		#expect(Autocomplete.organization.rawValue == "organization")
 	}
 
 	@Test func autocompleteFromLiteral() {

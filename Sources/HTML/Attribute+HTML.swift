@@ -201,23 +201,23 @@ extension HTML.Textarea: HTML.Trait.Autocomplete {}
 extension Attribute where Tag: HTML.Trait.Autocomplete {
 
 	/// Specifies the types of autocomplete.
-	@inlinable public static func autocomplete(_ value: consuming String) -> Self {
+	@inlinable public static func autocomplete(_ value: consuming Autocomplete) -> Self {
 		.init(name: "autocomplete", value: value)
 	}
 
 	/// Specifies the types of autocomplete if provided.
-	@inlinable public static func autocomplete(_ value: consuming String?) -> Self? {
+	@inlinable public static func autocomplete(_ value: consuming Autocomplete?) -> Self? {
 		guard let value else { return nil }
 		return .autocomplete(value)
 	}
 
 	/// Specifies the types of autocomplete.
-	@inlinable public static func autocomplete(_ values: consuming [String]) -> Self {
-		.autocomplete(values.joined(separator: " "))
+	@inlinable public static func autocomplete(_ values: consuming [Autocomplete]) -> Self {
+		.init(name: "autocomplete", values: values, separator: " ")
 	}
 
 	/// Specifies the types of autocomplete.
-	@inlinable public static func autocomplete(_ values: String...) -> Self {
+	@inlinable public static func autocomplete(_ values: Autocomplete...) -> Self {
 		.autocomplete(values)
 	}
 }

@@ -37,6 +37,41 @@ extension Autocomplete {
 	@inlinable public static var name: Self {
 		.init(rawValue: "name")
 	}
+
+	/// Creates a `username` attribute.
+	@inlinable public static var username: Self {
+		.init(rawValue: "username")
+	}
+
+	/// Creates an `email` attribute.
+	@inlinable public static var email: Self {
+		.init(rawValue: "email")
+	}
+
+	/// Creates a `current-password` attribute.
+	@inlinable public static var currentPassword: Self {
+		.init(rawValue: "current-password")
+	}
+
+	/// Creates a `new-password` attribute.
+	@inlinable public static var newPassword: Self {
+		.init(rawValue: "new-password")
+	}
+
+	/// Creates a `one-time-code` attribute.
+	@inlinable public static var oneTimeCode: Self {
+		.init(rawValue: "one-time-code")
+	}
+
+	/// Creates a `tel` attribute.
+	@inlinable public static var tel: Self {
+		.init(rawValue: "tel")
+	}
+
+	/// Creates an `organization` attribute.
+	@inlinable public static var organization: Self {
+		.init(rawValue: "organization")
+	}
 }
 
 // MARK: -

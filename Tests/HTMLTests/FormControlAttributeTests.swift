@@ -121,8 +121,8 @@ struct FormControlAttributeTests {
 	}
 
 	@Test func renderAutocomplete() {
-		let present: String? = "off"
-		let missing: String? = nil
+		let present: Autocomplete? = .off
+		let missing: Autocomplete? = nil
 
 		expect(input(.autocomplete("email")), #"<input autocomplete="email">"#)
 		expect(select(.autocomplete("country")) {}, #"<select autocomplete="country"></select>"#)
@@ -133,6 +133,25 @@ struct FormControlAttributeTests {
 
 		expect(input(.autocomplete(["shipping", "street-address"])), #"<input autocomplete="shipping street-address">"#)
 		expect(input(.autocomplete("section-a", "email")), #"<input autocomplete="section-a email">"#)
+
+		expect(input(.autocomplete(nil)), "<input>")
+		expect(input(.type(.email), .autocomplete(.username, .email)), #"<input type="email" autocomplete="username email">"#)
+		expect(input(.type(.text), .autocomplete("postal-code")), #"<input type="text" autocomplete="postal-code">"#)
+		expect(select(.autocomplete([.organization, "work"])) {}, #"<select autocomplete="organization work"></select>"#)
+		expect(textarea(.autocomplete("shipping", .name)) {}, #"<textarea autocomplete="shipping name"></textarea>"#)
+	}
+
+	@Test func renderAutocompleteTokens() {
+		expect(input(.autocomplete(.on)), #"<input autocomplete="on">"#)
+		expect(input(.autocomplete(.off)), #"<input autocomplete="off">"#)
+		expect(input(.autocomplete(.name)), #"<input autocomplete="name">"#)
+		expect(input(.autocomplete(.username)), #"<input autocomplete="username">"#)
+		expect(input(.autocomplete(.email)), #"<input autocomplete="email">"#)
+		expect(input(.autocomplete(.currentPassword)), #"<input autocomplete="current-password">"#)
+		expect(input(.autocomplete(.newPassword)), #"<input autocomplete="new-password">"#)
+		expect(input(.autocomplete(.oneTimeCode)), #"<input autocomplete="one-time-code">"#)
+		expect(input(.autocomplete(.tel)), #"<input autocomplete="tel">"#)
+		expect(input(.autocomplete(.organization)), #"<input autocomplete="organization">"#)
 	}
 
 	@Test func renderDirName() {
