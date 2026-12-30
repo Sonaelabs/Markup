@@ -12,6 +12,12 @@ struct AttributeRenderingTests {
 	@Test func renderGlobalAttributes() {
 		expect(p(.accessKey("f")) {}, #"<p accesskey="f"></p>"#)
 
+		expect(input(.type(.text), .autocapitalize(.none)), #"<input type="text" autocapitalize="none">"#)
+		expect(input(.type(.text), .autocapitalize(.sentences)), #"<input type="text" autocapitalize="sentences">"#)
+		expect(input(.type(.text), .autocapitalize(.words)), #"<input type="text" autocapitalize="words">"#)
+		expect(input(.type(.text), .autocapitalize(.characters)), #"<input type="text" autocapitalize="characters">"#)
+		expect(div(.autocapitalize(.words)) {}, #"<div autocapitalize="words"></div>"#)
+
 		expect(p(.autofocus) {}, #"<p autofocus></p>"#)
 
 		expect(p(.class("foo", "bar")) {}, #"<p class="foo bar"></p>"#)
