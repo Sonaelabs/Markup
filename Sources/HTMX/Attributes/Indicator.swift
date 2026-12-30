@@ -21,9 +21,6 @@ extension HTMX {
 
 extension HTMX.Indicator {
 
-	/// Specifies to inherit an indicator.
-	@inlinable public static var inherit: Self { "inherit" }
-
 	/// Ignores an extension.
 	@inlinable public static func closest(_ qyery: consuming String) -> Self {
 		.init(rawValue: "closest").appending(qyery)
