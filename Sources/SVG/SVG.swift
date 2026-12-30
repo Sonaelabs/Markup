@@ -8,7 +8,7 @@ public import HTML
 
 public enum SVG {
 	public protocol Node: Markup.Node {}
-	public protocol Tag: TagDefinition {}
+	public protocol Tag: TagDefinition, HTML.Trait.Shared {}
 
 	public enum Trait {}
 }
