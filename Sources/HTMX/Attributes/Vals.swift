@@ -9,13 +9,9 @@ extension HTMX {
 
 		public var rawValue: String = ""
 
-		@inlinable public init(dictionaryLiteral elements: (String, String)...) {
-			let pairs = elements.map { "\($0.0.jsonStringLiteral): \($0.1.jsonStringLiteral)" }
-			let joined = pairs.joined(separator: ", ")
-
-			rawValue.append("{")
-			rawValue.append(joined)
-			rawValue.append("}")
+		@inlinable public init(dictionaryLiteral elements: (String, HTMX.JSON)...) {
+			let pairs = elements.map { (key: $0.0, value: $0.1) }
+			rawValue = HTMX.JSON.object(pairs).encoded
 		}
 	}
 }

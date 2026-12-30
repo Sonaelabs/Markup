@@ -256,6 +256,45 @@ struct HTMXTests {
 		expect(.hx.vals(["foo": "a\nb"]),  "hx-vals", #"{"foo": "a\nb"}"#)
 	}
 
+	@Test func `hx-vals with typed values`() {
+		let name = "Anna"
+
+		expect(.hx.vals(["foo": .string(name)]),    "hx-vals", #"{"foo": "Anna"}"#)
+		expect(.hx.vals(["foo": "Hello \(name)"]),  "hx-vals", #"{"foo": "Hello Anna"}"#)
+		expect(.hx.vals(["foo": 2]),                "hx-vals", #"{"foo": 2}"#)
+		expect(.hx.vals(["foo": -2]),               "hx-vals", #"{"foo": -2}"#)
+		expect(.hx.vals(["foo": .integer(.max)]),   "hx-vals", #"{"foo": 9223372036854775807}"#)
+		expect(.hx.vals(["foo": 0.5]),              "hx-vals", #"{"foo": 0.5}"#)
+		expect(.hx.vals(["foo": -0.5]),             "hx-vals", #"{"foo": -0.5}"#)
+		expect(.hx.vals(["foo": .number(2)]),       "hx-vals", #"{"foo": 2.0}"#)
+		expect(.hx.vals(["foo": 1e20]),             "hx-vals", #"{"foo": 1e+20}"#)
+		expect(.hx.vals(["foo": 1e-7]),             "hx-vals", #"{"foo": 1e-07}"#)
+		expect(.hx.vals(["foo": true]),             "hx-vals", #"{"foo": true}"#)
+		expect(.hx.vals(["foo": false]),            "hx-vals", #"{"foo": false}"#)
+	}
+
+	@Test func `hx-vals with arrays and objects`() {
+		expect(.hx.vals([:]),          "hx-vals", "{}")
+		expect(.hx.vals(["foo": [:]]), "hx-vals", #"{"foo": {}}"#)
+		expect(.hx.vals(["foo": []]),  "hx-vals", #"{"foo": []}"#)
+
+		expect(.hx.vals(["foo": ["a", 1, 0.5, true]]),            "hx-vals", #"{"foo": ["a", 1, 0.5, true]}"#)
+		expect(.hx.vals(["foo": [["a"], ["b": "c"]]]),            "hx-vals", #"{"foo": [["a"], {"b": "c"}]}"#)
+		expect(.hx.vals(["foo": ["bar": ["baz": [1, 2]]]]),       "hx-vals", #"{"foo": {"bar": {"baz": [1, 2]}}}"#)
+		expect(.hx.vals(["foo": [#"a"b"#: [#"c\d"#, "e\nf"]]]),   "hx-vals", #"{"foo": {"a\"b": ["c\\d", "e\nf"]}}"#)
+
+		expect(
+			.hx.vals(["page": 2, "archived": false, "filter": ["name": "Anna"], "tags": ["a", "b"]]),
+			"hx-vals",
+			#"{"page": 2, "archived": false, "filter": {"name": "Anna"}, "tags": ["a", "b"]}"#
+		)
+	}
+
+	@Test func `hx-vals keeps the order of keys`() {
+		expect(.hx.vals(["e": 1, "b": 2, "d": 3, "a": 4, "c": 5]),          "hx-vals", #"{"e": 1, "b": 2, "d": 3, "a": 4, "c": 5}"#)
+		expect(.hx.vals(["foo": ["e": 1, "b": 2, "d": 3, "a": 4, "c": 5]]), "hx-vals", #"{"foo": {"e": 1, "b": 2, "d": 3, "a": 4, "c": 5}}"#)
+	}
+
 	@Test func `hx-vals escapes for JSON and HTML`() {
 		let html = div(.hx.vals(["name": #"a "b""#])) {}
 		#expect(html.write() == #"<div hx-vals="{&quot;name&quot;: &quot;a \&quot;b\&quot;&quot;}"></div>"#)
@@ -273,7 +312,19 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-headers`() {
-		expect(.hx.headers(#"{"X-CSRF-TOKEN": "foo"}"#),   "hx-headers", #"{"X-CSRF-TOKEN": "foo"}"#)
+		let token = "foo"
+
+		expect(.hx.headers([:]),                          "hx-headers", "{}")
+		expect(.hx.headers(["X-Request-Source": "list"]), "hx-headers", #"{"X-Request-Source": "list"}"#)
+		expect(.hx.headers(["X-CSRF-TOKEN": token]),      "hx-headers", #"{"X-CSRF-TOKEN": "foo"}"#)
+		expect(.hx.headers(["X-Foo": #"a"b\c"#]),         "hx-headers", #"{"X-Foo": "a\"b\\c"}"#)
+
+		expect(.hx.headers(["X-D": "1", "X-B": "2", "X-C": "3", "X-A": "4"]), "hx-headers", #"{"X-D": "1", "X-B": "2", "X-C": "3", "X-A": "4"}"#)
+	}
+
+	@Test func `hx-headers escapes for JSON and HTML`() {
+		let html = div(.hx.headers(["X-Foo": #"a "b""#])) {}
+		#expect(html.write() == #"<div hx-headers="{&quot;X-Foo&quot;: &quot;a \&quot;b\&quot;&quot;}"></div>"#)
 	}
 
 	@Test func `hx-encoding`() {
