@@ -15,7 +15,7 @@ extension Attribute where Tag: HTML.Tag {
 	public enum hx {}
 }
 
-// MARK: - Methods
+// MARK: - Requests
 
 extension Attribute.hx {
 
@@ -185,6 +185,8 @@ extension Attribute.hx {
 		.init(name: "hx-indicator", values: values, separator: ", ")
 	}
 
+	// TODO: hx-status
+
 	/// Creates an `hx-sync` attribute.
 	@inlinable public static func sync(_ selector: consuming HTMX.FooSelector) -> Attribute<Tag> {
 		.init(name: "hx-sync", value: selector)
@@ -196,14 +198,12 @@ extension Attribute.hx {
 		return .init(name: "hx-sync", value: modification)
 	}
 
-	// TODO: hx-status
-
 	/// Creates an `hx-validate` attribute.
 	@inlinable public static func validate(_ enable: consuming Bool) -> Attribute<Tag> {
 		.init(name: "hx-validate", value: enable)
 	}
 
-	/// Creates an `hx-disabled` attribute.
+	/// Creates an `hx-disable` attribute.
 	@inlinable public static func disable(_ selector: consuming HTMX.FooSelector) -> Attribute<Tag> {
 		.init(name: "hx-disable", value: selector)
 	}
@@ -211,12 +211,6 @@ extension Attribute.hx {
 	/// Creates an `hx-ignore` attribute.
 	@inlinable public static func ignore() -> Attribute<Tag> {
 		.init(name: "hx-ignore")
-	}
-
-	// !!!: v4:name, v2: implementation
-	/// Creates an `hx-disabled-elt` attribute.
-	@inlinable public static func disable(_ selector: HTMX.FooSelector...) -> Attribute<Tag> {
-		.init(name: "hx-disable", values: selector, separator: ", ")
 	}
 
 	/// Creates an `hx-preserve` attribute.
