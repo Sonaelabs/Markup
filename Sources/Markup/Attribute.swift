@@ -23,13 +23,21 @@ public struct Attribute<Tag>: Equatable, Sendable {
 	public let value: Value
 
 	/// Creates an attribute with a name and a value.
+	///
+	/// In debug builds, an assertion checks that the name is not empty and contains
+	/// no whitespace, no control characters and none of `"`, `'`, `>`, `/` and `=`.
 	@inlinable public init(name: consuming String, value: consuming String) {
+		assert(name.isAttributeName, "An attribute name must not be empty or contain whitespace, control characters, quotes, `>`, `/` or `=`: \(name)")
 		self.value = .text(value)
 		self.name = name
 	}
 
 	/// Creates an attribute with a name and no value.
+	///
+	/// In debug builds, an assertion checks that the name is not empty and contains
+	/// no whitespace, no control characters and none of `"`, `'`, `>`, `/` and `=`.
 	@inlinable public init(name: consuming String) {
+		assert(name.isAttributeName, "An attribute name must not be empty or contain whitespace, control characters, quotes, `>`, `/` or `=`: \(name)")
 		self.value = .empty
 		self.name = name
 	}
@@ -89,5 +97,28 @@ extension Attribute {
 	/// Returns this attribute if the condition holds, otherwise `nil`.
 	@inlinable public consuming func when(_ condition: Bool) -> Self? {
 		condition ? self : nil
+	}
+}
+
+// MARK: -
+
+extension String {
+
+	/// Whether the string can be written as an attribute name without breaking the markup.
+	@usableFromInline var isAttributeName: Bool {
+		!isEmpty && unicodeScalars.allSatisfy(\.isAllowedInAttributeName)
+	}
+}
+
+// MARK: -
+
+extension Unicode.Scalar {
+
+	/// Whether the scalar is allowed in an attribute name.
+	fileprivate var isAllowedInAttributeName: Bool {
+		switch self {
+			case "\"", "'", ">", "/", "=": false
+			default: !properties.isWhitespace && properties.generalCategory != .control
+		}
 	}
 }
