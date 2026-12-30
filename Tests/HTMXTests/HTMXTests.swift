@@ -354,11 +354,11 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-history-elt`() {
-		expect(.hx.historyElt(), "hx-history-elt", .empty)
+		expect(.hx.historyElt, "hx-history-elt", .empty)
 	}
 
 	@Test func `hx-ignore`() {
-		expect(.hx.ignore(), "hx-ignore", .empty)
+		expect(.hx.ignore, "hx-ignore", .empty)
 	}
 
 	@Test func `hx-boost`() {
@@ -389,20 +389,20 @@ struct HTMXTests {
 	}
 
 	@Test func `hx-preserve`() {
-		expect(.hx.preserve(), "hx-preserve", .empty)
+		expect(.hx.preserve, "hx-preserve", .empty)
 	}
 
 	@Test func `hx-morph-skip`() {
-		expect(.hx.morphSkip(), "hx-morph-skip", .empty)
+		expect(.hx.morphSkip, "hx-morph-skip", .empty)
 
-		let html = div(.hx.morphSkip()) {}
+		let html = div(.hx.morphSkip) {}
 		#expect(html.write() == "<div hx-morph-skip></div>")
 	}
 
 	@Test func `hx-morph-skip-children`() {
-		expect(.hx.morphSkipChildren(), "hx-morph-skip-children", .empty)
+		expect(.hx.morphSkipChildren, "hx-morph-skip-children", .empty)
 
-		let html = div(.hx.morphSkipChildren()) {}
+		let html = div(.hx.morphSkipChildren) {}
 		#expect(html.write() == "<div hx-morph-skip-children></div>")
 	}
 

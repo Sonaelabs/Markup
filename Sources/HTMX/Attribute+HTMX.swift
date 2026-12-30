@@ -153,7 +153,7 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-history-elt` attribute.
-	@inlinable public static func historyElt() -> Attribute<Tag> {
+	@inlinable public static var historyElt: Attribute<Tag> {
 		.init(name: "hx-history-elt")
 	}
 }
@@ -211,22 +211,22 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-ignore` attribute.
-	@inlinable public static func ignore() -> Attribute<Tag> {
+	@inlinable public static var ignore: Attribute<Tag> {
 		.init(name: "hx-ignore")
 	}
 
 	/// Creates an `hx-preserve` attribute.
-	@inlinable public static func preserve() -> Attribute<Tag> {
+	@inlinable public static var preserve: Attribute<Tag> {
 		.init(name: "hx-preserve")
 	}
 
 	/// Creates an `hx-morph-skip` attribute.
-	@inlinable public static func morphSkip() -> Attribute<Tag> {
+	@inlinable public static var morphSkip: Attribute<Tag> {
 		.init(name: "hx-morph-skip")
 	}
 
 	/// Creates an `hx-morph-skip-children` attribute.
-	@inlinable public static func morphSkipChildren() -> Attribute<Tag> {
+	@inlinable public static var morphSkipChildren: Attribute<Tag> {
 		.init(name: "hx-morph-skip-children")
 	}
 
