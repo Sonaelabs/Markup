@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-/// A type representing the sort order.
-public enum Sort: String, Sendable {
+extension ARIA {
 
-	/// Specifies sorted in ascending order by this column.
-	case ascending
+	/// A type representing the sort order.
+	public enum Sort: String, Sendable {
 
-	/// Specifies sorted in descending order by this column.
-	case descending
+		/// Specifies sorted in ascending order by this column.
+		case ascending
 
-	/// Specifies sorting algorithm other than ascending or descending has been applied.
-	case other
+		/// Specifies sorted in descending order by this column.
+		case descending
 
-	/// Specifies no defined sort applied to the column.
-	case none
+		/// Specifies sorting algorithm other than ascending or descending has been applied.
+		case other
+
+		/// Specifies no defined sort applied to the column.
+		case none
+	}
 }

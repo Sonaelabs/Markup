@@ -3,20 +3,23 @@
 // Released under the MIT License.
 //
 
-public enum Current: String, Sendable {
+extension ARIA {
 
-	case page
-	case step
-	case location
-	case date
-	case time
-	case `true`
-	case `false`
+	public enum Current: String, Sendable {
+
+		case page
+		case step
+		case location
+		case date
+		case time
+		case `true`
+		case `false`
+	}
 }
 
 // MARK: -
 
-extension Current: ExpressibleByBooleanLiteral {
+extension ARIA.Current: ExpressibleByBooleanLiteral {
 
 	/// Creates an instance using a boolean literal.
 	@inlinable public init(booleanLiteral value: BooleanLiteralType) {

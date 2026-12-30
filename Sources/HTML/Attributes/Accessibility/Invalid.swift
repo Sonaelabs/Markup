@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-/// A type representing content editability.
-public enum Invalid: String, Sendable {
+extension ARIA {
 
-	/// Value has failed validation.
-	case `true` = "true"
+	/// A type representing content editability.
+	public enum Invalid: String, Sendable {
 
-	/// Value has passed validation.
-	case `false` = "false"
+		/// Value has failed validation.
+		case `true` = "true"
 
-	/// Grammatical error detected.
-	case grammar
+		/// Value has passed validation.
+		case `false` = "false"
 
-	/// Spelling error detected.
-	case spelling
+		/// Grammatical error detected.
+		case grammar
+
+		/// Spelling error detected.
+		case spelling
+	}
 }

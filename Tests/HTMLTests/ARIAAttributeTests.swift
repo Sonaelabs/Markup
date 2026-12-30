@@ -72,7 +72,7 @@ struct ARIAAttributeTests {
 	}
 
 	@Test func renderCurrentDroppedWhenFalseOrNil() {
-		let unset: Current? = nil
+		let unset: ARIA.Current? = nil
 
 		expect(a(.aria.current(.false)) {}, "<a></a>")
 		expect(a(.aria.current(unset)) {}, "<a></a>")
