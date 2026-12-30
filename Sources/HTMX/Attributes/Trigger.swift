@@ -30,19 +30,28 @@ extension HTMX.Trigger {
 	/// Creates a `intersect` event trigger.
 	@inlinable public static var intersect: Self { "intersect" }
 
-	/// Creates a `intersect root:` event trigger.
-	@inlinable public static func intersect(root selector: consuming String) -> Self {
-		.intersect.appending("root", value: selector.quotedModifierValue)
-	}
+	/// Creates a `intersect` event trigger with options for the intersection observer.
+	///
+	/// - Parameters:
+	///   - root: A selector for the element that is used as the viewport.
+	///   - rootMargin: The margin around the root, e.g. `0px 0px -10px`.
+	///   - threshold: The visible fraction of the element that triggers the event, from `0` to `1`.
+	@inlinable public static func intersect(root: String? = nil, rootMargin: String? = nil, threshold: Double? = nil) -> Self {
+		var trigger: Self = .intersect
 
-	/// Creates a `intersect rootMargin:` event trigger.
-	@inlinable public static func intersect(rootMargin selector: consuming String) -> Self {
-		.intersect.appending("rootMargin", value: selector.quotedModifierValue)
-	}
+		if let root {
+			trigger = trigger.appending("root", value: root.quotedModifierValue)
+		}
 
-	/// Creates a `intersect threshold:` event trigger.
-	@inlinable public static func intersect(threshold: consuming Double) -> Self {
-		.intersect.appending("threshold", value: .init(threshold))
+		if let rootMargin {
+			trigger = trigger.appending("rootMargin", value: rootMargin.quotedModifierValue)
+		}
+
+		if let threshold {
+			trigger = trigger.appending("threshold", value: .init(threshold))
+		}
+
+		return trigger
 	}
 }
 
@@ -284,8 +293,6 @@ extension HTMX.Trigger {
 		appending("throttle", value: interval.cssTime)
 	}
 
-	// TODO: support from:window
-	// TODO: support from:document
 	/// Specifies a request to come from another element in the document.
 	@inlinable public consuming func from(_ selector: consuming HTMX.FromSelector) -> Self {
 		appending("from", value: selector.rawValue.quotedModifierValue)
@@ -305,6 +312,12 @@ extension HTMX.Trigger {
 	@inlinable public consuming func stop() -> Self {
 		appending("stop")
 	}
+
+	/// Specifies the event will call both `preventDefault()` and `stopPropagation()`.
+	@inlinable public consuming func halt() -> Self {
+		appending("halt")
+	}
+
 	/// Specifies the event will be triggered during capture phase, not bubble phase.
 	@inlinable public consuming func capture() -> Self {
 		appending("capture")
