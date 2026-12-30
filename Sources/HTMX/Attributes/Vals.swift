@@ -10,7 +10,7 @@ extension HTMX {
 		public var rawValue: String = ""
 
 		@inlinable public init(dictionaryLiteral elements: (String, String)...) {
-			let pairs = elements.map { "\"\($0.0)\": \"\($0.1)\"" }
+			let pairs = elements.map { "\($0.0.jsonStringLiteral): \($0.1.jsonStringLiteral)" }
 			let joined = pairs.joined(separator: ", ")
 
 			rawValue.append("{")
