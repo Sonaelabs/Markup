@@ -81,6 +81,10 @@ struct HTMXTests {
 		expect(.hx.trigger(.load, .click.from(".foo, .bar").once(), .keyUp), "hx-trigger", "load, click from:'.foo, .bar' once, keyup")
 
 		expect(.hx.trigger("my-custom-event"), "hx-trigger", "my-custom-event")
+
+		expect(.hx.trigger(.event("foo")),               "hx-trigger", "foo")
+		expect(.hx.trigger(.event("foo").from("body")),  "hx-trigger", "foo from:body")
+		expect(.hx.trigger(.load, .event("foo").once()), "hx-trigger", "load, foo once")
 	}
 
 	@Test func `hx-swap`() {

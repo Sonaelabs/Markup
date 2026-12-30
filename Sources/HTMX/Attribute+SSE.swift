@@ -16,6 +16,10 @@ extension Attribute where Tag: HTML.Tag {
 extension Attribute.sse {
 
 	/// Creates an `sse-connect` attribute.
+	///
+	/// Named messages are dispatched as events on this element and bubble up from there.
+	/// Elements inside of it don't receive them and need `from`,
+	/// e.g. `.event("foo").from("#events")`.
 	@inlinable public static func connect(_ url: consuming String) -> Attribute<Tag> {
 		.init(name: "hx-sse:connect", value: url)
 	}
@@ -23,15 +27,5 @@ extension Attribute.sse {
 	/// Creates an `sse-close` attribute.
 	@inlinable public static func close(_ name: consuming String) -> Attribute<Tag> {
 		.init(name: "hx-sse:close", value: name)
-	}
-}
-
-// MARK: -
-
-extension HTMX.Trigger {
-
-	/// Creates a `sse` event trigger.
-	@inlinable public static func sse(_ name: consuming String) -> Self {
-		.init(rawValue: "sse").appending(name)
 	}
 }
