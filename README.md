@@ -23,7 +23,7 @@ Pin to an exact revision. Never track `main`.
 
 ## Requirements
 
-- Swift 6.3+
+- Swift 6.4+
 
 ## Acknowledgements
 
@@ -31,5 +31,5 @@ The design of this package is heavily inspired by [Elementary](https://github.co
 
 ## License
 
-[MIT](LICENSE) — you're free to use, copy, and modify this.
+[MIT](LICENSE.md) — you're free to use, copy, and modify this.
 The license grants you rights; it doesn't come with support.
