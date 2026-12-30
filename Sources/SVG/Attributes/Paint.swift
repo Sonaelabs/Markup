@@ -32,22 +32,22 @@ extension Paint {
 
 extension Paint {
 
-	/// Returns paint formated as `rgb(r g b)`.
+	/// Returns paint formatted as `rgb(r g b)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int) -> Self {
 		.init(rawValue: "rgb(\(r) \(g) \(b))")
 	}
 
-	/// Returns paint formated as `rgb(r% g% b%)`.
+	/// Returns paint formatted as `rgb(r% g% b%)`.
 	public static func rgb(_ r: Percentage, _ g: Percentage, _ b: Percentage) -> Self {
 		.init(rawValue: "rgb(\(r.rawValue) \(g.rawValue) \(b.rawValue))")
 	}
 
-	/// Returns paint formated as `rgb(r g b / a)`.
+	/// Returns paint formatted as `rgb(r g b / a)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: Double) -> Self {
 		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a))")
 	}
 
-	/// Returns paint formated as `rgb(r g b / a%)`.
+	/// Returns paint formatted as `rgb(r g b / a%)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: Percentage) -> Self {
 		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a.rawValue))")
 	}
