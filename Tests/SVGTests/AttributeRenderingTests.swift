@@ -169,10 +169,21 @@ struct AttributeRenderingTests {
 
 	@Test func renderViewBox() {
 		#expect(symbol(.viewBox(-1, 0, 24, 16)).write() == #"<symbol viewBox="-1 0 24 16" />"#)
+		#expect(symbol(.viewBox(0, 0, 24.5, 24)).write() == #"<symbol viewBox="0 0 24.5 24" />"#)
+		#expect(symbol(.viewBox(-0.5, -1.0, 24.0, 16.25)).write() == #"<symbol viewBox="-0.5 -1 24 16.25" />"#)
+	}
+
+	@Test func renderViewBoxVariables() {
+		let size: Int = 24
+		let width: Double = 24.5
+		let height: Double = 24
+		#expect(symbol(.viewBox(0, 0, size, size)).write() == #"<symbol viewBox="0 0 24 24" />"#)
+		#expect(symbol(.viewBox(0, 0, width, height)).write() == #"<symbol viewBox="0 0 24.5 24" />"#)
 	}
 
 	@Test func renderSVGAttributes() {
 		#expect(svg(.preserveAspectRatio("xMidYMid meet")).write() == #"<svg preserveAspectRatio="xMidYMid meet" />"#)
+		#expect(svg(.xmlns, .viewBox(0, 0, 24.5, 24)).write() == #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24.5 24" />"#)
 		#expect(svg(.xmlns("http://www.w3.org/2000/svg")).write() == #"<svg xmlns="http://www.w3.org/2000/svg" />"#)
 	}
 

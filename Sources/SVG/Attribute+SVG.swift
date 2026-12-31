@@ -470,6 +470,11 @@ extension Attribute where Tag: SVG.Trait.ViewBox {
 	@inlinable public static func viewBox(_ x: consuming Int, _ y: consuming Int, _ w: consuming Int, _ h: consuming Int) -> Self {
 		.init(name: "viewBox", value: "\(x) \(y) \(w) \(h)")
 	}
+
+	/// Creates a `viewBox` attribute with decimals.
+	@inlinable public static func viewBox(_ x: consuming Double, _ y: consuming Double, _ w: consuming Double, _ h: consuming Double) -> Self {
+		.init(name: "viewBox", value: "\(x.formatted) \(y.formatted) \(w.formatted) \(h.formatted)")
+	}
 }
 
 // MARK: -
@@ -481,9 +486,16 @@ extension Attribute where Tag == SVG {
 		.init(name: "preserveAspectRatio", value: value)
 	}
 
+	/// Creates an `xmlns` attribute with the SVG namespace, `http://www.w3.org/2000/svg`.
+	///
+	/// It is only needed in standalone `.svg` files, not for SVG inside of HTML.
+	@inlinable public static var xmlns: Self {
+		.init(name: "xmlns", value: "http://www.w3.org/2000/svg")
+	}
+
 	/// Creates an `xmlns` attribute.
 	@inlinable public static func xmlns(_ value: consuming String) -> Self {
-		.init(name: "xmlns", value: value) // TODO: add enum case http://www.w3.org/2000/svg
+		.init(name: "xmlns", value: value)
 	}
 }
 
