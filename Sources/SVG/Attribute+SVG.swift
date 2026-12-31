@@ -11,6 +11,7 @@ extension SVG.Trait {
 	public protocol Corner {}
 	public protocol Effect {}
 	public protocol Fill {}
+	public protocol Gradient {}
 	public protocol Href {}
 	public protocol Linear {}
 	public protocol Marker {}
@@ -164,6 +165,29 @@ extension Attribute where Tag: SVG.Trait.Fill {
 	/// Creates a `fill-rule` attribute.
 	@inlinable public static func fill(rule: consuming SVG.FillRule) -> Self {
 		.init(name: "fill-rule", value: rule)
+	}
+}
+
+// MARK: -
+
+extension SVG.LinearGradient: SVG.Trait.Gradient {}
+extension SVG.RadialGradient: SVG.Trait.Gradient {}
+
+extension Attribute where Tag: SVG.Trait.Gradient {
+
+	/// Creates a `gradientUnits` attribute.
+	@inlinable public static func gradientUnits(_ units: consuming SVG.GradientUnits) -> Self {
+		.init(name: "gradientUnits", value: units)
+	}
+
+	/// Creates a `gradientTransform` attribute. The order of the transforms changes the result.
+	@inlinable public static func gradientTransform(_ transforms: SVG.Transform...) -> Self {
+		.init(name: "gradientTransform", values: transforms, separator: " ")
+	}
+
+	/// Creates a `spreadMethod` attribute.
+	@inlinable public static func spreadMethod(_ method: consuming SVG.SpreadMethod) -> Self {
+		.init(name: "spreadMethod", value: method)
 	}
 }
 
@@ -569,5 +593,80 @@ extension Attribute where Tag == SVG.Path {
 	/// Creates an `d` attribute.
 	@inlinable public static func d(_ d: consuming String) -> Self {
 		.init(name: "d", value: d)
+	}
+}
+
+// MARK: -
+
+extension Attribute where Tag == SVG.RadialGradient {
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Number) -> Self {
+		.init(name: "fx", value: fx)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Number) -> Self {
+		.init(name: "fy", value: fy)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Number) -> Self {
+		.init(name: "fr", value: fr)
+	}
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fx", value: fx.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fy", value: fy.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fr", value: fr.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Percentage) -> Self {
+		.init(name: "fx", value: fx)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Percentage) -> Self {
+		.init(name: "fy", value: fy)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Percentage) -> Self {
+		.init(name: "fr", value: fr)
+	}
+}
+
+// MARK: -
+
+extension Attribute where Tag == SVG.Stop {
+
+	/// Creates an `offset` attribute.
+	@inlinable public static func offset(_ offset: consuming SVG.Number) -> Self {
+		.init(name: "offset", value: offset)
+	}
+
+	/// Creates an `offset` attribute.
+	@inlinable public static func offset(_ offset: consuming SVG.Percentage) -> Self {
+		.init(name: "offset", value: offset)
+	}
+
+	/// Creates a `stop-color` attribute.
+	@inlinable public static func stop(color: consuming SVG.Paint) -> Self {
+		.init(name: "stop-color", value: color)
+	}
+
+	/// Creates a `stop-opacity` attribute.
+	@inlinable public static func stop(opacity: consuming SVG.Opacity) -> Self {
+		.init(name: "stop-opacity", value: opacity)
 	}
 }
