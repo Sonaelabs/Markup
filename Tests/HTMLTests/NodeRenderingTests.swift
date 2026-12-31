@@ -8,6 +8,10 @@ import Testing
 
 struct NodeRenderingTests {
 
+	@Test func renderDoctype() {
+		#expect(Doctype().write() == "<!DOCTYPE html>")
+	}
+
 	@Test func renderComment() {
 		#expect(Comment("").write() == #"<!--  -->"#)
 		#expect(Comment("plain text").write() == #"<!-- plain text -->"#)

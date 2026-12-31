@@ -72,6 +72,23 @@ struct DocumentRenderingTests {
 
 		expect(test, expected)
 	}
+
+	@Test func renderDocumentWithDoctype() {
+		let test = Page().content
+
+		expect(test, #"<!DOCTYPE html><html lang="en"><body>Hello</body></html>"#)
+	}
+}
+
+// MARK: -
+
+private struct Page: Component {
+	var content: some HTML.Node {
+		Doctype()
+		html(.lang("en")) {
+			body { "Hello" }
+		}
+	}
 }
 
 // MARK: -
