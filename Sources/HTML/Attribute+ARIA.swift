@@ -126,6 +126,36 @@ extension Attribute.aria {
 		.init(name: "aria-valuetext", value: text)
 	}
 
+	/// Creates an `aria-valuenow` attribute.
+	@inlinable public static func valueNow(_ value: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-valuenow", value: value)
+	}
+
+	/// Creates an `aria-valuenow` attribute.
+	@inlinable public static func valueNow(_ value: consuming Double) -> Attribute<Tag> {
+		.init(name: "aria-valuenow", value: value)
+	}
+
+	/// Creates an `aria-valuemin` attribute.
+	@inlinable public static func valueMin(_ value: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-valuemin", value: value)
+	}
+
+	/// Creates an `aria-valuemin` attribute.
+	@inlinable public static func valueMin(_ value: consuming Double) -> Attribute<Tag> {
+		.init(name: "aria-valuemin", value: value)
+	}
+
+	/// Creates an `aria-valuemax` attribute.
+	@inlinable public static func valueMax(_ value: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-valuemax", value: value)
+	}
+
+	/// Creates an `aria-valuemax` attribute.
+	@inlinable public static func valueMax(_ value: consuming Double) -> Attribute<Tag> {
+		.init(name: "aria-valuemax", value: value)
+	}
+
 	/// Creates an `aria-labelledby` attribute.
 	@inlinable public static func labelled(by id: consuming HTML.Identifier) -> Attribute<Tag> {
 		.init(name: "aria-labelledby", value: id)
@@ -151,6 +181,11 @@ extension Attribute.aria {
 
 extension Attribute.aria {
 
+	/// Creates an `aria-checked` attribute.
+	@inlinable public static func checked(_ checked: consuming ARIA.Checked) -> Attribute<Tag> {
+		.init(name: "aria-checked", value: checked)
+	}
+
 	/// Creates an `aria-expanded` attribute.
 	@inlinable public static func expanded(_ expanded: consuming Bool) -> Attribute<Tag> {
 		.init(name: "aria-expanded", value: expanded)
@@ -161,9 +196,32 @@ extension Attribute.aria {
 		.init(name: "aria-modal", value: true)
 	}
 
+	/// Creates an `aria-orientation` attribute.
+	@inlinable public static func orientation(_ orientation: consuming ARIA.Orientation) -> Attribute<Tag> {
+		.init(name: "aria-orientation", value: orientation)
+	}
+
 	/// Creates an `aria-pressed` attribute.
 	@inlinable public static func pressed(_ pressed: consuming ARIA.Pressed) -> Attribute<Tag> {
 		.init(name: "aria-pressed", value: pressed)
+	}
+
+	/// Creates an `aria-readonly="true"` attribute.
+	@inlinable public static var readonly: Attribute<Tag> {
+		.init(name: "aria-readonly", value: true)
+	}
+
+	/// Creates an `aria-required="true"` attribute.
+	@inlinable public static var required: Attribute<Tag> {
+		.init(name: "aria-required", value: true)
+	}
+
+	/// Creates an `aria-selected` attribute.
+	///
+	/// `false` is rendered too, because it means that the element can be selected.
+	/// Leave the attribute out for elements that can't be selected.
+	@inlinable public static func selected(_ selected: consuming Bool) -> Attribute<Tag> {
+		.init(name: "aria-selected", value: selected)
 	}
 
 	/// Creates an `aria-sort` attribute.

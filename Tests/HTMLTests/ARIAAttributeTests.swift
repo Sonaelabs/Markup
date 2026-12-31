@@ -41,6 +41,7 @@ struct ARIAAttributeTests {
 		expect(div(.role(.rowheader)) {}, #"<div role="rowheader"></div>"#)
 		expect(div(.role(.search)) {}, #"<div role="search"></div>"#)
 		expect(div(.role(.separator)) {}, #"<div role="separator"></div>"#)
+		expect(div(.role(.slider)) {}, #"<div role="slider"></div>"#)
 		expect(div(.role(.status)) {}, #"<div role="status"></div>"#)
 		expect(div(.role(.switch)) {}, #"<div role="switch"></div>"#)
 		expect(div(.role(.tab)) {}, #"<div role="tab"></div>"#)
@@ -97,6 +98,8 @@ struct ARIAAttributeTests {
 		expect(button(.aria.disabled) {}, #"<button aria-disabled="true"></button>"#)
 		expect(div(.aria.hidden) {}, #"<div aria-hidden="true"></div>"#)
 		expect(dialog(.aria.modal) {}, #"<dialog aria-modal="true"></dialog>"#)
+		expect(div(.aria.readonly) {}, #"<div aria-readonly="true"></div>"#)
+		expect(div(.aria.required) {}, #"<div aria-required="true"></div>"#)
 	}
 
 	@Test func renderHasPopup() {
@@ -152,6 +155,24 @@ struct ARIAAttributeTests {
 		expect(button(.aria.pressed(false)) {}, #"<button aria-pressed="false"></button>"#)
 	}
 
+	@Test func renderSelected() {
+		expect(button(.aria.selected(true)) {}, #"<button aria-selected="true"></button>"#)
+		expect(button(.aria.selected(false)) {}, #"<button aria-selected="false"></button>"#)
+	}
+
+	@Test func renderChecked() {
+		expect(div(.aria.checked(.true)) {}, #"<div aria-checked="true"></div>"#)
+		expect(div(.aria.checked(.false)) {}, #"<div aria-checked="false"></div>"#)
+		expect(div(.aria.checked(.mixed)) {}, #"<div aria-checked="mixed"></div>"#)
+		expect(div(.aria.checked(true)) {}, #"<div aria-checked="true"></div>"#)
+		expect(div(.aria.checked(false)) {}, #"<div aria-checked="false"></div>"#)
+	}
+
+	@Test func renderOrientation() {
+		expect(div(.aria.orientation(.horizontal)) {}, #"<div aria-orientation="horizontal"></div>"#)
+		expect(div(.aria.orientation(.vertical)) {}, #"<div aria-orientation="vertical"></div>"#)
+	}
+
 	@Test func renderSort() {
 		expect(th(.aria.sort(.ascending)) {}, #"<th aria-sort="ascending"></th>"#)
 		expect(th(.aria.sort(.descending)) {}, #"<th aria-sort="descending"></th>"#)
@@ -167,7 +188,19 @@ struct ARIAAttributeTests {
 		expect(div(.aria.valueText("3 of 5")) {}, #"<div aria-valuetext="3 of 5"></div>"#)
 	}
 
+	@Test func renderValueRange() {
+		expect(div(.aria.valueNow(5)) {}, #"<div aria-valuenow="5"></div>"#)
+		expect(div(.aria.valueNow(0.5)) {}, #"<div aria-valuenow="0.5"></div>"#)
+		expect(div(.aria.valueMin(-10)) {}, #"<div aria-valuemin="-10"></div>"#)
+		expect(div(.aria.valueMin(-0.5)) {}, #"<div aria-valuemin="-0.5"></div>"#)
+		expect(div(.aria.valueMax(10)) {}, #"<div aria-valuemax="10"></div>"#)
+		expect(div(.aria.valueMax(1.5)) {}, #"<div aria-valuemax="1.5"></div>"#)
+	}
+
 	@Test func renderRoleWithARIA() {
 		expect(button(.type(.button), .role(.switch), .aria.pressed(true)) { "Dark mode" }, #"<button type="button" role="switch" aria-pressed="true">Dark mode</button>"#)
+		expect(button(.role(.tab), .aria.selected(true)) { "Day" }, #"<button role="tab" aria-selected="true">Day</button>"#)
+		expect(div(.role(.checkbox), .aria.checked(.mixed)) {}, #"<div role="checkbox" aria-checked="mixed"></div>"#)
+		expect(div(.role(.slider), .aria.orientation(.vertical), .aria.valueMin(0), .aria.valueMax(1), .aria.valueNow(0.5)) {}, #"<div role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.5"></div>"#)
 	}
 }
