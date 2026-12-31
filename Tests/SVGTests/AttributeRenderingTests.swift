@@ -41,6 +41,19 @@ struct AttributeRenderingTests {
 		#expect(path(.fill(rule: .evenodd)).draw() == #"<path fill-rule="evenodd" />"#)
 	}
 
+	@Test func renderHref() {
+		#expect(a(.href("#icon")).draw() == ##"<a href="#icon" />"##)
+		#expect(use(.href("#icon")).draw() == ##"<use href="#icon" />"##)
+		#expect(image(.href("#icon")).draw() == ##"<image href="#icon" />"##)
+		#expect(textPath(.href("#icon")).draw() == ##"<textPath href="#icon" />"##)
+		#expect(mpath(.href("#icon")).draw() == ##"<mpath href="#icon" />"##)
+		#expect(pattern(.href("#icon")).draw() == ##"<pattern href="#icon" />"##)
+		#expect(linearGradient(.href("#icon")).draw() == ##"<linearGradient href="#icon" />"##)
+		#expect(radialGradient(.href("#icon")).draw() == ##"<radialGradient href="#icon" />"##)
+
+		#expect(a(.href("/rooms?view=week&sort=asc")).draw() == #"<a href="/rooms?view=week&amp;sort=asc" />"#)
+	}
+
 	@Test func renderLinear() {
 		#expect(line(.x1(1), .y1(2)).draw() == #"<line x1="1" y1="2" />"#)
 		#expect(line(.x1(1, .cm), .y1(2, .em)).draw() == #"<line x1="1cm" y1="2em" />"#)
@@ -108,6 +121,49 @@ struct AttributeRenderingTests {
 		#expect(path(.stroke(lineJoin: .bevel)).draw() == #"<path stroke-linejoin="bevel" />"#)
 		#expect(path(.stroke(lineJoin: .arcs)).draw() == #"<path stroke-linejoin="arcs" />"#)
 		#expect(path(.stroke(lineJoin: .miterClip)).draw() == #"<path stroke-linejoin="miter-clip" />"#)
+	}
+
+	@Test func renderTransform() {
+		#expect(g(.transform(.translate(10))).draw() == #"<g transform="translate(10)" />"#)
+		#expect(g(.transform(.translate(10, 20))).draw() == #"<g transform="translate(10 20)" />"#)
+		#expect(g(.transform(.scale(2))).draw() == #"<g transform="scale(2)" />"#)
+		#expect(g(.transform(.scale(2, 0.5))).draw() == #"<g transform="scale(2 0.5)" />"#)
+		#expect(g(.transform(.rotate(45))).draw() == #"<g transform="rotate(45)" />"#)
+		#expect(g(.transform(.rotate(45, around: 12, 12))).draw() == #"<g transform="rotate(45 12 12)" />"#)
+		#expect(g(.transform(.skewX(10))).draw() == #"<g transform="skewX(10)" />"#)
+		#expect(g(.transform(.skewY(10))).draw() == #"<g transform="skewY(10)" />"#)
+		#expect(g(.transform(.matrix(1, 0, 0, 1, 10, 20))).draw() == #"<g transform="matrix(1 0 0 1 10 20)" />"#)
+
+		#expect(g(.transform("rotate(45, 12, 12)")).draw() == #"<g transform="rotate(45, 12, 12)" />"#)
+	}
+
+	@Test func renderTransformWithVariables() {
+		let x = 10.0
+		let y = -2.5
+		#expect(g(.transform(.translate(x, y))).draw() == #"<g transform="translate(10 -2.5)" />"#)
+	}
+
+	@Test func renderTransformsInOrder() {
+		#expect(use(.href("#icon"), .transform(.translate(10, 20), .rotate(45))).draw() == ##"<use href="#icon" transform="translate(10 20) rotate(45)" />"##)
+		#expect(use(.href("#icon"), .transform(.rotate(45), .translate(10, 20))).draw() == ##"<use href="#icon" transform="rotate(45) translate(10 20)" />"##)
+	}
+
+	@Test func renderTransformOnEveryElement() {
+		#expect(a(.transform(.scale(2))).draw() == #"<a transform="scale(2)" />"#)
+		#expect(circle(.transform(.scale(2))).draw() == #"<circle transform="scale(2)" />"#)
+		#expect(clipPath(.transform(.scale(2))).draw() == #"<clipPath transform="scale(2)" />"#)
+		#expect(defs(.transform(.scale(2))).draw() == #"<defs transform="scale(2)" />"#)
+		#expect(ellipse(.transform(.scale(2))).draw() == #"<ellipse transform="scale(2)" />"#)
+		#expect(g(.transform(.scale(2))).draw() == #"<g transform="scale(2)" />"#)
+		#expect(image(.transform(.scale(2))).draw() == #"<image transform="scale(2)" />"#)
+		#expect(line(.transform(.scale(2))).draw() == #"<line transform="scale(2)" />"#)
+		#expect(path(.transform(.scale(2))).draw() == #"<path transform="scale(2)" />"#)
+		#expect(polygon(.transform(.scale(2))).draw() == #"<polygon transform="scale(2)" />"#)
+		#expect(polyline(.transform(.scale(2))).draw() == #"<polyline transform="scale(2)" />"#)
+		#expect(rect(.transform(.scale(2))).draw() == #"<rect transform="scale(2)" />"#)
+		#expect(`switch`(.transform(.scale(2))).draw() == #"<switch transform="scale(2)" />"#)
+		#expect(text(.transform(.scale(2))).draw() == #"<text transform="scale(2)" />"#)
+		#expect(use(.transform(.scale(2))).draw() == #"<use transform="scale(2)" />"#)
 	}
 
 	@Test func renderViewBox() {

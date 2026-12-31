@@ -9,6 +9,7 @@ extension SVG.Trait {
 	public protocol Center {}
 	public protocol Corner {}
 	public protocol Fill {}
+	public protocol Href {}
 	public protocol Linear {}
 	public protocol Opacity {}
 	public protocol Origin {}
@@ -16,6 +17,7 @@ extension SVG.Trait {
 	public protocol Radius {}
 	public protocol Size {}
 	public protocol Stroke {}
+	public protocol Transform {}
 	public protocol ViewBox {}
 }
 
@@ -124,6 +126,25 @@ extension Attribute where Tag: SVG.Trait.Fill {
 	/// Creates a `fill-rule` attribute.
 	@inlinable public static func fill(rule: consuming FillRule) -> Self {
 		.init(name: "fill-rule", value: rule)
+	}
+}
+
+// MARK: -
+
+extension SVG.A: SVG.Trait.Href {}
+extension SVG.Image: SVG.Trait.Href {}
+extension SVG.LinearGradient: SVG.Trait.Href {}
+extension SVG.Mpath: SVG.Trait.Href {}
+extension SVG.Pattern: SVG.Trait.Href {}
+extension SVG.RadialGradient: SVG.Trait.Href {}
+extension SVG.TextPath: SVG.Trait.Href {}
+extension SVG.Use: SVG.Trait.Href {}
+
+extension Attribute where Tag: SVG.Trait.Href {
+
+	/// Creates a `href` attribute.
+	@inlinable public static func href(_ url: consuming String) -> Self {
+		.init(name: "href", value: url)
 	}
 }
 
@@ -407,6 +428,32 @@ extension Attribute where Tag: SVG.Trait.Stroke {
 	/// Creates a `stroke-width` attribute.
 	@inlinable public static func stroke(width: consuming Percentage) -> Self {
 		.init(name: "stroke-width", value: width)
+	}
+}
+
+// MARK: -
+
+extension SVG.A: SVG.Trait.Transform {}
+extension SVG.Circle: SVG.Trait.Transform {}
+extension SVG.ClipPath: SVG.Trait.Transform {}
+extension SVG.Defs: SVG.Trait.Transform {}
+extension SVG.Ellipse: SVG.Trait.Transform {}
+extension SVG.G: SVG.Trait.Transform {}
+extension SVG.Image: SVG.Trait.Transform {}
+extension SVG.Line: SVG.Trait.Transform {}
+extension SVG.Path: SVG.Trait.Transform {}
+extension SVG.Polygon: SVG.Trait.Transform {}
+extension SVG.Polyline: SVG.Trait.Transform {}
+extension SVG.Rect: SVG.Trait.Transform {}
+extension SVG.Switch: SVG.Trait.Transform {}
+extension SVG.Text: SVG.Trait.Transform {}
+extension SVG.Use: SVG.Trait.Transform {}
+
+extension Attribute where Tag: SVG.Trait.Transform {
+
+	/// Creates a `transform` attribute. The order of the transforms changes the result.
+	@inlinable public static func transform(_ transforms: Transform...) -> Self {
+		.init(name: "transform", values: transforms, separator: " ")
 	}
 }
 
