@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-public struct Opacity: RawRepresentable, Sendable {
+extension SVG {
 
-	public let rawValue: String
+	public struct Opacity: RawRepresentable, Sendable {
 
-	@inlinable public init(rawValue: String) {
-		self.rawValue = rawValue
+		public let rawValue: String
+
+		@inlinable public init(rawValue: String) {
+			self.rawValue = rawValue
+		}
 	}
 }
 
 // MARK: -
 
-extension Opacity: ExpressibleByFloatLiteral {
+extension SVG.Opacity: ExpressibleByFloatLiteral {
 
 	@inlinable public init(floatLiteral value: Double) {
 		self.init(rawValue: value.formatted)
@@ -23,7 +26,7 @@ extension Opacity: ExpressibleByFloatLiteral {
 
 // MARK: -
 
-extension Opacity: ExpressibleByStringLiteral {
+extension SVG.Opacity: ExpressibleByStringLiteral {
 	
 	@inlinable public init(stringLiteral value: String) {
 		self.init(rawValue: value)

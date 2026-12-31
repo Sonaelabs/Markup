@@ -3,12 +3,15 @@
 // Released under the MIT License.
 //
 
-/// A type that represents fill rule.
-public enum FillRule: String, Sendable {
+extension SVG {
 
-	/// Specifies non zero fill rule.
-	case nonzero
+	/// A type that represents fill rule.
+	public enum FillRule: String, Sendable {
 
-	/// Specifies even odd fill rule.
-	case evenodd
+		/// Specifies non zero fill rule.
+		case nonzero
+
+		/// Specifies even odd fill rule.
+		case evenodd
+	}
 }

@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-public struct Number: RawRepresentable, Sendable {
+extension SVG {
 
-	public let rawValue: String
+	public struct Number: RawRepresentable, Sendable {
 
-	@inlinable public init(rawValue: String) {
-		self.rawValue = rawValue
+		public let rawValue: String
+
+		@inlinable public init(rawValue: String) {
+			self.rawValue = rawValue
+		}
 	}
 }
 
 // MARK: -
 
-extension Number: ExpressibleByFloatLiteral {
+extension SVG.Number: ExpressibleByFloatLiteral {
 
 	/// Creates an instance using a float literal.
 	@inlinable public init(floatLiteral value: Double) {
@@ -24,7 +27,7 @@ extension Number: ExpressibleByFloatLiteral {
 
 // MARK: -
 
-extension Number: ExpressibleByIntegerLiteral {
+extension SVG.Number: ExpressibleByIntegerLiteral {
 
 	/// Creates an instance using an integer literal.
 	@inlinable public init(integerLiteral value: Int) {
@@ -34,7 +37,7 @@ extension Number: ExpressibleByIntegerLiteral {
 
 // MARK: -
 
-extension Number: ExpressibleByStringLiteral {
+extension SVG.Number: ExpressibleByStringLiteral {
 
 	/// Creates an instance using a string literal.
 	@inlinable public init(stringLiteral value: String) {

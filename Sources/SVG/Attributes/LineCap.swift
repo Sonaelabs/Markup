@@ -3,15 +3,18 @@
 // Released under the MIT License.
 //
 
-/// A type representing a line cap.
-public enum LineCap: String, Sendable {
+extension SVG {
 
-	/// Specifies a `butt` cap.
-	case butt
+	/// A type representing a line cap.
+	public enum LineCap: String, Sendable {
 
-	/// Specifies a `round` cap.
-	case round
+		/// Specifies a `butt` cap.
+		case butt
 
-	/// Specifies a `square` cap.
-	case square
+		/// Specifies a `round` cap.
+		case round
+
+		/// Specifies a `square` cap.
+		case square
+	}
 }
