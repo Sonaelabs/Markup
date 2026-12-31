@@ -15,7 +15,7 @@ public typealias base = HTML.VoidElement<HTML.Base>
 public typealias link = HTML.VoidElement<HTML.Link>
 public typealias meta = HTML.VoidElement<HTML.Meta>
 
-public typealias title<Content: HTML.Node> = HTML.Element<HTML.Title, Content>
+public typealias title<Content: Node> = HTML.Element<HTML.Title, Content>
 
 // MARK: - Content Sectioning
 
@@ -57,7 +57,7 @@ public typealias ul<Content: HTML.Node> = HTML.Element<HTML.Ul, Content>
 
 // MARK: - Inline Text Semantics
 
-public typealias a<Content: HTML.Node> = HTML.Element<HTML.A, Content>
+public typealias a<Content: Node> = HTML.Element<HTML.A, Content>
 public typealias abbr<Content: HTML.Node> = HTML.Element<HTML.Abbr, Content>
 public typealias b<Content: HTML.Node> = HTML.Element<HTML.B, Content>
 public typealias bdi<Content: HTML.Node> = HTML.Element<HTML.Bdi, Content>

@@ -8,7 +8,7 @@ public import Markup
 extension HTML {
 
 	/// A node containing attributes and content.
-	public struct Element<Tag: HTML.Tag, Content: HTML.Node>: HTML.Node {
+	public struct Element<Tag: HTML.Tag, Content: Markup.Node>: Markup.Node {
 
 		/// The attributes of the element.
 		@usableFromInline let attributes: [Attribute<Tag>]
@@ -48,6 +48,10 @@ extension HTML {
 		}
 	}
 }
+
+// MARK: -
+
+extension HTML.Element: HTML.Node where Content: HTML.Node {}
 
 // MARK: -
 
