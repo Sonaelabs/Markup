@@ -231,6 +231,43 @@ struct AttributeRenderingTests {
 		#expect(path(.fill("#ff0000")).write() == ##"<path fill="#ff0000" />"##)
 	}
 
+	@Test func renderReferences() {
+		#expect(g(.clipPath("frame"), .mask("fade"), .filter("blur")).write() == #"<g clip-path="url(#frame)" mask="url(#fade)" filter="url(#blur)" />"#)
+		#expect(path(.d("M0 0 L10 10"), .marker(end: "arrow"), .fill(.reference("sky"))).write() == #"<path d="M0 0 L10 10" marker-end="url(#arrow)" fill="url(#sky)" />"#)
+		#expect(line(.marker(start: "dot"), .marker(mid: "tick"), .marker(end: "arrow")).write() == #"<line marker-start="url(#dot)" marker-mid="url(#tick)" marker-end="url(#arrow)" />"#)
+		#expect(path(.stroke(.reference("sky"))).write() == #"<path stroke="url(#sky)" />"#)
+	}
+
+	@Test func renderReferencesWithVariables() {
+		let id: HTML.Identifier = "sky"
+		#expect(linearGradient(.id(id)).write() == #"<linearGradient id="sky" />"#)
+		#expect(rect(.fill(.reference(id))).write() == #"<rect fill="url(#sky)" />"#)
+	}
+
+	@Test func renderClipPathOnEveryElement() {
+		#expect(svg(.clipPath("frame")).write() == #"<svg clip-path="url(#frame)" />"#)
+		#expect(a(.clipPath("frame")).write() == #"<a clip-path="url(#frame)"></a>"#)
+		#expect(circle(.clipPath("frame")).write() == #"<circle clip-path="url(#frame)" />"#)
+		#expect(ellipse(.clipPath("frame")).write() == #"<ellipse clip-path="url(#frame)" />"#)
+		#expect(g(.clipPath("frame")).write() == #"<g clip-path="url(#frame)" />"#)
+		#expect(image(.clipPath("frame")).write() == #"<image clip-path="url(#frame)" />"#)
+		#expect(line(.clipPath("frame")).write() == #"<line clip-path="url(#frame)" />"#)
+		#expect(path(.clipPath("frame")).write() == #"<path clip-path="url(#frame)" />"#)
+		#expect(polygon(.clipPath("frame")).write() == #"<polygon clip-path="url(#frame)" />"#)
+		#expect(polyline(.clipPath("frame")).write() == #"<polyline clip-path="url(#frame)" />"#)
+		#expect(rect(.clipPath("frame")).write() == #"<rect clip-path="url(#frame)" />"#)
+		#expect(`switch`(.clipPath("frame")).write() == #"<switch clip-path="url(#frame)" />"#)
+		#expect(text(.clipPath("frame")).write() == #"<text clip-path="url(#frame)" />"#)
+		#expect(use(.clipPath("frame")).write() == #"<use clip-path="url(#frame)" />"#)
+	}
+
+	@Test func renderMarkerOnEveryElement() {
+		#expect(line(.marker(end: "arrow")).write() == #"<line marker-end="url(#arrow)" />"#)
+		#expect(path(.marker(end: "arrow")).write() == #"<path marker-end="url(#arrow)" />"#)
+		#expect(polygon(.marker(end: "arrow")).write() == #"<polygon marker-end="url(#arrow)" />"#)
+		#expect(polyline(.marker(end: "arrow")).write() == #"<polyline marker-end="url(#arrow)" />"#)
+	}
+
 	@Test func renderSharedAttributes() {
 		#expect(g(.id("grid"), .class("lines")).write() == #"<g id="grid" class="lines" />"#)
 		#expect(linearGradient(.id("sky")).write() == #"<linearGradient id="sky" />"#)

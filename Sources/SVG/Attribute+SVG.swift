@@ -3,14 +3,17 @@
 // Released under the MIT License.
 //
 
+public import HTML
 public import Markup
 
 extension SVG.Trait {
 	public protocol Center {}
 	public protocol Corner {}
+	public protocol Effect {}
 	public protocol Fill {}
 	public protocol Href {}
 	public protocol Linear {}
+	public protocol Marker {}
 	public protocol Opacity {}
 	public protocol Origin {}
 	public protocol Points {}
@@ -95,6 +98,41 @@ extension Attribute where Tag: SVG.Trait.Corner {
 	/// Creates a `ry` attribute.
 	@inlinable public static func ry(_ ry: consuming SVG.Percentage) -> Self {
 		.init(name: "ry", value: ry)
+	}
+}
+
+// MARK: -
+
+extension SVG: SVG.Trait.Effect {}
+extension SVG.A: SVG.Trait.Effect {}
+extension SVG.Circle: SVG.Trait.Effect {}
+extension SVG.Ellipse: SVG.Trait.Effect {}
+extension SVG.G: SVG.Trait.Effect {}
+extension SVG.Image: SVG.Trait.Effect {}
+extension SVG.Line: SVG.Trait.Effect {}
+extension SVG.Path: SVG.Trait.Effect {}
+extension SVG.Polygon: SVG.Trait.Effect {}
+extension SVG.Polyline: SVG.Trait.Effect {}
+extension SVG.Rect: SVG.Trait.Effect {}
+extension SVG.Switch: SVG.Trait.Effect {}
+extension SVG.Text: SVG.Trait.Effect {}
+extension SVG.Use: SVG.Trait.Effect {}
+
+extension Attribute where Tag: SVG.Trait.Effect {
+
+	/// Creates a `clip-path` attribute that refers to the `clipPath` element with the given ID.
+	@inlinable public static func clipPath(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "clip-path", value: id.reference)
+	}
+
+	/// Creates a `mask` attribute that refers to the `mask` element with the given ID.
+	@inlinable public static func mask(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "mask", value: id.reference)
+	}
+
+	/// Creates a `filter` attribute that refers to the `filter` element with the given ID.
+	@inlinable public static func filter(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "filter", value: id.reference)
 	}
 }
 
@@ -212,6 +250,31 @@ extension Attribute where Tag: SVG.Trait.Linear {
 	/// Creates a `y2` attribute.
 	@inlinable public static func y2(_ y2: consuming SVG.Percentage) -> Self {
 		.init(name: "y2", value: y2)
+	}
+}
+
+// MARK: -
+
+extension SVG.Line: SVG.Trait.Marker {}
+extension SVG.Path: SVG.Trait.Marker {}
+extension SVG.Polygon: SVG.Trait.Marker {}
+extension SVG.Polyline: SVG.Trait.Marker {}
+
+extension Attribute where Tag: SVG.Trait.Marker {
+
+	/// Creates a `marker-start` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(start id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-start", value: id.reference)
+	}
+
+	/// Creates a `marker-mid` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(mid id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-mid", value: id.reference)
+	}
+
+	/// Creates a `marker-end` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(end id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-end", value: id.reference)
 	}
 }
 

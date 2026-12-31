@@ -3,6 +3,8 @@
 // Released under the MIT License.
 //
 
+public import HTML
+
 extension SVG {
 
 	public struct Paint: RawRepresentable, Sendable {
@@ -53,6 +55,16 @@ extension SVG.Paint {
 	/// Returns paint formatted as `rgb(r g b / a%)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: SVG.Percentage) -> Self {
 		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a.rawValue))")
+	}
+}
+
+// MARK: -
+
+extension SVG.Paint {
+
+	/// Returns paint that refers to the gradient or pattern with the given ID, formatted as `url(#id)`.
+	public static func reference(_ id: HTML.Identifier) -> Self {
+		.init(rawValue: id.reference)
 	}
 }
 
