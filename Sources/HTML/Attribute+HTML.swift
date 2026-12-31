@@ -304,8 +304,21 @@ extension HTML.Time: HTML.Trait.Datetime {}
 
 extension Attribute where Tag: HTML.Trait.Datetime {
 
-	// TODO: add support for proper date type
-	/// Specifies the date and time when the text was deleted/inserted.
+	/// Specifies when the text was deleted/inserted, or the machine-readable value of a `time` element.
+	///
+	/// `del`, `ins` and `time` accept:
+	/// - A date: `2026-12-18`
+	/// - A date with time and time zone: `2026-12-18T09:00Z`, `2026-12-18T09:00+01:00`
+	///
+	/// Only `time` also accepts:
+	/// - A date with time, without a time zone: `2026-12-18T09:00`
+	/// - A time: `09:00`, `09:00:30`
+	/// - A time zone: `Z`, `+01:00`
+	/// - A year: `2026`
+	/// - A month: `2026-12`
+	/// - A week: `2026-W51`
+	/// - A day without a year: `12-18`
+	/// - A duration: `PT2H30M`, `2h 30m`
 	@inlinable public static func dateTime(_ date: consuming String) -> Self {
 		.init(name: "datetime", value: date)
 	}
