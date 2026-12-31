@@ -417,11 +417,11 @@ struct HTMXTests {
 		expect(.hx.status(422, .select(".message")),     "hx-status:422", "select:.message")
 		expect(.hx.status(422, .select(".foo, .bar")),   "hx-status:422", "select:'.foo, .bar'")
 
-		expect(.hx.status(422, .push(true)),             "hx-status:422", "push:true")
+		expect(.hx.status(422, .push(true)),             "hx-status:422", #"push:'"true"'"#)
 		expect(.hx.status(422, .push(false)),            "hx-status:422", "push:false")
 		expect(.hx.status(422, .push("/errors")),        "hx-status:422", "push:/errors")
 
-		expect(.hx.status(422, .replace(true)),          "hx-status:422", "replace:true")
+		expect(.hx.status(422, .replace(true)),          "hx-status:422", #"replace:'"true"'"#)
 		expect(.hx.status(422, .replace(false)),         "hx-status:422", "replace:false")
 		expect(.hx.status(422, .replace("/errors")),     "hx-status:422", "replace:/errors")
 

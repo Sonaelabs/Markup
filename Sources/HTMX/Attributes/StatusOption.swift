@@ -20,6 +20,12 @@ extension HTMX {
 			let quotedValue = value.isEmpty ? "''" : value.quotedModifierValue
 			rawValue = "\(name):\(quotedValue)"
 		}
+
+		@usableFromInline init(history name: String, _ enable: Bool) {
+			// htmx reads a bare `true` as a boolean, but only accepts the string and would use `/true` as the URL.
+			let value = enable ? #"'"true"'"# : "false"
+			rawValue = "\(name):\(value)"
+		}
 	}
 }
 
@@ -44,7 +50,7 @@ extension HTMX.StatusOption {
 
 	/// Specifies whether to push the URL into the history, overriding `hx-push-url`.
 	@inlinable public static func push(_ enable: Bool) -> Self {
-		.init("push", .init(enable))
+		.init(history: "push", enable)
 	}
 
 	/// Specifies the URL to push into the history, overriding `hx-push-url`.
@@ -54,7 +60,7 @@ extension HTMX.StatusOption {
 
 	/// Specifies whether to replace the URL in the history, overriding `hx-replace-url`.
 	@inlinable public static func replace(_ enable: Bool) -> Self {
-		.init("replace", .init(enable))
+		.init(history: "replace", enable)
 	}
 
 	/// Specifies the URL to replace the current one in the history with, overriding `hx-replace-url`.
