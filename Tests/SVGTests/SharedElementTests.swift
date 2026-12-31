@@ -57,6 +57,11 @@ struct SharedElementTests {
 		#expect(image.write() == (isLinked ? #"<svg><a href="/x"><path /></a><title>Link</title></svg>"# : "<svg><path /></svg>"))
 	}
 
+	@Test func tagsAreShared() {
+		#expect(SVG.A.self == HTML.A.self)
+		#expect(SVG.Title.self == HTML.Title.self)
+	}
+
 	@Test func renderComponents() {
 		let node = div { TextLink().content; svg { ShapeLink().content } }
 		#expect(node.write() == #"<div><a href="/x">Link</a><svg><a href="/x"><path /></a></svg></div>"#)

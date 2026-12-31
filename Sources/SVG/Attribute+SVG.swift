@@ -4,7 +4,6 @@
 //
 
 public import Markup
-public import HTML
 
 extension SVG.Trait {
 	public protocol Center {}
@@ -219,7 +218,7 @@ extension Attribute where Tag: SVG.Trait.Linear {
 // MARK: -
 
 extension SVG: SVG.Trait.Opacity {}
-extension HTML.A: SVG.Trait.Opacity {}
+extension SVG.A: SVG.Trait.Opacity {}
 extension SVG.Circle: SVG.Trait.Opacity {}
 extension SVG.Ellipse: SVG.Trait.Opacity {}
 extension SVG.G: SVG.Trait.Opacity {}
@@ -433,7 +432,7 @@ extension Attribute where Tag: SVG.Trait.Stroke {
 
 // MARK: -
 
-extension HTML.A: SVG.Trait.Transform {}
+extension SVG.A: SVG.Trait.Transform {}
 extension SVG.Circle: SVG.Trait.Transform {}
 extension SVG.ClipPath: SVG.Trait.Transform {}
 extension SVG.Defs: SVG.Trait.Transform {}

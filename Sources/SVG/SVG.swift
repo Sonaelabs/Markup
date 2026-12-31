@@ -10,6 +10,9 @@ public enum SVG {
 	public protocol Node: Markup.Node {}
 	public protocol Tag: TagDefinition, HTML.Trait.Shared {}
 
+	public typealias A = HTML.A
+	public typealias Title = HTML.Title
+
 	public enum Trait {}
 }
 

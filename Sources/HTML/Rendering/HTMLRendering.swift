@@ -30,7 +30,7 @@ extension HTMLRenderer where Buffer == [UInt8] {
 
 // MARK: -
 
-extension Node {
+extension Markup.Node {
 
 	/// Renders the node into an HTML string.
 	///
