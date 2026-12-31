@@ -189,9 +189,6 @@ extension Attribute.hx {
 
 	/// Creates an `hx-status:...` attribute, which changes how a response with a matching status is swapped.
 	///
-	/// htmx tries the exact status first, then `50x`, then `5xx`, and only applies the first match.
-	/// Statuses in `htmx.config.noSwap`, by default `204` and `304`, are never swapped.
-	///
 	/// - Parameters:
 	///   - status: The status, or range of statuses, to match.
 	///   - options: What to change for a matching response.
