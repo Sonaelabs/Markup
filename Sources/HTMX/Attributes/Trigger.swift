@@ -288,7 +288,9 @@ extension HTMX.Trigger {
 		appending("delay", value: interval.cssTime)
 	}
 
-	/// Specifies event to trigger after some delay.
+	/// Specifies event to trigger at most once per interval.
+	///
+	/// The first event triggers immediately. Of the events during the interval, only the last one triggers, when the interval ends.
 	@inlinable public consuming func throttle(_ interval: consuming Duration) -> Self {
 		appending("throttle", value: interval.cssTime)
 	}
