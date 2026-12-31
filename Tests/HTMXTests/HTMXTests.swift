@@ -397,6 +397,59 @@ struct HTMXTests {
 		expect(.hx.sync(.closest("form"), .abort), "hx-sync", "closest form:abort")
 	}
 
+	@Test func `hx-status`() {
+		expect(.hx.status(422, .swap(.none)),          "hx-status:422", "swap:none")
+		expect(.hx.status(.clientError, .swap(.none)), "hx-status:4xx", "swap:none")
+		expect(.hx.status(.serverError, .swap(.none)), "hx-status:5xx", "swap:none")
+		expect(.hx.status(.prefix(5), .swap(.none)),   "hx-status:5xx", "swap:none")
+		expect(.hx.status(.prefix(50), .swap(.none)),  "hx-status:50x", "swap:none")
+	}
+
+	@Test func `hx-status options`() {
+		expect(.hx.status(422, .swap(.innerHTML)),                          "hx-status:422", "swap:innerHTML")
+		expect(.hx.status(422, .swap(.innerHTML.swap(.seconds(1)))),        "hx-status:422", "swap:'innerHTML swap:1s'")
+		expect(.hx.status(422, .swap(.innerHTML.target(.closest(".foo")))), "hx-status:422", #"swap:"innerHTML target:'closest .foo'""#)
+		expect(.hx.status(422, .swap(.default), .target("#errors")),        "hx-status:422", "swap:'' target:#errors")
+
+		expect(.hx.status(422, .target("#errors")),      "hx-status:422", "target:#errors")
+		expect(.hx.status(422, .target(.closest("tr"))), "hx-status:422", "target:'closest tr'")
+
+		expect(.hx.status(422, .select(".message")),     "hx-status:422", "select:.message")
+		expect(.hx.status(422, .select(".foo, .bar")),   "hx-status:422", "select:'.foo, .bar'")
+
+		expect(.hx.status(422, .push(true)),             "hx-status:422", "push:true")
+		expect(.hx.status(422, .push(false)),            "hx-status:422", "push:false")
+		expect(.hx.status(422, .push("/errors")),        "hx-status:422", "push:/errors")
+
+		expect(.hx.status(422, .replace(true)),          "hx-status:422", "replace:true")
+		expect(.hx.status(422, .replace(false)),         "hx-status:422", "replace:false")
+		expect(.hx.status(422, .replace("/errors")),     "hx-status:422", "replace:/errors")
+
+		expect(.hx.status(422, .transition()),           "hx-status:422", "transition:true")
+		expect(.hx.status(422, .transition(false)),      "hx-status:422", "transition:false")
+
+		expect(.hx.status(422, .target("#errors"), .swap(.innerHTML), .push(false)), "hx-status:422", "target:#errors swap:innerHTML push:false")
+	}
+
+	#if DEBUG
+	@Test func `hx-status rejects a status outside the range`() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTMX.Status(integerLiteral: 42)
+		}
+	}
+
+	@Test func `hx-status rejects a prefix with three digits`() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTMX.Status.prefix(502)
+		}
+	}
+	#endif
+
+	@Test func `Several hx-status attributes render together`() {
+		let html = form(.hx.post("/register"), .hx.status(422, .swap(.innerHTML), .target("#errors")), .hx.status(.serverError, .swap(.none))) {}
+		#expect(html.write() == ##"<form hx-post="/register" hx-status:422="swap:innerHTML target:#errors" hx-status:5xx="swap:none"></form>"##)
+	}
+
 	@Test func `hx-validate`() {
 		expect(.hx.validate(true),  "hx-validate", "true")
 		expect(.hx.validate(false), "hx-validate", "false")
