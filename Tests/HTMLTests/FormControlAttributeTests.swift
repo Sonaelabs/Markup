@@ -121,8 +121,8 @@ struct FormControlAttributeTests {
 	}
 
 	@Test func renderAutocomplete() {
-		let present: Autocomplete? = .off
-		let missing: Autocomplete? = nil
+		let present: HTML.Autocomplete? = .off
+		let missing: HTML.Autocomplete? = nil
 
 		expect(input(.autocomplete("email")), #"<input autocomplete="email">"#)
 		expect(select(.autocomplete("country")) {}, #"<select autocomplete="country"></select>"#)

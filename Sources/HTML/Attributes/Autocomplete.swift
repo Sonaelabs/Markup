@@ -3,20 +3,23 @@
 // Released under the MIT License.
 //
 
-/// A type representing the `autocomplete` attribute.
-public struct Autocomplete: RawRepresentable, Sendable {
+extension HTML {
 
-	public var rawValue: String
+	/// A type representing the `autocomplete` attribute.
+	public struct Autocomplete: RawRepresentable, Sendable {
 
-	/// Creates an instance using a string.
-	@inlinable public init(rawValue: String) {
-		self.rawValue = rawValue
+		public var rawValue: String
+
+		/// Creates an instance using a string.
+		@inlinable public init(rawValue: String) {
+			self.rawValue = rawValue
+		}
 	}
 }
 
 // MARK: -
 
-extension Autocomplete {
+extension HTML.Autocomplete {
 
 	/// Creates a `on` attribute.
 	@inlinable public static var on: Self {
@@ -31,7 +34,7 @@ extension Autocomplete {
 
 // MARK: -
 
-extension Autocomplete {
+extension HTML.Autocomplete {
 
 	/// Creates a `name` attribute.
 	@inlinable public static var name: Self {
@@ -76,7 +79,7 @@ extension Autocomplete {
 
 // MARK: -
 
-extension Autocomplete: ExpressibleByStringLiteral {
+extension HTML.Autocomplete: ExpressibleByStringLiteral {
 
 	/// Creates an instance using a string literal.
 	@inlinable public init(stringLiteral value: String) {

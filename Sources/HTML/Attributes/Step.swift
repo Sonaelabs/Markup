@@ -3,9 +3,12 @@
 // Released under the MIT License.
 //
 
-/// The step attribute specifies the interval between the allowed values of an input.
-public enum Step: String, Sendable {
+extension HTML {
 
-	/// Any value is allowed, there is no fixed interval.
-	case any
+	/// The step attribute specifies the interval between the allowed values of an input.
+	public enum Step: String, Sendable {
+
+		/// Any value is allowed, there is no fixed interval.
+		case any
+	}
 }

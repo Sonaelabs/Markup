@@ -79,8 +79,8 @@ struct ARIAAttributeTests {
 	}
 
 	@Test func renderDescribedBy() {
-		let present: Identifier? = "hint"
-		let missing: Identifier? = nil
+		let present: HTML.Identifier? = "hint"
+		let missing: HTML.Identifier? = nil
 
 		expect(input(.aria.described(by: "hint")), #"<input aria-describedby="hint">"#)
 		expect(input(.aria.described(by: ["hint", "error"])), #"<input aria-describedby="hint error">"#)

@@ -35,17 +35,17 @@ extension Attribute.aria {
 	}
 
 	/// Creates an `aria-controls` attribute.
-	@inlinable public static func controls(_ id: consuming Identifier) -> Attribute<Tag> {
+	@inlinable public static func controls(_ id: consuming HTML.Identifier) -> Attribute<Tag> {
 		.init(name: "aria-controls", value: id)
 	}
 
 	/// Creates an `aria-controls` attribute.
-	@inlinable public static func controls(_ ids: consuming [Identifier]) -> Attribute<Tag> {
+	@inlinable public static func controls(_ ids: consuming [HTML.Identifier]) -> Attribute<Tag> {
 		.init(name: "aria-controls", values: ids, separator: " ")
 	}
 
 	/// Creates an `aria-controls` attribute.
-	@inlinable public static func controls(_ ids: Identifier...) -> Attribute<Tag> {
+	@inlinable public static func controls(_ ids: HTML.Identifier...) -> Attribute<Tag> {
 		.init(name: "aria-controls", values: ids, separator: " ")
 	}
 
@@ -56,22 +56,22 @@ extension Attribute.aria {
 	}
 
 	/// Creates an `aria-describedby` attribute.
-	@inlinable public static func described(by id: consuming Identifier) -> Attribute<Tag> {
+	@inlinable public static func described(by id: consuming HTML.Identifier) -> Attribute<Tag> {
 		.init(name: "aria-describedby", value: id)
 	}
 
 	/// Creates an `aria-describedby` attribute.
-	@inlinable public static func described(by ids: consuming [Identifier]) -> Attribute<Tag> {
+	@inlinable public static func described(by ids: consuming [HTML.Identifier]) -> Attribute<Tag> {
 		.init(name: "aria-describedby", values: ids, separator: " ")
 	}
 
 	/// Creates an `aria-describedby` attribute.
-	@inlinable public static func described(by ids: Identifier...) -> Attribute<Tag> {
+	@inlinable public static func described(by ids: HTML.Identifier...) -> Attribute<Tag> {
 		.init(name: "aria-describedby", values: ids, separator: " ")
 	}
 
 	/// Creates an `aria-describedby` attribute if value is not `nil`.
-	@inlinable public static func described(by id: consuming Identifier?) -> Attribute<Tag>? {
+	@inlinable public static func described(by id: consuming HTML.Identifier?) -> Attribute<Tag>? {
 		guard let id else { return nil }
 		return .aria.described(by: id)
 	}
@@ -127,17 +127,17 @@ extension Attribute.aria {
 	}
 
 	/// Creates an `aria-labelledby` attribute.
-	@inlinable public static func labelled(by id: consuming Identifier) -> Attribute<Tag> {
+	@inlinable public static func labelled(by id: consuming HTML.Identifier) -> Attribute<Tag> {
 		.init(name: "aria-labelledby", value: id)
 	}
 
 	/// Creates an `aria-labelledby` attribute.
-	@inlinable public static func labelled(by ids: consuming [Identifier]) -> Attribute<Tag> {
+	@inlinable public static func labelled(by ids: consuming [HTML.Identifier]) -> Attribute<Tag> {
 		.init(name: "aria-labelledby", values: ids, separator: " ")
 	}
 
 	/// Creates an `aria-labelledby` attribute.
-	@inlinable public static func labelled(by ids: Identifier...) -> Attribute<Tag> {
+	@inlinable public static func labelled(by ids: HTML.Identifier...) -> Attribute<Tag> {
 		.init(name: "aria-labelledby", values: ids, separator: " ")
 	}
 

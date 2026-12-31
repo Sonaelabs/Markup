@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-/// Specifies how text input is automatically capitalized by a virtual keyboard.
-public enum Autocapitalize: String, Sendable {
+extension HTML {
 
-	/// No letters are capitalized
-	case none
+	/// Specifies how text input is automatically capitalized by a virtual keyboard.
+	public enum Autocapitalize: String, Sendable {
 
-	/// The first letter of each sentence is capitalized
-	case sentences
+		/// No letters are capitalized
+		case none
 
-	/// The first letter of each word is capitalized
-	case words
+		/// The first letter of each sentence is capitalized
+		case sentences
 
-	/// All letters are capitalized
-	case characters
+		/// The first letter of each word is capitalized
+		case words
+
+		/// All letters are capitalized
+		case characters
+	}
 }

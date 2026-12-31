@@ -123,7 +123,7 @@ extension Attribute.hx {
 	}
 
 	/// Creates an `hx-encoding` attribute.
-	@inlinable public static func encoding(_ type: consuming EncType) -> Attribute<Tag> {
+	@inlinable public static func encoding(_ type: consuming HTML.EncType) -> Attribute<Tag> {
 		.init(name: "hx-encoding", value: type)
 	}
 }

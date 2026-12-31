@@ -35,11 +35,11 @@ struct InvokerAttributeTests {
 	}
 
 	@Test func commandEquality() {
-		#expect(Command.close == .close)
-		#expect(Command.close != .requestClose)
-		#expect(Command.custom("a") == .custom("a"))
-		#expect(Command.custom("a") != .custom("b"))
-		#expect(Command.toggleSidebar == .custom("toggleSidebar"))
+		#expect(HTML.Command.close == .close)
+		#expect(HTML.Command.close != .requestClose)
+		#expect(HTML.Command.custom("a") == .custom("a"))
+		#expect(HTML.Command.custom("a") != .custom("b"))
+		#expect(HTML.Command.toggleSidebar == .custom("toggleSidebar"))
 	}
 
 	@Test func renderCommandFor() {
@@ -59,7 +59,7 @@ struct InvokerAttributeTests {
 
 // MARK: -
 
-extension Command {
+extension HTML.Command {
 
 	/// A custom command named after this property through `#function`.
 	fileprivate static var toggleSidebar: Self {

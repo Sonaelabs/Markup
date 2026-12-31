@@ -113,7 +113,7 @@ struct AttributeRenderingTests {
 	}
 
 	@Test func renderAppendedIdentifier() {
-		let base: Identifier = "field"
+		let base: HTML.Identifier = "field"
 
 		expect(p(.id(base.appending("error"))) {}, #"<p id="field-error"></p>"#)
 	}

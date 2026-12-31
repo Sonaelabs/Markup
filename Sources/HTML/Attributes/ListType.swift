@@ -3,21 +3,24 @@
 // Released under the MIT License.
 //
 
-/// Specifies the kind of marker used in an ordered list.
-public enum ListType: String, Sendable {
+extension HTML {
 
-	/// Decimal numbers (1, 2, 3).
-	case decimal = "1"
+	/// Specifies the kind of marker used in an ordered list.
+	public enum ListType: String, Sendable {
 
-	/// Lowercase letters (a, b, c).
-	case lowerAlpha = "a"
+		/// Decimal numbers (1, 2, 3).
+		case decimal = "1"
 
-	/// Uppercase letters (A, B, C).
-	case upperAlpha = "A"
+		/// Lowercase letters (a, b, c).
+		case lowerAlpha = "a"
 
-	/// Lowercase roman numerals (i, ii, iii).
-	case lowerRoman = "i"
+		/// Uppercase letters (A, B, C).
+		case upperAlpha = "A"
 
-	/// Uppercase roman numerals (I, II, III).
-	case upperRoman = "I"
+		/// Lowercase roman numerals (i, ii, iii).
+		case lowerRoman = "i"
+
+		/// Uppercase roman numerals (I, II, III).
+		case upperRoman = "I"
+	}
 }

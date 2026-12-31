@@ -3,19 +3,22 @@
 // Released under the MIT License.
 //
 
-/// A type representing an invoker command.
-public struct Command: Hashable, Sendable {
+extension HTML {
 
-	@usableFromInline let name: String
+	/// A type representing an invoker command.
+	public struct Command: Hashable, Sendable {
 
-	private init(name: String) {
-		self.name = name
+		@usableFromInline let name: String
+
+		private init(name: String) {
+			self.name = name
+		}
 	}
 }
 
 // MARK: -
 
-extension Command {
+extension HTML.Command {
 
 	/// Shows a `<dialog>` as modal if not open.
 	public static let showModal: Self = .init(name: "show-modal")
