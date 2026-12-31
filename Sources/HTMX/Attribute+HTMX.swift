@@ -167,6 +167,31 @@ extension Attribute.hx {
 		.init(name: "hx-boost", value: enable)
 	}
 
+	/// Creates an `hx-boost` attribute, which boosts the element and changes how the response is swapped.
+	///
+	/// - Parameters:
+	///   - swap: How to swap the response, overriding `hx-swap`.
+	///   - target: The element to swap, overriding `hx-target`.
+	///   - select: The part of the response to swap, overriding `hx-select`.
+	@inlinable public static func boost(swap: HTMX.Swap? = nil, target: HTMX.ElementSelector? = nil, select: String? = nil) -> Attribute<Tag> {
+		var options: [String] = []
+
+		if let swap {
+			options.append(.option("swap", swap.rawValue))
+		}
+
+		if let target {
+			options.append(.option("target", target.rawValue))
+		}
+
+		if let select {
+			options.append(.option("select", select))
+		}
+
+		let value = options.isEmpty ? "true" : options.joined(separator: " ")
+		return .init(name: "hx-boost", value: value)
+	}
+
 	/// Creates an `hx-preload` attribute.
 
 
@@ -205,6 +230,11 @@ extension Attribute.hx {
 	@inlinable public static func sync(_ selector: consuming HTMX.ElementSelector, _ strategy: consuming HTMX.SyncStrategy) -> Attribute<Tag> {
 		let modification = selector.rawValue + ":\(strategy.rawValue)"
 		return .init(name: "hx-sync", value: modification)
+	}
+
+	/// Creates an `hx-sync` attribute, which synchronizes the requests of the element itself.
+	@inlinable public static func sync(_ strategy: consuming HTMX.SyncStrategy) -> Attribute<Tag> {
+		.init(name: "hx-sync", value: strategy)
 	}
 
 	/// Creates an `hx-validate` attribute.

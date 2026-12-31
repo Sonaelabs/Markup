@@ -378,6 +378,25 @@ struct HTMXTests {
 		expect(.hx.boost(false), "hx-boost", "false")
 	}
 
+	@Test func `hx-boost options`() {
+		expect(.hx.boost(), "hx-boost", "true")
+
+		expect(.hx.boost(swap: .outerSync), "hx-boost", "swap:outerSync")
+		expect(.hx.boost(target: "#main"),  "hx-boost", "target:#main")
+		expect(.hx.boost(select: "#main"),  "hx-boost", "select:#main")
+
+		expect(.hx.boost(swap: .outerSync, target: "#main", select: "#main"), "hx-boost", "swap:outerSync target:#main select:#main")
+
+		expect(.hx.boost(swap: .innerHTML.swap(.seconds(1))),        "hx-boost", "swap:'innerHTML swap:1s'")
+		expect(.hx.boost(swap: .innerHTML.target(.closest(".foo"))), "hx-boost", #"swap:"innerHTML target:'closest .foo'""#)
+		expect(.hx.boost(target: .closest("main")),                  "hx-boost", "target:'closest main'")
+		expect(.hx.boost(select: ".foo, .bar"),                      "hx-boost", "select:'.foo, .bar'")
+		expect(.hx.boost(swap: .default, target: "#main"),           "hx-boost", "swap:'' target:#main")
+
+		let html = a(.href("/rooms"), .hx.boost(swap: .outerSync, target: "#main", select: "#main")) { "Rooms" }
+		#expect(html.write() == ##"<a href="/rooms" hx-boost="swap:outerSync target:#main select:#main">Rooms</a>"##)
+	}
+
 	@Test func `hx-indicator`() {
 		expect(.hx.indicator(.closest(".foo")),         "hx-indicator", "closest .foo")
 		expect(.hx.indicator(.closest(".foo"), "#ind"), "hx-indicator", "closest .foo, #ind")
@@ -395,6 +414,18 @@ struct HTMXTests {
 		expect(.hx.sync(.this, .replace),          "hx-sync", "this:replace")
 		expect(.hx.sync(.closest("form")),         "hx-sync", "closest form")
 		expect(.hx.sync(.closest("form"), .abort), "hx-sync", "closest form:abort")
+	}
+
+	@Test func `hx-sync without a selector`() {
+		expect(.hx.sync(.drop),       "hx-sync", "drop")
+		expect(.hx.sync(.abort),      "hx-sync", "abort")
+		expect(.hx.sync(.replace),    "hx-sync", "replace")
+		expect(.hx.sync(.queueFirst), "hx-sync", "queue first")
+		expect(.hx.sync(.queueLast),  "hx-sync", "queue last")
+		expect(.hx.sync(.queueAll),   "hx-sync", "queue all")
+
+		let html = button(.hx.post("/save"), .hx.sync(.replace)) { "Save" }
+		#expect(html.write() == #"<button hx-post="/save" hx-sync="replace">Save</button>"#)
 	}
 
 	@Test func `hx-status`() {
