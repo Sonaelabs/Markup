@@ -6,15 +6,6 @@
 public import Markup
 
 /// A node representing the doctype of an HTML document.
-///
-/// It is never written automatically. Place it before the `html` element:
-///
-/// ```swift
-/// Doctype()
-/// html(.lang("en")) {
-/// 	body { "Hello" }
-/// }
-/// ```
 public struct Doctype: HTML.Node {
 
 	/// Creates a new doctype node.
