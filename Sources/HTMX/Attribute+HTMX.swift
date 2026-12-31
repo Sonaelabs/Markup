@@ -191,11 +191,6 @@ extension Attribute.hx {
 		let value = options.isEmpty ? "true" : options.joined(separator: " ")
 		return .init(name: "hx-boost", value: value)
 	}
-
-	/// Creates an `hx-preload` attribute.
-
-
-	/// Creates an `hx-pending` attribute.
 }
 
 // MARK: - Misc
