@@ -13,7 +13,6 @@ extension HTML.Trait {
 	public protocol Colspan {}
 	public protocol Crossorigin {}
 	public protocol Datetime {}
-	public protocol Decoding {}
 	public protocol Dirname {}
 	public protocol Disabled {}
 	public protocol Download {}
@@ -38,7 +37,7 @@ extension HTML.Trait {
 	public protocol Playback {}
 	public protocol Popover {}
 	public protocol Readonly {}
-	public protocol Referrerpolicy {}
+	public protocol ReferrerPolicy {}
 	public protocol Required {}
 	public protocol Rowspan {}
 	public protocol Shared {}
@@ -307,18 +306,6 @@ extension Attribute where Tag: HTML.Trait.Datetime {
 	/// Specifies the date and time when the text was deleted/inserted.
 	@inlinable public static func dateTime(_ date: consuming String) -> Self {
 		.init(name: "datetime", value: date)
-	}
-}
-
-// MARK: -
-
-extension HTML.Img: HTML.Trait.Decoding {}
-
-extension Attribute where Tag: HTML.Trait.Decoding {
-
-	/// Specifies how the image is decoded.
-	@inlinable public static func decoding(_ value: consuming HTML.Decoding) -> Self {
-		.init(name: "decoding", value: value)
 	}
 }
 
@@ -745,14 +732,14 @@ extension Attribute where Tag: HTML.Trait.Readonly {
 
 // MARK: -
 
-extension HTML.A: HTML.Trait.Referrerpolicy {}
-extension HTML.Area: HTML.Trait.Referrerpolicy {}
-extension HTML.Iframe: HTML.Trait.Referrerpolicy {}
-extension HTML.Img: HTML.Trait.Referrerpolicy {}
-extension HTML.Link: HTML.Trait.Referrerpolicy {}
-extension HTML.Script: HTML.Trait.Referrerpolicy {}
+extension HTML.A: HTML.Trait.ReferrerPolicy {}
+extension HTML.Area: HTML.Trait.ReferrerPolicy {}
+extension HTML.Iframe: HTML.Trait.ReferrerPolicy {}
+extension HTML.Img: HTML.Trait.ReferrerPolicy {}
+extension HTML.Link: HTML.Trait.ReferrerPolicy {}
+extension HTML.Script: HTML.Trait.ReferrerPolicy {}
 
-extension Attribute where Tag: HTML.Trait.Referrerpolicy {
+extension Attribute where Tag: HTML.Trait.ReferrerPolicy {
 
 	/// Specifies how much of the page's URL is sent when following the link or loading the resource.
 	@inlinable public static func referrerPolicy(_ value: consuming HTML.ReferrerPolicy) -> Self {
@@ -1178,6 +1165,11 @@ extension Attribute where Tag == HTML.Input {
 // MARK: -
 
 extension Attribute where Tag == HTML.Img {
+
+	/// Specifies how the image is decoded.
+	@inlinable public static func decoding(_ value: consuming HTML.Decoding) -> Self {
+		.init(name: "decoding", value: value)
+	}
 
 	/// Specifies that the image is part of a server-side image map.
 	@inlinable public static var isMap: Self {
