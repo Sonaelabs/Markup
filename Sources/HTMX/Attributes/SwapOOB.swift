@@ -30,7 +30,7 @@ extension HTMX.SwapOOB {
 	/// Applies default `.outerHTML`.
 	@inlinable public static var `true`: Self { "true" }
 
-	/// Replace inner html of the target element.
+	/// Replace inner HTML of the target element.
 	@inlinable public static var innerHTML: Self { .init(strategy: .innerHTML) }
 
 	/// Replace entire target element with the response.
@@ -71,7 +71,7 @@ extension HTMX.SwapOOB {
 
 extension HTMX.SwapOOB {
 
-	/// Replace inner html of the target element.
+	/// Replace inner HTML of the target element.
 	@inlinable public static func innerHTML(_ selector: consuming String) -> Self {
 		.innerHTML.appending(selector)
 	}

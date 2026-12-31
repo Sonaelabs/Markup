@@ -27,10 +27,10 @@ extension HTMX.Trigger {
 	/// Creates a `revealed` event trigger.
 	@inlinable public static var revealed: Self { "revealed" }
 
-	/// Creates a `intersect` event trigger.
+	/// Creates an `intersect` event trigger.
 	@inlinable public static var intersect: Self { "intersect" }
 
-	/// Creates a `intersect` event trigger with options for the intersection observer.
+	/// Creates an `intersect` event trigger with options for the intersection observer.
 	///
 	/// - Parameters:
 	///   - root: A selector for the element that is used as the viewport.
@@ -128,7 +128,7 @@ extension HTMX.Trigger {
 	@inlinable public static var beforeInput: Self { "beforeinput" }
 }
 
-// MARK: - Fullsreen Events
+// MARK: - Fullscreen Events
 
 extension HTMX.Trigger {
 	@inlinable public static var fullscreenChange: Self { "fullscreenchange" }
@@ -273,7 +273,7 @@ extension HTMX.Trigger {
 
 extension HTMX.Trigger {
 
-	/// Specifies event ot only trigger once.
+	/// Specifies event to only trigger once.
 	@inlinable public consuming func once() -> Self {
 		appending("once")
 	}
@@ -288,7 +288,9 @@ extension HTMX.Trigger {
 		appending("delay", value: interval.cssTime)
 	}
 
-	/// Specifies event to trigger after some delay.
+	/// Specifies event to trigger at most once per interval.
+	///
+	/// The first event triggers immediately. Of the events during the interval, only the last one triggers, when the interval ends.
 	@inlinable public consuming func throttle(_ interval: consuming Duration) -> Self {
 		appending("throttle", value: interval.cssTime)
 	}

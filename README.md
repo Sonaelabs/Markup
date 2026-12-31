@@ -25,6 +25,13 @@ Pin to an exact revision. Never track `main`.
 
 - Swift 6.4+
 
+## htmx
+
+The `HTMX` target supports htmx 4 only. Left out on purpose:
+
+- `:inherited` and `:append`: every element states its own attributes.
+- `hx-on`, `js:` values and trigger filters such as `click[ctrlKey]`: no inline JavaScript.
+
 ## Acknowledgements
 
 The design of this package is heavily inspired by [Elementary](https://github.com/sliemeobn/elementary) by Simon Leeb. Markup exists only because I wanted to explore some ideas of my own and needed specific things for my projects — not because Elementary was lacking.

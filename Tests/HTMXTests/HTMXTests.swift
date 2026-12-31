@@ -34,6 +34,11 @@ struct HTMXTests {
 		expect(.hx.delete("/test"), "hx-delete", "/test")
 	}
 
+	@Test func `hx-query`() {
+		expect(.hx.query("/"),     "hx-query", "/")
+		expect(.hx.query("/test"), "hx-query", "/test")
+	}
+
 	@Test func `hx-trigger`() {
 		expect(.hx.trigger(.load),                            "hx-trigger", "load")
 		expect(.hx.trigger(.load, .click.delay(.seconds(1))), "hx-trigger", "load, click delay:1s")
