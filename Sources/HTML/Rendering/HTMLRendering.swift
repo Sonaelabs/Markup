@@ -3,7 +3,7 @@
 // Released under the MIT License.
 //
 
-import Markup
+public import Markup
 
 extension [UInt8]: HTMLBuffer {}
 
@@ -30,7 +30,7 @@ extension HTMLRenderer where Buffer == [UInt8] {
 
 // MARK: -
 
-extension HTML.Node {
+extension Node {
 
 	/// Renders the node into an HTML string.
 	///

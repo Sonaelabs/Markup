@@ -27,7 +27,6 @@ public typealias rect<Content: SVG.Node> = SVG.Element<SVG.Rect, Content>
 
 // MARK: - Container elements
 
-public typealias a<Content: SVG.Node> = SVG.Element<SVG.A, Content>
 public typealias defs<Content: SVG.Node> = SVG.Element<SVG.Defs, Content>
 public typealias g<Content: SVG.Node> = SVG.Element<SVG.G, Content>
 public typealias marker<Content: SVG.Node> = SVG.Element<SVG.Marker, Content>
@@ -40,7 +39,6 @@ public typealias symbol<Content: SVG.Node> = SVG.Element<SVG.Symbol, Content>
 
 public typealias desc<Content: SVG.Node> = SVG.Element<SVG.Desc, Content>
 public typealias metadata<Content: SVG.Node> = SVG.Element<SVG.Metadata, Content>
-public typealias title<Content: SVG.Node> = SVG.Element<SVG.Title, Content>
 
 // MARK: - Filter primitive elements
 
