@@ -16,6 +16,7 @@ extension HTML.Trait {
 	public protocol Dirname {}
 	public protocol Disabled {}
 	public protocol Download {}
+	public protocol Fetchpriority {}
 	public protocol For {}
 	public protocol Form {}
 	public protocol Formaction {}
@@ -24,6 +25,7 @@ extension HTML.Trait {
 	public protocol Hreflang {}
 	public protocol Integrity {}
 	public protocol Label {}
+	public protocol Loading {}
 	public protocol Max {}
 	public protocol Maxlength {}
 	public protocol Media {}
@@ -37,6 +39,7 @@ extension HTML.Trait {
 	public protocol Playback {}
 	public protocol Popover {}
 	public protocol Readonly {}
+	public protocol ReferrerPolicy {}
 	public protocol Required {}
 	public protocol Rowspan {}
 	public protocol Shared {}
@@ -355,6 +358,20 @@ extension Attribute where Tag: HTML.Trait.Download {
 
 // MARK: -
 
+extension HTML.Img: HTML.Trait.Fetchpriority {}
+extension HTML.Link: HTML.Trait.Fetchpriority {}
+extension HTML.Script: HTML.Trait.Fetchpriority {}
+
+extension Attribute where Tag: HTML.Trait.Fetchpriority {
+
+	/// Specifies the priority of the resource, relative to other resources of the same kind.
+	@inlinable public static func fetchPriority(_ value: consuming HTML.FetchPriority) -> Self {
+		.init(name: "fetchpriority", value: value)
+	}
+}
+
+// MARK: -
+
 extension HTML.Label: HTML.Trait.For {}
 extension HTML.Output: HTML.Trait.For {}
 
@@ -506,6 +523,19 @@ extension Attribute where Tag: HTML.Trait.Label {
 	/// Specifies a label.
 	@inlinable public static func label(_ text: consuming String) -> Self {
 		.init(name: "label", value: text)
+	}
+}
+
+// MARK: -
+
+extension HTML.Iframe: HTML.Trait.Loading {}
+extension HTML.Img: HTML.Trait.Loading {}
+
+extension Attribute where Tag: HTML.Trait.Loading {
+
+	/// Specifies when the image or frame is loaded.
+	@inlinable public static func loading(_ value: consuming HTML.Loading) -> Self {
+		.init(name: "loading", value: value)
 	}
 }
 
@@ -727,6 +757,23 @@ extension Attribute where Tag: HTML.Trait.Readonly {
 	/// Specifies the element as readonly.
 	@inlinable public static var readonly: Self {
 		.init(name: "readonly")
+	}
+}
+
+// MARK: -
+
+extension HTML.A: HTML.Trait.ReferrerPolicy {}
+extension HTML.Area: HTML.Trait.ReferrerPolicy {}
+extension HTML.Iframe: HTML.Trait.ReferrerPolicy {}
+extension HTML.Img: HTML.Trait.ReferrerPolicy {}
+extension HTML.Link: HTML.Trait.ReferrerPolicy {}
+extension HTML.Script: HTML.Trait.ReferrerPolicy {}
+
+extension Attribute where Tag: HTML.Trait.ReferrerPolicy {
+
+	/// Specifies how much of the page's URL is sent when following the link or loading the resource.
+	@inlinable public static func referrerPolicy(_ value: consuming HTML.ReferrerPolicy) -> Self {
+		.init(name: "referrerpolicy", value: value)
 	}
 }
 
@@ -1148,6 +1195,11 @@ extension Attribute where Tag == HTML.Input {
 // MARK: -
 
 extension Attribute where Tag == HTML.Img {
+
+	/// Specifies how the image is decoded.
+	@inlinable public static func decoding(_ value: consuming HTML.Decoding) -> Self {
+		.init(name: "decoding", value: value)
+	}
 
 	/// Specifies that the image is part of a server-side image map.
 	@inlinable public static var isMap: Self {
