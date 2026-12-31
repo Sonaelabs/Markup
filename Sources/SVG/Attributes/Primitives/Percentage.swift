@@ -3,20 +3,23 @@
 // Released under the MIT License.
 //
 
-public protocol PercentRepresentable where Self: RawRepresentable<String> {
-	init(rawValue: String)
-}
+extension SVG {
 
-public struct Percentage: PercentRepresentable, Equatable, Sendable {
+	public protocol PercentRepresentable where Self: RawRepresentable<String> {
+		init(rawValue: String)
+	}
 
-	public var rawValue: String
+	public struct Percentage: PercentRepresentable, Equatable, Sendable {
 
-	@inlinable public init(rawValue: String) {
+		public var rawValue: String
 
-		self.rawValue = if rawValue.hasSuffix("%") {
-			rawValue
-		} else {
-			rawValue + "%"
+		@inlinable public init(rawValue: String) {
+
+			self.rawValue = if rawValue.hasSuffix("%") {
+				rawValue
+			} else {
+				rawValue + "%"
+			}
 		}
 	}
 }
@@ -25,10 +28,10 @@ public struct Percentage: PercentRepresentable, Equatable, Sendable {
 
 postfix operator %
 
-public postfix func %<T: PercentRepresentable>(value: Double) -> T {
+public postfix func %<T: SVG.PercentRepresentable>(value: Double) -> T {
 	.init(rawValue: "\(value.formatted)%")
 }
 
-public postfix func %<T: PercentRepresentable>(value: Int) -> T {
+public postfix func %<T: SVG.PercentRepresentable>(value: Int) -> T {
 	.init(rawValue: "\(value)%")
 }

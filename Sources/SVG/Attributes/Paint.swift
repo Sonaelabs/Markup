@@ -3,18 +3,21 @@
 // Released under the MIT License.
 //
 
-public struct Paint: RawRepresentable, Sendable {
+extension SVG {
 
-	public let rawValue: String
+	public struct Paint: RawRepresentable, Sendable {
 
-	@inlinable public init(rawValue: String) {
-		self.rawValue = rawValue
+		public let rawValue: String
+
+		@inlinable public init(rawValue: String) {
+			self.rawValue = rawValue
+		}
 	}
 }
 
 // MARK: -
 
-extension Paint {
+extension SVG.Paint {
 
 	public static var none: Self { "none" }
 	public static var transparent: Self { "transparent" }
@@ -30,7 +33,7 @@ extension Paint {
 
 // MARK: -
 
-extension Paint {
+extension SVG.Paint {
 
 	/// Returns paint formatted as `rgb(r g b)`.
 	public static func rgb(_ r: Int, _ g: Int, _ b: Int) -> Self {
@@ -38,7 +41,7 @@ extension Paint {
 	}
 
 	/// Returns paint formatted as `rgb(r% g% b%)`.
-	public static func rgb(_ r: Percentage, _ g: Percentage, _ b: Percentage) -> Self {
+	public static func rgb(_ r: SVG.Percentage, _ g: SVG.Percentage, _ b: SVG.Percentage) -> Self {
 		.init(rawValue: "rgb(\(r.rawValue) \(g.rawValue) \(b.rawValue))")
 	}
 
@@ -48,14 +51,14 @@ extension Paint {
 	}
 
 	/// Returns paint formatted as `rgb(r g b / a%)`.
-	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: Percentage) -> Self {
+	public static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: SVG.Percentage) -> Self {
 		.init(rawValue: "rgb(\(r) \(g) \(b) / \(a.rawValue))")
 	}
 }
 
 // MARK: -
 
-extension Paint: ExpressibleByStringLiteral {
+extension SVG.Paint: ExpressibleByStringLiteral {
 	
 	@inlinable public init(stringLiteral value: String) {
 		self.init(rawValue: value)

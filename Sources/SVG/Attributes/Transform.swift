@@ -3,19 +3,22 @@
 // Released under the MIT License.
 //
 
-/// A type representing a transform function.
-public struct Transform: RawRepresentable, Sendable {
+extension SVG {
 
-	public let rawValue: String
+	/// A type representing a transform function.
+	public struct Transform: RawRepresentable, Sendable {
 
-	@inlinable public init(rawValue: String) {
-		self.rawValue = rawValue
+		public let rawValue: String
+
+		@inlinable public init(rawValue: String) {
+			self.rawValue = rawValue
+		}
 	}
 }
 
 // MARK: -
 
-extension Transform {
+extension SVG.Transform {
 
 	/// Returns a transform formatted as `translate(x)`.
 	public static func translate(_ x: Double) -> Self {
@@ -65,7 +68,7 @@ extension Transform {
 
 // MARK: -
 
-extension Transform: ExpressibleByStringLiteral {
+extension SVG.Transform: ExpressibleByStringLiteral {
 
 	@inlinable public init(stringLiteral value: String) {
 		self.init(rawValue: value)
