@@ -15,7 +15,7 @@ extension Attribute where Tag: HTML.Tag {
 
 extension Attribute.sse {
 
-	/// Creates an `sse-connect` attribute.
+	/// Creates an `hx-sse:connect` attribute.
 	///
 	/// Named messages are dispatched as events on this element and bubble up from there.
 	/// Elements inside of it don't receive them and need `from`,
@@ -24,7 +24,7 @@ extension Attribute.sse {
 		.init(name: "hx-sse:connect", value: url)
 	}
 
-	/// Creates an `sse-close` attribute.
+	/// Creates an `hx-sse:close` attribute.
 	@inlinable public static func close(_ name: consuming String) -> Attribute<Tag> {
 		.init(name: "hx-sse:close", value: name)
 	}

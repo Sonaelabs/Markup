@@ -5,6 +5,10 @@
 
 public import HTML
 
+// Left out on purpose:
+// - `:inherited` and `:append`: every element states its own attributes.
+// - `hx-on`, `js:` values and trigger filters such as `click[ctrlKey]`: no inline JavaScript.
+
 public enum HTMX {}
 
 // MARK: -

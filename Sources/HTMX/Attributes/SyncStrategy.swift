@@ -19,7 +19,7 @@ extension HTMX {
 		/// Specifies to abort the current request, if any, and replace it with this request.
 		case replace
 
-		/// Specifies to queue the first request to show up while a request is in flight
+		/// Specifies to queue the first request to show up while a request is in flight.
 		case queueFirst = "queue first"
 
 		/// Specifies to queue the last request to show up while a request is in flight.
