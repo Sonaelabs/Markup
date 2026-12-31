@@ -131,7 +131,6 @@ extension Attribute where Tag: SVG.Trait.Fill {
 
 // MARK: -
 
-extension SVG.A: SVG.Trait.Href {}
 extension SVG.Image: SVG.Trait.Href {}
 extension SVG.LinearGradient: SVG.Trait.Href {}
 extension SVG.Mpath: SVG.Trait.Href {}

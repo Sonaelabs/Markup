@@ -13,7 +13,7 @@ struct ReexportTests {
 		let node: any Node = Badge().content
 		let badge = node as? any SVG.Node
 
-		#expect(badge?.draw() == "<g>New</g>")
+		#expect(badge?.write() == "<g>New</g>")
 	}
 }
 

@@ -10,6 +10,9 @@ public enum SVG {
 	public protocol Node: Markup.Node {}
 	public protocol Tag: TagDefinition, HTML.Trait.Shared {}
 
+	public typealias A = HTML.A
+	public typealias Title = HTML.Title
+
 	public enum Trait {}
 }
 
@@ -31,6 +34,12 @@ extension Text: SVG.Node {}
 // MARK: -
 
 extension SVG: SVG.Tag, HTML.Tag { public static let name: StaticString = "svg" }
+
+// MARK: - Shared with HTML
+
+extension HTML.A: SVG.Tag {}
+extension HTML.Title: SVG.Tag {}
+extension HTML.Element: SVG.Node where Tag: SVG.Tag, Content: SVG.Node {}
 
 // MARK: - Animations
 
@@ -56,7 +65,6 @@ extension SVG {
 // MARK: - Container elements
 
 extension SVG {
-	public enum A: Tag { public static let name: StaticString = "a" }
 	public enum Defs: Tag { public static let name: StaticString = "defs" }
 	public enum G: Tag { public static let name: StaticString = "g" }
 	public enum Marker: Tag { public static let name: StaticString = "marker" }
@@ -71,7 +79,6 @@ extension SVG {
 extension SVG {
 	public enum Desc: Tag { public static let name: StaticString = "desc" }
 	public enum Metadata: Tag { public static let name: StaticString = "metadata" }
-	public enum Title: Tag { public static let name: StaticString = "title" }
 }
 
 // MARK: - Filter primitive elements
