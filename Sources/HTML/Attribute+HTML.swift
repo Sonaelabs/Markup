@@ -255,7 +255,6 @@ extension HTML.Q: HTML.Trait.Cite {}
 
 extension Attribute where Tag: HTML.Trait.Cite {
 
-	// TODO: add support for proper url type
 	/// Specifies a URL to a document that explains the quote, or why the text was inserted/changed.
 	@inlinable public static func cite(_ url: consuming String) -> Self {
 		.init(name: "cite", value: url)
@@ -491,7 +490,6 @@ extension HTML.Link: HTML.Trait.Href {}
 
 extension Attribute where Tag: HTML.Trait.Href {
 
-	// TODO: add support for proper url type
 	/// Specifies the URL of the page the link goes to.
 	@inlinable public static func href(_ url: consuming String) -> Self {
 		.init(name: "href", value: url)
