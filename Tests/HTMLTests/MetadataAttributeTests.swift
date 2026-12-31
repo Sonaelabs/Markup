@@ -26,7 +26,35 @@ struct MetadataAttributeTests {
 	@Test func renderScript() {
 		expect(script(.async), "<script async></script>")
 		expect(script(.defer), "<script defer></script>")
+		expect(script(.noModule), "<script nomodule></script>")
 		expect(script(.src("/app.js"), .type("module"), .crossOrigin(.anonymous), .async), #"<script src="/app.js" type="module" crossorigin="anonymous" async></script>"#)
+	}
+
+	// MARK: - Resources
+
+	@Test func renderIntegrity() {
+		expect(link(.integrity("sha384-abc")), #"<link integrity="sha384-abc">"#)
+		expect(script(.integrity("sha384-abc")), #"<script integrity="sha384-abc"></script>"#)
+	}
+
+	@Test func renderNonce() {
+		expect(link(.nonce("r4nd0m")), #"<link nonce="r4nd0m">"#)
+		expect(script(.nonce("r4nd0m")), #"<script nonce="r4nd0m"></script>"#)
+	}
+
+	@Test func renderResourceType() {
+		expect(link(.as(.fetch)), #"<link as="fetch">"#)
+		expect(link(.as(.font)), #"<link as="font">"#)
+		expect(link(.as(.image)), #"<link as="image">"#)
+		expect(link(.as(.script)), #"<link as="script">"#)
+		expect(link(.as(.style)), #"<link as="style">"#)
+		expect(link(.as(.track)), #"<link as="track">"#)
+	}
+
+	@Test func renderResourceExamples() {
+		expect(link(.rel(.preload), .href("/inter.woff2"), .as(.font), .crossOrigin), #"<link rel="preload" href="/inter.woff2" as="font" crossorigin>"#)
+		expect(script(.src("/app.js"), .integrity("sha384-abc"), .crossOrigin(.anonymous)), #"<script src="/app.js" integrity="sha384-abc" crossorigin="anonymous"></script>"#)
+		expect(script(.src("/legacy.js"), .noModule, .nonce("r4nd0m")), #"<script src="/legacy.js" nomodule nonce="r4nd0m"></script>"#)
 	}
 
 	// MARK: - Text Level
