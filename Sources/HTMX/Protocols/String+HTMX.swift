@@ -15,6 +15,13 @@ extension String {
 		return "<\(self)/>"
 	}
 
+	/// Creates a `name:value` option, and quotes the value if needed.
+	@usableFromInline static func option(_ name: String, _ value: String) -> String {
+		// Without quotes, htmx would read the next option as the value of an empty one.
+		let quotedValue = value.isEmpty ? "''" : value.quotedModifierValue
+		return "\(name):\(quotedValue)"
+	}
+
 	/// The string as a JSON string literal, including the surrounding quotes.
 	///
 	/// Only escapes for JSON. The renderer escapes the quotes for the attribute.

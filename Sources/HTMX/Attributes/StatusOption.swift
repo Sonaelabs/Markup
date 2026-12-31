@@ -16,9 +16,7 @@ extension HTMX {
 		}
 
 		@usableFromInline init(_ name: String, _ value: String) {
-			// Without quotes, htmx would read the next option as the value of an empty one.
-			let quotedValue = value.isEmpty ? "''" : value.quotedModifierValue
-			rawValue = "\(name):\(quotedValue)"
+			rawValue = .option(name, value)
 		}
 
 		@usableFromInline init(history name: String, _ enable: Bool) {
