@@ -187,7 +187,14 @@ extension Attribute.hx {
 		.init(name: "hx-indicator", values: values, separator: ", ")
 	}
 
-	// TODO: hx-status
+	/// Creates an `hx-status:...` attribute, which changes how a response with a matching status is swapped.
+	///
+	/// - Parameters:
+	///   - status: The status, or range of statuses, to match.
+	///   - options: What to change for a matching response.
+	@inlinable public static func status(_ status: HTMX.Status, _ options: HTMX.StatusOption...) -> Attribute<Tag> {
+		.init(name: "hx-status:\(status.rawValue)", values: options, separator: " ")
+	}
 
 	/// Creates an `hx-sync` attribute.
 	@inlinable public static func sync(_ selector: consuming HTMX.ElementSelector) -> Attribute<Tag> {
