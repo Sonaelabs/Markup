@@ -51,5 +51,13 @@ let package = Package(
 			.byName(name: "HTML"),
 			.byName(name: "SVG"),
 		]),
+
+		.testTarget(name: "SnapshotTests", dependencies: [
+			.byName(name: "HTML"),
+			.byName(name: "HTMX"),
+			.byName(name: "SVG"),
+		], exclude: [
+			"Snapshots",
+		]),
 	],
 )
