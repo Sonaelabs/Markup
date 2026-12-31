@@ -3,14 +3,18 @@
 // Released under the MIT License.
 //
 
+public import HTML
 public import Markup
 
 extension SVG.Trait {
 	public protocol Center {}
 	public protocol Corner {}
+	public protocol Effect {}
 	public protocol Fill {}
+	public protocol Gradient {}
 	public protocol Href {}
 	public protocol Linear {}
+	public protocol Marker {}
 	public protocol Opacity {}
 	public protocol Origin {}
 	public protocol Points {}
@@ -100,6 +104,41 @@ extension Attribute where Tag: SVG.Trait.Corner {
 
 // MARK: -
 
+extension SVG: SVG.Trait.Effect {}
+extension SVG.A: SVG.Trait.Effect {}
+extension SVG.Circle: SVG.Trait.Effect {}
+extension SVG.Ellipse: SVG.Trait.Effect {}
+extension SVG.G: SVG.Trait.Effect {}
+extension SVG.Image: SVG.Trait.Effect {}
+extension SVG.Line: SVG.Trait.Effect {}
+extension SVG.Path: SVG.Trait.Effect {}
+extension SVG.Polygon: SVG.Trait.Effect {}
+extension SVG.Polyline: SVG.Trait.Effect {}
+extension SVG.Rect: SVG.Trait.Effect {}
+extension SVG.Switch: SVG.Trait.Effect {}
+extension SVG.Text: SVG.Trait.Effect {}
+extension SVG.Use: SVG.Trait.Effect {}
+
+extension Attribute where Tag: SVG.Trait.Effect {
+
+	/// Creates a `clip-path` attribute that refers to the `clipPath` element with the given ID.
+	@inlinable public static func clipPath(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "clip-path", value: id.reference)
+	}
+
+	/// Creates a `mask` attribute that refers to the `mask` element with the given ID.
+	@inlinable public static func mask(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "mask", value: id.reference)
+	}
+
+	/// Creates a `filter` attribute that refers to the `filter` element with the given ID.
+	@inlinable public static func filter(_ id: consuming HTML.Identifier) -> Self {
+		.init(name: "filter", value: id.reference)
+	}
+}
+
+// MARK: -
+
 extension SVG: SVG.Trait.Fill {}
 extension SVG.Circle: SVG.Trait.Fill {}
 extension SVG.Ellipse: SVG.Trait.Fill {}
@@ -126,6 +165,29 @@ extension Attribute where Tag: SVG.Trait.Fill {
 	/// Creates a `fill-rule` attribute.
 	@inlinable public static func fill(rule: consuming SVG.FillRule) -> Self {
 		.init(name: "fill-rule", value: rule)
+	}
+}
+
+// MARK: -
+
+extension SVG.LinearGradient: SVG.Trait.Gradient {}
+extension SVG.RadialGradient: SVG.Trait.Gradient {}
+
+extension Attribute where Tag: SVG.Trait.Gradient {
+
+	/// Creates a `gradientUnits` attribute.
+	@inlinable public static func gradientUnits(_ units: consuming SVG.GradientUnits) -> Self {
+		.init(name: "gradientUnits", value: units)
+	}
+
+	/// Creates a `gradientTransform` attribute. The order of the transforms changes the result.
+	@inlinable public static func gradientTransform(_ transforms: SVG.Transform...) -> Self {
+		.init(name: "gradientTransform", values: transforms, separator: " ")
+	}
+
+	/// Creates a `spreadMethod` attribute.
+	@inlinable public static func spreadMethod(_ method: consuming SVG.SpreadMethod) -> Self {
+		.init(name: "spreadMethod", value: method)
 	}
 }
 
@@ -212,6 +274,31 @@ extension Attribute where Tag: SVG.Trait.Linear {
 	/// Creates a `y2` attribute.
 	@inlinable public static func y2(_ y2: consuming SVG.Percentage) -> Self {
 		.init(name: "y2", value: y2)
+	}
+}
+
+// MARK: -
+
+extension SVG.Line: SVG.Trait.Marker {}
+extension SVG.Path: SVG.Trait.Marker {}
+extension SVG.Polygon: SVG.Trait.Marker {}
+extension SVG.Polyline: SVG.Trait.Marker {}
+
+extension Attribute where Tag: SVG.Trait.Marker {
+
+	/// Creates a `marker-start` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(start id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-start", value: id.reference)
+	}
+
+	/// Creates a `marker-mid` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(mid id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-mid", value: id.reference)
+	}
+
+	/// Creates a `marker-end` attribute that refers to the `marker` element with the given ID.
+	@inlinable public static func marker(end id: consuming HTML.Identifier) -> Self {
+		.init(name: "marker-end", value: id.reference)
 	}
 }
 
@@ -506,5 +593,80 @@ extension Attribute where Tag == SVG.Path {
 	/// Creates an `d` attribute.
 	@inlinable public static func d(_ d: consuming String) -> Self {
 		.init(name: "d", value: d)
+	}
+}
+
+// MARK: -
+
+extension Attribute where Tag == SVG.RadialGradient {
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Number) -> Self {
+		.init(name: "fx", value: fx)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Number) -> Self {
+		.init(name: "fy", value: fy)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Number) -> Self {
+		.init(name: "fr", value: fr)
+	}
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fx", value: fx.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fy", value: fy.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Number, _ unit: consuming SVG.Length) -> Self {
+		.init(name: "fr", value: fr.rawValue + unit.rawValue)
+	}
+
+	/// Creates an `fx` attribute.
+	@inlinable public static func fx(_ fx: consuming SVG.Percentage) -> Self {
+		.init(name: "fx", value: fx)
+	}
+
+	/// Creates an `fy` attribute.
+	@inlinable public static func fy(_ fy: consuming SVG.Percentage) -> Self {
+		.init(name: "fy", value: fy)
+	}
+
+	/// Creates an `fr` attribute.
+	@inlinable public static func fr(_ fr: consuming SVG.Percentage) -> Self {
+		.init(name: "fr", value: fr)
+	}
+}
+
+// MARK: -
+
+extension Attribute where Tag == SVG.Stop {
+
+	/// Creates an `offset` attribute.
+	@inlinable public static func offset(_ offset: consuming SVG.Number) -> Self {
+		.init(name: "offset", value: offset)
+	}
+
+	/// Creates an `offset` attribute.
+	@inlinable public static func offset(_ offset: consuming SVG.Percentage) -> Self {
+		.init(name: "offset", value: offset)
+	}
+
+	/// Creates a `stop-color` attribute.
+	@inlinable public static func stop(color: consuming SVG.Paint) -> Self {
+		.init(name: "stop-color", value: color)
+	}
+
+	/// Creates a `stop-opacity` attribute.
+	@inlinable public static func stop(opacity: consuming SVG.Opacity) -> Self {
+		.init(name: "stop-opacity", value: opacity)
 	}
 }

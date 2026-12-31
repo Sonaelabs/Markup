@@ -41,6 +41,39 @@ struct AttributeRenderingTests {
 		#expect(path(.fill(rule: .evenodd)).write() == #"<path fill-rule="evenodd" />"#)
 	}
 
+	@Test func renderLinearGradient() {
+		let gradient = linearGradient(.id("sky"), .x1(0%), .x2(100%), .gradientUnits(.userSpaceOnUse), .gradientTransform(.rotate(45))) {
+			stop(.offset(0%), .stop(color: "#111111"))
+			stop(.offset(100%), .stop(color: .currentColor), .stop(opacity: 0.5))
+		}
+		#expect(gradient.write() == ##"<linearGradient id="sky" x1="0%" x2="100%" gradientUnits="userSpaceOnUse" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#111111" /><stop offset="100%" stop-color="currentColor" stop-opacity="0.5" /></linearGradient>"##)
+	}
+
+	@Test func renderRadialGradient() {
+		let gradient = radialGradient(.id("sun"), .cx(50%), .cy(50%), .r(50%), .fx(25%), .fy(30%), .fr(5%), .gradientUnits(.objectBoundingBox), .gradientTransform(.translate(1, 2), .scale(2)), .spreadMethod(.reflect)) {
+			stop(.offset(0), .stop(color: "white"))
+			stop(.offset(0.5), .stop(color: .rgb(255, 0, 0)), .stop(opacity: "50%"))
+		}
+		#expect(gradient.write() == #"<radialGradient id="sun" cx="50%" cy="50%" r="50%" fx="25%" fy="30%" fr="5%" gradientUnits="objectBoundingBox" gradientTransform="translate(1 2) scale(2)" spreadMethod="reflect"><stop offset="0" stop-color="white" /><stop offset="0.5" stop-color="rgb(255 0 0)" stop-opacity="50%" /></radialGradient>"#)
+	}
+
+	@Test func renderFocalPoint() {
+		#expect(radialGradient(.fx(1), .fy(2), .fr(3)).write() == #"<radialGradient fx="1" fy="2" fr="3" />"#)
+		#expect(radialGradient(.fx(1, .cm), .fy(2, .em), .fr(3, .px)).write() == #"<radialGradient fx="1cm" fy="2em" fr="3px" />"#)
+		#expect(radialGradient(.fx(10%), .fy(20%), .fr(30%)).write() == #"<radialGradient fx="10%" fy="20%" fr="30%" />"#)
+	}
+
+	@Test func renderGradientUnits() {
+		#expect(linearGradient(.gradientUnits(.userSpaceOnUse)).write() == #"<linearGradient gradientUnits="userSpaceOnUse" />"#)
+		#expect(linearGradient(.gradientUnits(.objectBoundingBox)).write() == #"<linearGradient gradientUnits="objectBoundingBox" />"#)
+	}
+
+	@Test func renderSpreadMethod() {
+		#expect(linearGradient(.spreadMethod(.pad)).write() == #"<linearGradient spreadMethod="pad" />"#)
+		#expect(linearGradient(.spreadMethod(.reflect)).write() == #"<linearGradient spreadMethod="reflect" />"#)
+		#expect(linearGradient(.spreadMethod(.repeat)).write() == #"<linearGradient spreadMethod="repeat" />"#)
+	}
+
 	@Test func renderHref() {
 		#expect(a(.href("#icon")).write() == ##"<a href="#icon"></a>"##)
 		#expect(use(.href("#icon")).write() == ##"<use href="#icon" />"##)
@@ -229,6 +262,43 @@ struct AttributeRenderingTests {
 		#expect(path(.fill(.rgb(255, 0, 0, 50%))).write() == #"<path fill="rgb(255 0 0 / 50%)" />"#)
 
 		#expect(path(.fill("#ff0000")).write() == ##"<path fill="#ff0000" />"##)
+	}
+
+	@Test func renderReferences() {
+		#expect(g(.clipPath("frame"), .mask("fade"), .filter("blur")).write() == #"<g clip-path="url(#frame)" mask="url(#fade)" filter="url(#blur)" />"#)
+		#expect(path(.d("M0 0 L10 10"), .marker(end: "arrow"), .fill(.reference("sky"))).write() == #"<path d="M0 0 L10 10" marker-end="url(#arrow)" fill="url(#sky)" />"#)
+		#expect(line(.marker(start: "dot"), .marker(mid: "tick"), .marker(end: "arrow")).write() == #"<line marker-start="url(#dot)" marker-mid="url(#tick)" marker-end="url(#arrow)" />"#)
+		#expect(path(.stroke(.reference("sky"))).write() == #"<path stroke="url(#sky)" />"#)
+	}
+
+	@Test func renderReferencesWithVariables() {
+		let id: HTML.Identifier = "sky"
+		#expect(linearGradient(.id(id)).write() == #"<linearGradient id="sky" />"#)
+		#expect(rect(.fill(.reference(id))).write() == #"<rect fill="url(#sky)" />"#)
+	}
+
+	@Test func renderClipPathOnEveryElement() {
+		#expect(svg(.clipPath("frame")).write() == #"<svg clip-path="url(#frame)" />"#)
+		#expect(a(.clipPath("frame")).write() == #"<a clip-path="url(#frame)"></a>"#)
+		#expect(circle(.clipPath("frame")).write() == #"<circle clip-path="url(#frame)" />"#)
+		#expect(ellipse(.clipPath("frame")).write() == #"<ellipse clip-path="url(#frame)" />"#)
+		#expect(g(.clipPath("frame")).write() == #"<g clip-path="url(#frame)" />"#)
+		#expect(image(.clipPath("frame")).write() == #"<image clip-path="url(#frame)" />"#)
+		#expect(line(.clipPath("frame")).write() == #"<line clip-path="url(#frame)" />"#)
+		#expect(path(.clipPath("frame")).write() == #"<path clip-path="url(#frame)" />"#)
+		#expect(polygon(.clipPath("frame")).write() == #"<polygon clip-path="url(#frame)" />"#)
+		#expect(polyline(.clipPath("frame")).write() == #"<polyline clip-path="url(#frame)" />"#)
+		#expect(rect(.clipPath("frame")).write() == #"<rect clip-path="url(#frame)" />"#)
+		#expect(`switch`(.clipPath("frame")).write() == #"<switch clip-path="url(#frame)" />"#)
+		#expect(text(.clipPath("frame")).write() == #"<text clip-path="url(#frame)" />"#)
+		#expect(use(.clipPath("frame")).write() == #"<use clip-path="url(#frame)" />"#)
+	}
+
+	@Test func renderMarkerOnEveryElement() {
+		#expect(line(.marker(end: "arrow")).write() == #"<line marker-end="url(#arrow)" />"#)
+		#expect(path(.marker(end: "arrow")).write() == #"<path marker-end="url(#arrow)" />"#)
+		#expect(polygon(.marker(end: "arrow")).write() == #"<polygon marker-end="url(#arrow)" />"#)
+		#expect(polyline(.marker(end: "arrow")).write() == #"<polyline marker-end="url(#arrow)" />"#)
 	}
 
 	@Test func renderSharedAttributes() {
