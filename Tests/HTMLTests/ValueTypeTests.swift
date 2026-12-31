@@ -94,6 +94,8 @@ struct ValueTypeTests {
 		let noPopup: ARIA.HasPopup = false
 		let pressed: ARIA.Pressed = true
 		let notPressed: ARIA.Pressed = false
+		let checked: ARIA.Checked = true
+		let notChecked: ARIA.Checked = false
 
 		#expect(editable == .enabled)
 		#expect(notEditable == .disabled)
@@ -103,5 +105,7 @@ struct ValueTypeTests {
 		#expect(noPopup == .false)
 		#expect(pressed == .true)
 		#expect(notPressed == .false)
+		#expect(checked == .true)
+		#expect(notChecked == .false)
 	}
 }

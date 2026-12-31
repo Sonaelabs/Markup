@@ -104,6 +104,9 @@ extension ARIA {
 		/// Specifies a divider between sections of content or groups of menu items.
 		case separator
 
+		/// Specifies an input with which the user selects a value from a range.
+		case slider
+
 		/// Specifies a status.
 		case status
 
