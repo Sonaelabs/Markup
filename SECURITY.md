@@ -4,7 +4,7 @@ Markup is an internal library of Sonae Labs and isn't supported for outside use.
 
 ## Supported versions
 
-Markup has no releases yet. Security fixes go to the `main` branch only.
+Only the latest version is supported. Security fixes go to `main` and into the next version. Older versions don't get them.
 
 ## Reporting a vulnerability
 
