@@ -111,7 +111,7 @@ extension HTMX.Swap {
 extension HTMX.Swap {
 
 	/// Specifies the element to swap, overriding `hx-target`.
-	@inlinable public consuming func target(_ selector: consuming HTMX.FooSelector) -> Self {
+	@inlinable public consuming func target(_ selector: consuming HTMX.ElementSelector) -> Self {
 		appending("target", selector.rawValue.quotedModifierValue)
 	}
 
@@ -151,7 +151,7 @@ extension HTMX.Swap {
 	}
 
 	/// Specifies to scroll the content of the selected element to its top or bottom.
-	@inlinable public consuming func scroll(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
+	@inlinable public consuming func scroll(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.ElementSelector) -> Self {
 		appending("scroll", direction.rawValue).appending("scrollTarget", selector.rawValue.quotedModifierValue)
 	}
 
@@ -161,7 +161,7 @@ extension HTMX.Swap {
 	}
 
 	/// Specifies to scroll the top or bottom of the selected element into view.
-	@inlinable public consuming func show(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.FooSelector) -> Self {
+	@inlinable public consuming func show(_ direction: consuming HTMX.Direction, _ selector: consuming HTMX.ElementSelector) -> Self {
 		appending("show", direction.rawValue).appending("showTarget", selector.rawValue.quotedModifierValue)
 	}
 
