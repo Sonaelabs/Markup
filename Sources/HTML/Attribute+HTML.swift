@@ -255,7 +255,6 @@ extension HTML.Q: HTML.Trait.Cite {}
 
 extension Attribute where Tag: HTML.Trait.Cite {
 
-	// TODO: add support for proper url type
 	/// Specifies a URL to a document that explains the quote, or why the text was inserted/changed.
 	@inlinable public static func cite(_ url: consuming String) -> Self {
 		.init(name: "cite", value: url)
@@ -304,8 +303,21 @@ extension HTML.Time: HTML.Trait.Datetime {}
 
 extension Attribute where Tag: HTML.Trait.Datetime {
 
-	// TODO: add support for proper date type
-	/// Specifies the date and time when the text was deleted/inserted.
+	/// Specifies when the text was deleted/inserted, or the machine-readable value of a `time` element.
+	///
+	/// `del`, `ins` and `time` accept:
+	/// - A date: `2026-12-18`
+	/// - A date with time and time zone: `2026-12-18T09:00Z`, `2026-12-18T09:00+01:00`
+	///
+	/// Only `time` also accepts:
+	/// - A date with time, without a time zone: `2026-12-18T09:00`
+	/// - A time: `09:00`, `09:00:30`
+	/// - A time zone: `Z`, `+01:00`
+	/// - A year: `2026`
+	/// - A month: `2026-12`
+	/// - A week: `2026-W51`
+	/// - A day without a year: `12-18`
+	/// - A duration: `PT2H30M`, `2h 30m`
 	@inlinable public static func dateTime(_ date: consuming String) -> Self {
 		.init(name: "datetime", value: date)
 	}
@@ -478,7 +490,6 @@ extension HTML.Link: HTML.Trait.Href {}
 
 extension Attribute where Tag: HTML.Trait.Href {
 
-	// TODO: add support for proper url type
 	/// Specifies the URL of the page the link goes to.
 	@inlinable public static func href(_ url: consuming String) -> Self {
 		.init(name: "href", value: url)
