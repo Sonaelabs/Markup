@@ -22,6 +22,7 @@ extension HTML.Trait {
 	public protocol Headers {}
 	public protocol Href {}
 	public protocol Hreflang {}
+	public protocol Integrity {}
 	public protocol Label {}
 	public protocol Max {}
 	public protocol Maxlength {}
@@ -30,6 +31,7 @@ extension HTML.Trait {
 	public protocol Minlength {}
 	public protocol Multiple {}
 	public protocol Name {}
+	public protocol Nonce {}
 	public protocol Open {}
 	public protocol Placeholder {}
 	public protocol Playback {}
@@ -482,6 +484,19 @@ extension Attribute where Tag: HTML.Trait.Hreflang {
 
 // MARK: -
 
+extension HTML.Link: HTML.Trait.Integrity {}
+extension HTML.Script: HTML.Trait.Integrity {}
+
+extension Attribute where Tag: HTML.Trait.Integrity {
+
+	/// Specifies the hash of the resource, e.g. `sha384-…`. The browser rejects a resource that doesn't match.
+	@inlinable public static func integrity(_ hash: consuming String) -> Self {
+		.init(name: "integrity", value: hash)
+	}
+}
+
+// MARK: -
+
 extension HTML.Track: HTML.Trait.Label {}
 extension HTML.Option: HTML.Trait.Label {}
 extension HTML.Optgroup: HTML.Trait.Label {}
@@ -606,6 +621,21 @@ extension Attribute where Tag: HTML.Trait.Name {
 	/// Specifies the name of the element. Can be used to reference the element in a JavaScript.
 	@inlinable public static func name(_ name: consuming String) -> Self {
 		.init(name: "name", value: name)
+	}
+}
+
+// MARK: -
+
+extension HTML.Link: HTML.Trait.Nonce {}
+extension HTML.Script: HTML.Trait.Nonce {}
+
+extension Attribute where Tag: HTML.Trait.Nonce {
+
+	/// Allows the resource with a nonce, which has to match the one in the `Content-Security-Policy` header.
+	///
+	/// - Important: Use a new random value for every response.
+	@inlinable public static func nonce(_ value: consuming String) -> Self {
+		.init(name: "nonce", value: value)
 	}
 }
 
@@ -1129,6 +1159,11 @@ extension Attribute where Tag == HTML.Img {
 
 extension Attribute where Tag == HTML.Link {
 
+	/// Specifies the type of the resource that is preloaded.
+	@inlinable public static func `as`(_ value: consuming HTML.ResourceType) -> Self {
+		.init(name: "as", value: value)
+	}
+
 	/// Specifies the relationship of the `<link>` element.
 	@inlinable public static func rel(_ value: consuming HTML.LinkRelationship) -> Self {
 		.init(name: "rel", value: value)
@@ -1262,6 +1297,11 @@ extension Attribute where Tag == HTML.Script {
 	/// Specifies that the script is executed when the page has finished parsing.
 	@inlinable public static var `defer`: Self {
 		.init(name: "defer")
+	}
+
+	/// Specifies that the script is skipped by browsers that support JavaScript modules.
+	@inlinable public static var noModule: Self {
+		.init(name: "nomodule")
 	}
 }
 
