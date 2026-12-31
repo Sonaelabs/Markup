@@ -24,6 +24,11 @@ extension Attribute where Tag: HTML.Trait.Shared {
 
 extension Attribute.aria {
 
+	/// Creates an `aria-activedescendant` attribute.
+	@inlinable public static func activeDescendant(_ id: consuming HTML.Identifier) -> Attribute<Tag> {
+		.init(name: "aria-activedescendant", value: id)
+	}
+
 	/// Creates an `aria-atomic` attribute.
 	@inlinable public static func atomic(_ atomic: consuming Bool) -> Attribute<Tag> {
 		.init(name: "aria-atomic", value: atomic)
@@ -81,6 +86,11 @@ extension Attribute.aria {
 		.init(name: "aria-disabled", value: true)
 	}
 
+	/// Creates an `aria-errormessage` attribute.
+	@inlinable public static func errorMessage(_ id: consuming HTML.Identifier) -> Attribute<Tag> {
+		.init(name: "aria-errormessage", value: id)
+	}
+
 	/// Creates an `aria-haspopup` attribute.
 	@inlinable public static func hasPopup(_ haspopup: consuming ARIA.HasPopup) -> Attribute<Tag> {
 		.init(name: "aria-haspopup", value: haspopup)
@@ -99,6 +109,13 @@ extension Attribute.aria {
 	/// Creates an `aria-invalid` attribute.
 	@inlinable public static func invalid(_ invalid: consuming ARIA.Invalid) -> Attribute<Tag> {
 		.init(name: "aria-invalid", value: invalid)
+	}
+
+	/// Creates an `aria-keyshortcuts` attribute.
+	///
+	/// The keys of a shortcut are joined with `+`, e.g. `Control+S`.
+	@inlinable public static func keyShortcuts(_ shortcuts: String...) -> Attribute<Tag> {
+		.init(name: "aria-keyshortcuts", value: shortcuts.joined(separator: " "))
 	}
 
 	/// Creates an `aria-label` attribute.
@@ -175,6 +192,26 @@ extension Attribute.aria {
 	@inlinable public static func live(_ live: consuming ARIA.Live) -> Attribute<Tag> {
 		.init(name: "aria-live", value: live)
 	}
+
+	/// Creates an `aria-owns` attribute.
+	@inlinable public static func owns(_ id: consuming HTML.Identifier) -> Attribute<Tag> {
+		.init(name: "aria-owns", value: id)
+	}
+
+	/// Creates an `aria-owns` attribute.
+	@inlinable public static func owns(_ ids: consuming [HTML.Identifier]) -> Attribute<Tag> {
+		.init(name: "aria-owns", values: ids, separator: " ")
+	}
+
+	/// Creates an `aria-owns` attribute.
+	@inlinable public static func owns(_ ids: HTML.Identifier...) -> Attribute<Tag> {
+		.init(name: "aria-owns", values: ids, separator: " ")
+	}
+
+	/// Creates an `aria-relevant` attribute.
+	@inlinable public static func relevant(_ changes: ARIA.Relevant...) -> Attribute<Tag> {
+		.init(name: "aria-relevant", values: changes, separator: " ")
+	}
 }
 
 // MARK: -
@@ -191,6 +228,11 @@ extension Attribute.aria {
 		.init(name: "aria-expanded", value: expanded)
 	}
 
+	/// Creates an `aria-level` attribute.
+	@inlinable public static func level(_ level: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-level", value: level)
+	}
+
 	/// Creates an `aria-modal="true"` attribute.
 	@inlinable public static var modal: Attribute<Tag> {
 		.init(name: "aria-modal", value: true)
@@ -199,6 +241,11 @@ extension Attribute.aria {
 	/// Creates an `aria-orientation` attribute.
 	@inlinable public static func orientation(_ orientation: consuming ARIA.Orientation) -> Attribute<Tag> {
 		.init(name: "aria-orientation", value: orientation)
+	}
+
+	/// Creates an `aria-posinset` attribute.
+	@inlinable public static func posInSet(_ position: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-posinset", value: position)
 	}
 
 	/// Creates an `aria-pressed` attribute.
@@ -222,6 +269,13 @@ extension Attribute.aria {
 	/// Leave the attribute out for elements that can't be selected.
 	@inlinable public static func selected(_ selected: consuming Bool) -> Attribute<Tag> {
 		.init(name: "aria-selected", value: selected)
+	}
+
+	/// Creates an `aria-setsize` attribute.
+	///
+	/// `-1` means that the size is unknown.
+	@inlinable public static func setSize(_ size: consuming Int) -> Attribute<Tag> {
+		.init(name: "aria-setsize", value: size)
 	}
 
 	/// Creates an `aria-sort` attribute.

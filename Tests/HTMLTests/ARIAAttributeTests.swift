@@ -203,4 +203,44 @@ struct ARIAAttributeTests {
 		expect(div(.role(.checkbox), .aria.checked(.mixed)) {}, #"<div role="checkbox" aria-checked="mixed"></div>"#)
 		expect(div(.role(.slider), .aria.orientation(.vertical), .aria.valueMin(0), .aria.valueMax(1), .aria.valueNow(0.5)) {}, #"<div role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.5"></div>"#)
 	}
+
+	@Test func renderActiveDescendant() {
+		expect(input(.aria.activeDescendant("option-3")), #"<input aria-activedescendant="option-3">"#)
+	}
+
+	@Test func renderErrorMessage() {
+		expect(input(.aria.invalid, .aria.errorMessage("email-error")), #"<input aria-invalid="true" aria-errormessage="email-error">"#)
+	}
+
+	@Test func renderOwns() {
+		expect(input(.aria.owns("list")), #"<input aria-owns="list">"#)
+		expect(input(.aria.owns(["list", "hint"])), #"<input aria-owns="list hint">"#)
+		expect(input(.aria.owns("list", "hint")), #"<input aria-owns="list hint">"#)
+	}
+
+	@Test func renderLevel() {
+		expect(div(.aria.level(2)) {}, #"<div aria-level="2"></div>"#)
+	}
+
+	@Test func renderPositionInSet() {
+		expect(li(.aria.posInSet(3), .aria.setSize(20)) { "Room C" }, #"<li aria-posinset="3" aria-setsize="20">Room C</li>"#)
+		expect(li(.aria.setSize(-1)) {}, #"<li aria-setsize="-1"></li>"#)
+	}
+
+	@Test func renderKeyShortcuts() {
+		expect(button(.aria.keyShortcuts("Control+S")) {}, #"<button aria-keyshortcuts="Control+S"></button>"#)
+		expect(button(.aria.keyShortcuts("Control+S", "Meta+S")) {}, #"<button aria-keyshortcuts="Control+S Meta+S"></button>"#)
+	}
+
+	@Test func renderRelevant() {
+		expect(div(.aria.relevant(.additions)) {}, #"<div aria-relevant="additions"></div>"#)
+		expect(div(.aria.relevant(.removals)) {}, #"<div aria-relevant="removals"></div>"#)
+		expect(div(.aria.relevant(.text)) {}, #"<div aria-relevant="text"></div>"#)
+		expect(div(.aria.relevant(.all)) {}, #"<div aria-relevant="all"></div>"#)
+		expect(div(.aria.live(.polite), .aria.relevant(.additions, .text)) {}, #"<div aria-live="polite" aria-relevant="additions text"></div>"#)
+	}
+
+	@Test func renderComboboxRelations() {
+		expect(input(.role(.combobox), .aria.activeDescendant("option-3"), .aria.owns("list", "hint")), #"<input role="combobox" aria-activedescendant="option-3" aria-owns="list hint">"#)
+	}
 }
