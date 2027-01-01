@@ -295,9 +295,7 @@ extension HTMX.Trigger {
 		appending("throttle", value: interval.cssTime)
 	}
 
-	/// Specifies how long a preloaded response can be used. The default is 5 seconds.
-	///
-	/// Only `hx-preload` uses it.
+	/// Specifies how long a preloaded response can be used.
 	@inlinable public consuming func timeout(_ interval: consuming Duration) -> Self {
 		appending("timeout", value: interval.cssTime)
 	}
