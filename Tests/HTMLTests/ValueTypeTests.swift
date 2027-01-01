@@ -50,6 +50,34 @@ struct ValueTypeTests {
 	}
 	#endif
 
+	// MARK: - Coordinates
+
+	#if DEBUG
+	@Test func coordinatesRejectEmptyWidth() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTML.Coordinates.rect(left: 10, top: 0, right: 10, bottom: 20)
+		}
+	}
+
+	@Test func coordinatesRejectEmptyHeight() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTML.Coordinates.rect(left: 0, top: 20, right: 10, bottom: 20)
+		}
+	}
+
+	@Test func coordinatesRejectNegativeRadius() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTML.Coordinates.circle(x: 0, y: 0, radius: -1)
+		}
+	}
+
+	@Test func coordinatesRejectTooFewPoints() async {
+		await #expect(processExitsWith: .failure) {
+			_ = HTML.Coordinates.poly((0, 0), (40, 0))
+		}
+	}
+	#endif
+
 	// MARK: - Charset
 
 	@Test func charsetUTF8() {

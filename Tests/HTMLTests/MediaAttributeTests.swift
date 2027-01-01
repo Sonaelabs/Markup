@@ -93,7 +93,19 @@ struct MediaAttributeTests {
 
 	@Test func renderIframeAttributes() {
 		expect(iframe(.allow("fullscreen; autoplay")) {}, #"<iframe allow="fullscreen; autoplay"></iframe>"#)
-		expect(iframe(.srcDoc(#"<p class="x">Hi & bye</p>"#)) {}, #"<iframe srcdoc="<p class=&quot;x&quot;>Hi &amp; bye</p>"></iframe>"#)
+	}
+
+	@Test func renderIframeSourceDocument() {
+		expect(iframe(.srcDoc { p { "Hello" } }) {}, #"<iframe srcdoc="<p>Hello</p>"></iframe>"#)
+		expect(iframe(.srcDoc { h1 { "A" }; p { "B" } }) {}, #"<iframe srcdoc="<h1>A</h1><p>B</p>"></iframe>"#)
+		expect(iframe(.srcDoc {}) {}, #"<iframe srcdoc=""></iframe>"#)
+
+		// Escaped twice: as text of the page, and as an attribute value.
+		expect(iframe(.srcDoc { p(.class("x")) { "Hi & <b>" } }) {}, #"<iframe srcdoc="<p class=&quot;x&quot;>Hi &amp;amp; &amp;lt;b&amp;gt;</p>"></iframe>"#)
+		expect(iframe(.srcDoc { p(.class(#"""#)) {} }) {}, #"<iframe srcdoc="<p class=&quot;&amp;quot;&quot;></p>"></iframe>"#)
+
+		// Raw HTML is only escaped as an attribute value.
+		expect(iframe(.srcDoc { Raw(#"<p class="x">Hi &amp; bye</p>"#) }) {}, #"<iframe srcdoc="<p class=&quot;x&quot;>Hi &amp;amp; bye</p>"></iframe>"#)
 	}
 
 	@Test func renderIframeSandbox() {
