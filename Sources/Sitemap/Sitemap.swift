@@ -7,9 +7,6 @@ import HTML
 public import Markup
 
 /// A list of pages for search engines, as defined by [sitemaps.org](https://www.sitemaps.org/protocol.html).
-///
-/// It is a complete XML document, including the declaration, e.g.
-/// `Sitemap([Sitemap.Page("https://example.com/en/")]).content.write()`.
 public struct Sitemap: Component {
 	public protocol Node: Markup.Node {}
 	public protocol Tag: TagDefinition {}
@@ -17,11 +14,6 @@ public struct Sitemap: Component {
 	@usableFromInline let pages: [Page]
 
 	/// Creates a sitemap with the given pages.
-	///
-	/// In debug builds, an assertion checks that there are at most 50,000 pages,
-	/// because search engines don't accept more in one sitemap.
-	///
-	/// - Parameter pages: The pages to list.
 	@inlinable public init(_ pages: [Page]) {
 		assert(pages.count <= 50_000, "A sitemap must not have more than 50000 pages: \(pages.count)")
 		self.pages = pages
