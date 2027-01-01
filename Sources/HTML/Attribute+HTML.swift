@@ -1005,10 +1005,9 @@ extension Attribute where Tag == HTML.A {
 
 extension Attribute where Tag == HTML.Area {
 
-	// TODO: add support for proper coords type
-	/// Specifies the coordinates of an area in an image map.
-	@inlinable public static func coords(_ value: consuming String) -> Self {
-		.init(name: "coords", value: value)
+	/// Specifies the coordinates of an area in an image map. They have to match its `shape`.
+	@inlinable public static func coords(_ value: consuming HTML.Coordinates) -> Self {
+		.init(name: "coords", value: value.value)
 	}
 
 	/// Specifies the relationship of the `<area>` element.
@@ -1142,10 +1141,11 @@ extension Attribute where Tag == HTML.Iframe {
 		.init(name: "sandbox", values: tokens, separator: " ")
 	}
 
-	// TODO: add support for html input
-	/// Specifies the HTML content of the page to show.
-	@inlinable public static func srcDoc(_ value: consuming String) -> Self {
-		.init(name: "srcdoc", value: value)
+	/// Specifies the content of the page to show, e.g. `.srcDoc { p { "Hello" } }`.
+	///
+	/// Use `Raw` for existing HTML, which isn't escaped. Never put user input into it.
+	@inlinable public static func srcDoc(@ContentBuilder _ build: () -> some HTML.Node) -> Self {
+		.init(name: "srcdoc", value: build().write())
 	}
 }
 

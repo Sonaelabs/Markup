@@ -80,11 +80,18 @@ struct LinkAttributeTests {
 
 	@Test func renderAreaAttributes() {
 		expect(area(.rel(.nofollow)), #"<area rel="nofollow">"#)
-		expect(area(.coords("0,0,82,126")), #"<area coords="0,0,82,126">"#)
 		expect(area(.shape(.default)), #"<area shape="default">"#)
 		expect(area(.shape(.rect)), #"<area shape="rect">"#)
 		expect(area(.shape(.circle)), #"<area shape="circle">"#)
 		expect(area(.shape(.poly)), #"<area shape="poly">"#)
+	}
+
+	@Test func renderAreaCoordinates() {
+		expect(area(.shape(.rect), .coords(.rect(left: 0, top: 0, right: 82, bottom: 126))), #"<area shape="rect" coords="0,0,82,126">"#)
+		expect(area(.shape(.circle), .coords(.circle(x: 90, y: 58, radius: 3))), #"<area shape="circle" coords="90,58,3">"#)
+		expect(area(.coords(.circle(x: -5, y: 0, radius: 0))), #"<area coords="-5,0,0">"#)
+		expect(area(.shape(.poly), .coords(.poly((0, 0), (40, 0), (20, 30)))), #"<area shape="poly" coords="0,0,40,0,20,30">"#)
+		expect(area(.coords(.poly([(x: 0, y: 0), (x: 40, y: 0), (x: 20, y: 30)]))), #"<area coords="0,0,40,0,20,30">"#)
 	}
 
 	@Test func renderLinkRelationship() {
