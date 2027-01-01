@@ -42,7 +42,7 @@ The `HTMX` target supports htmx 4 only. Left out on purpose:
 The `Sitemap` target writes a `sitemap.xml` from a list of addresses:
 
 ```swift
-Sitemap(addresses.map { Sitemap.Page($0) }).write()
+Sitemap(addresses.map { Sitemap.Page($0) }).content.write()
 ```
 
 There is no generic XML target on purpose: another XML format gets its own target.

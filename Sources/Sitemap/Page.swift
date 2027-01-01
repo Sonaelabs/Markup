@@ -8,17 +8,8 @@ public import Markup
 extension Sitemap {
 
 	/// A page in a sitemap.
-	public struct Page: Node {
+	public struct Page: Component, Sendable {
 
-		@usableFromInline enum Tag: TagDefinition {
-			@usableFromInline static var name: StaticString { "url" }
-		}
-
-		@usableFromInline enum Location: TagDefinition {
-			@usableFromInline static var name: StaticString { "loc" }
-		}
-
-		/// The full address of the page.
 		@usableFromInline let address: String
 
 		/// Creates a page with the given address.
@@ -28,15 +19,10 @@ extension Sitemap {
 			self.address = address
 		}
 
-		/// Renders the page using the given renderer.
-		///
-		/// - Parameter renderer: A renderer used for rendering.
-		@inlinable public consuming func render(using renderer: inout some Renderer) {
-			renderer.append(start: Tag.self, attributes: [], terminator: nil)
-			renderer.append(start: Location.self, attributes: [], terminator: nil)
-			renderer.append(text: address)
-			renderer.append(end: Location.self)
-			renderer.append(end: Tag.self)
+		@inlinable public var content: some Sitemap.Node {
+			url {
+				loc { address }
+			}
 		}
 	}
 }
