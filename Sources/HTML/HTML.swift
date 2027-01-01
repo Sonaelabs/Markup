@@ -41,6 +41,7 @@ extension HTML {
 	public enum Base: Tag { public static let name: StaticString = "base" }
 	public enum Link: Tag { public static let name: StaticString = "link" }
 	public enum Meta: Tag { public static let name: StaticString = "meta" }
+	public enum Style: Tag { public static let name: StaticString = "style" }
 	public enum Title: Tag { public static let name: StaticString = "title" }
 }
 
@@ -136,6 +137,7 @@ extension HTML {
 extension HTML {
 	public enum Embed: Tag { public static let name: StaticString = "embed" }
 	public enum Iframe: Tag { public static let name: StaticString = "iframe" }
+	public enum Math: Tag { public static let name: StaticString = "math" }
 	public enum Picture: Tag { public static let name: StaticString = "picture" }
 	public enum Object: Tag { public static let name: StaticString = "object" }
 	public enum Source: Tag { public static let name: StaticString = "source" }
@@ -189,6 +191,7 @@ extension HTML {
 	public enum Output: Tag { public static let name: StaticString = "output" }
 	public enum Progress: Tag { public static let name: StaticString = "progress" }
 	public enum Select: Tag { public static let name: StaticString = "select" }
+	public enum Selectedcontent: Tag { public static let name: StaticString = "selectedcontent" }
 	public enum Textarea: Tag { public static let name: StaticString = "textarea" }
 }
 

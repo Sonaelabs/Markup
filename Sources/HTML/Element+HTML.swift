@@ -15,6 +15,11 @@ public typealias base = HTML.VoidElement<HTML.Base>
 public typealias link = HTML.VoidElement<HTML.Link>
 public typealias meta = HTML.VoidElement<HTML.Meta>
 
+/// An element containing CSS, e.g. `style { Raw("nav > a { display: none }") }`.
+///
+/// Only accepts `Raw`, because escaping would break the CSS. Never put user input into it.
+public typealias style = HTML.Element<HTML.Style, Raw>
+
 public typealias title<Content: Markup.Node> = HTML.Element<HTML.Title, Content>
 
 // MARK: - Content Sectioning
@@ -100,6 +105,12 @@ public typealias video<Content: HTML.Node> = HTML.Element<HTML.Video, Content>
 
 public typealias embed = HTML.VoidElement<HTML.Embed>
 public typealias iframe<Content: HTML.Node> = HTML.Element<HTML.Iframe, Content>
+
+/// The container for MathML, e.g. `math { Raw("<mi>x</mi>") }`.
+///
+/// Only accepts `Raw`, which isn't escaped. Never put user input into it.
+public typealias math = HTML.Element<HTML.Math, Raw>
+
 public typealias picture<Content: HTML.Node> = HTML.Element<HTML.Picture, Content>
 public typealias object<Content: HTML.Node> = HTML.Element<HTML.Object, Content>
 public typealias source = HTML.VoidElement<HTML.Source>
@@ -145,6 +156,12 @@ public typealias option<Content: HTML.Node> = HTML.Element<HTML.Option, Content>
 public typealias output<Content: HTML.Node> = HTML.Element<HTML.Output, Content>
 public typealias progress<Content: HTML.Node> = HTML.Element<HTML.Progress, Content>
 public typealias select<Content: HTML.Node> = HTML.Element<HTML.Select, Content>
+
+/// Shows the chosen option inside the button of a customizable `select`.
+///
+/// Always empty, because the browser fills it with a copy of the option's content.
+public typealias selectedcontent = HTML.Element<HTML.Selectedcontent, Empty>
+
 public typealias textarea<Content: HTML.Node> = HTML.Element<HTML.Textarea, Content>
 
 // MARK: - Interactive Elements

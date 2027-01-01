@@ -51,4 +51,24 @@ struct ElementTests {
 		expect(script(.src("/app.js"), .defer), #"<script src="/app.js" defer></script>"#)
 		expect(script(.src("/app.js"), .async.when(false)), #"<script src="/app.js"></script>"#)
 	}
+
+	// MARK: - Style
+
+	@Test func renderStyleWithUnescapedContent() {
+		expect(style(.media("print")) { Raw("nav > a { display: none }") }, #"<style media="print">nav > a { display: none }</style>"#)
+		expect(head { style { Raw("a::before { content: \"&\" }") } }, #"<head><style>a::before { content: "&" }</style></head>"#)
+	}
+
+	// MARK: - Math
+
+	@Test func renderMathWithRawContent() {
+		expect(p { math { Raw("<mi>x</mi><mo>=</mo><mn>1</mn>") } }, "<p><math><mi>x</mi><mo>=</mo><mn>1</mn></math></p>")
+	}
+
+	// MARK: - Selected Content
+
+	@Test func renderSelectedContentInsideSelect() {
+		expect(select { button { selectedcontent() }; option { "A" } }, "<select><button><selectedcontent></selectedcontent></button><option>A</option></select>")
+		expect(selectedcontent(.class("a")), #"<selectedcontent class="a"></selectedcontent>"#)
+	}
 }

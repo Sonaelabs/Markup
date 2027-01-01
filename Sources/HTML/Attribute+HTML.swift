@@ -589,6 +589,7 @@ extension HTML.Area: HTML.Trait.Media {}
 extension HTML.Link: HTML.Trait.Media {}
 extension HTML.Meta: HTML.Trait.Media {}
 extension HTML.Source: HTML.Trait.Media {}
+extension HTML.Style: HTML.Trait.Media {}
 
 extension Attribute where Tag: HTML.Trait.Media {
 
