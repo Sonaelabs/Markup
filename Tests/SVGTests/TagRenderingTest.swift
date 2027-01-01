@@ -78,6 +78,7 @@ struct TagRenderingTests {
 
 		#expect(clipPath {}.write() == "<clipPath />")
 		#expect(filter {}.write() == "<filter />")
+		#expect(foreignObject {}.write() == "<foreignObject />")
 		#expect(view {}.write() == "<view />")
 	}
 }

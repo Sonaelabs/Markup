@@ -93,4 +93,8 @@ public typealias tspan<Content: SVG.Node> = SVG.Element<SVG.Tspan, Content>
 
 public typealias clipPath<Content: SVG.Node> = SVG.Element<SVG.ClipPath, Content>
 public typealias filter<Content: SVG.Node> = SVG.Element<SVG.Filter, Content>
+
+/// An element containing HTML, e.g. text that wraps.
+public typealias foreignObject<Content: HTML.Node> = SVG.ForeignElement<Content>
+
 public typealias view<Content: SVG.Node> = SVG.Element<SVG.View, Content>

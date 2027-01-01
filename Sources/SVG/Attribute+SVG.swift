@@ -108,6 +108,7 @@ extension SVG: SVG.Trait.Effect {}
 extension SVG.A: SVG.Trait.Effect {}
 extension SVG.Circle: SVG.Trait.Effect {}
 extension SVG.Ellipse: SVG.Trait.Effect {}
+extension SVG.ForeignObject: SVG.Trait.Effect {}
 extension SVG.G: SVG.Trait.Effect {}
 extension SVG.Image: SVG.Trait.Effect {}
 extension SVG.Line: SVG.Trait.Effect {}
@@ -308,6 +309,7 @@ extension SVG: SVG.Trait.Opacity {}
 extension SVG.A: SVG.Trait.Opacity {}
 extension SVG.Circle: SVG.Trait.Opacity {}
 extension SVG.Ellipse: SVG.Trait.Opacity {}
+extension SVG.ForeignObject: SVG.Trait.Opacity {}
 extension SVG.G: SVG.Trait.Opacity {}
 extension SVG.Image: SVG.Trait.Opacity {}
 extension SVG.Line: SVG.Trait.Opacity {}
@@ -335,6 +337,7 @@ extension Attribute where Tag: SVG.Trait.Opacity {
 
 extension SVG: SVG.Trait.Origin {}
 extension SVG.Filter: SVG.Trait.Origin {}
+extension SVG.ForeignObject: SVG.Trait.Origin {}
 extension SVG.Image: SVG.Trait.Origin {}
 extension SVG.Mask: SVG.Trait.Origin {}
 extension SVG.Pattern: SVG.Trait.Origin {}
@@ -416,6 +419,7 @@ extension Attribute where Tag: SVG.Trait.Radius {
 
 extension SVG: SVG.Trait.Size {}
 extension SVG.Filter: SVG.Trait.Size {}
+extension SVG.ForeignObject: SVG.Trait.Size {}
 extension SVG.Image: SVG.Trait.Size {}
 extension SVG.Mask: SVG.Trait.Size {}
 extension SVG.Pattern: SVG.Trait.Size {}
@@ -524,6 +528,7 @@ extension SVG.Circle: SVG.Trait.Transform {}
 extension SVG.ClipPath: SVG.Trait.Transform {}
 extension SVG.Defs: SVG.Trait.Transform {}
 extension SVG.Ellipse: SVG.Trait.Transform {}
+extension SVG.ForeignObject: SVG.Trait.Transform {}
 extension SVG.G: SVG.Trait.Transform {}
 extension SVG.Image: SVG.Trait.Transform {}
 extension SVG.Line: SVG.Trait.Transform {}
