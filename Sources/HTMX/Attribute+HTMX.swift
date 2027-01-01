@@ -191,6 +191,21 @@ extension Attribute.hx {
 		let value = options.isEmpty ? "true" : options.joined(separator: " ")
 		return .init(name: "hx-boost", value: value)
 	}
+
+	/// Creates an `hx-preload` attribute.
+	@inlinable public static var preload: Attribute<Tag> {
+		.init(name: "hx-preload")
+	}
+
+	/// Creates an `hx-preload` attribute.
+	@inlinable public static func preload(_ triggers: HTMX.Trigger...) -> Attribute<Tag> {
+		.init(name: "hx-preload", values: triggers, separator: ", ")
+	}
+
+	/// Creates an `hx-pending` attribute.
+	@inlinable public static func pending(_ selector: consuming String) -> Attribute<Tag> {
+		.init(name: "hx-pending", value: selector)
+	}
 }
 
 // MARK: - Misc
