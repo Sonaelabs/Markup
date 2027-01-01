@@ -272,5 +272,12 @@ extension Attribute.hx {
 		.init(name: "hx-method", value: method)
 	}
 
-	// TODO: hx-config
+	/// Creates an `hx-config` attribute, which changes the request settings of a single element.
+	///
+	/// There is no option for `mode`, because htmx always resets it to `htmx.config.mode` for security reasons.
+	///
+	/// - Parameter options: The settings to change.
+	@inlinable public static func config(_ options: HTMX.ConfigOption...) -> Attribute<Tag> {
+		.init(name: "hx-config", values: options, separator: " ")
+	}
 }

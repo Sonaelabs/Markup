@@ -532,6 +532,44 @@ struct HTMXTests {
 		let html = form(.hx.action("/search"), .hx.method(.query)) {}
 		#expect(html.write() == #"<form hx-action="/search" hx-method="query"></form>"#)
 	}
+
+	@Test func `hx-config`() {
+		expect(.hx.config(.timeout(.seconds(30))),         "hx-config", "timeout:30s")
+		expect(.hx.config(.timeout(.milliseconds(1500))),  "hx-config", "timeout:1500ms")
+		expect(.hx.config(.timeout(.zero)),                "hx-config", "timeout:0s")
+
+		expect(.hx.config(.credentials(.omit)),            "hx-config", "credentials:omit")
+		expect(.hx.config(.credentials(.sameOrigin)),      "hx-config", "credentials:same-origin")
+		expect(.hx.config(.credentials(.include)),         "hx-config", "credentials:include")
+
+		expect(.hx.config(.cache(.default)),               "hx-config", "cache:default")
+		expect(.hx.config(.cache(.noStore)),               "hx-config", "cache:no-store")
+		expect(.hx.config(.cache(.reload)),                "hx-config", "cache:reload")
+		expect(.hx.config(.cache(.noCache)),               "hx-config", "cache:no-cache")
+		expect(.hx.config(.cache(.forceCache)),            "hx-config", "cache:force-cache")
+		expect(.hx.config(.cache(.onlyIfCached)),          "hx-config", "cache:only-if-cached")
+
+		expect(.hx.config(.redirect(.follow)),             "hx-config", "redirect:follow")
+		expect(.hx.config(.redirect(.error)),              "hx-config", "redirect:error")
+		expect(.hx.config(.redirect(.manual)),             "hx-config", "redirect:manual")
+
+		expect(.hx.config(.referrer("/reports")),          "hx-config", "referrer:/reports")
+		expect(.hx.config(.referrer("/reports?ids=1,2")),  "hx-config", "referrer:'/reports?ids=1,2'")
+		expect(.hx.config(.referrer("")),                  "hx-config", "referrer:''")
+
+		expect(.hx.config(.integrity("sha384-a/b+c=")),            "hx-config", "integrity:sha384-a/b+c=")
+		expect(.hx.config(.integrity("sha256-abc= sha384-def=")),  "hx-config", "integrity:'sha256-abc= sha384-def='")
+
+		expect(.hx.config(.validate(true)),                "hx-config", "validate:true")
+		expect(.hx.config(.validate(false)),               "hx-config", "validate:false")
+	}
+
+	@Test func `hx-config with several options`() {
+		expect(.hx.config(.validate(true), .referrer(""), .cache(.reload), .timeout(.seconds(5))), "hx-config", "validate:true referrer:'' cache:reload timeout:5s")
+
+		let html = button(.hx.get("/report"), .hx.config(.timeout(.seconds(30)), .cache(.noStore))) { "Create" }
+		#expect(html.write() == #"<button hx-get="/report" hx-config="timeout:30s cache:no-store">Create</button>"#)
+	}
 }
 
 // MARK: - Server Sent Events
