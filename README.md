@@ -37,6 +37,16 @@ The `HTMX` target supports htmx 4 only. Left out on purpose:
 - `:inherited` and `:append`: every element states its own attributes.
 - `hx-on`, `js:` values and trigger filters such as `click[ctrlKey]`: no inline JavaScript.
 
+## Sitemap
+
+The `Sitemap` target writes a `sitemap.xml` from a list of addresses:
+
+```swift
+Sitemap(addresses.map { Sitemap.Page($0) }).content.write()
+```
+
+There is no generic XML target on purpose: another XML format gets its own target.
+
 ## Acknowledgements
 
 The design of this package is heavily inspired by [Elementary](https://github.com/sliemeobn/elementary) by Simon Leeb. Markup exists only because I wanted to explore some ideas of my own and needed specific things for my projects — not because Elementary was lacking.
