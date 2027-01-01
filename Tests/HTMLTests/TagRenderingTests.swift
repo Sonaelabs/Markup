@@ -16,6 +16,7 @@ struct TagRenderingTests {
 		#expect(base().write() == "<base>")
 		#expect(link().write() == "<link>")
 		#expect(meta().write() == "<meta>")
+		#expect(style { Raw("") }.write() == "<style></style>")
 		#expect(title {}.write() == "<title></title>")
 
 		#expect(address {}.write() == "<address></address>")
@@ -91,6 +92,7 @@ struct TagRenderingTests {
 
 		#expect(embed().write() == "<embed>")
 		#expect(iframe {}.write() == "<iframe></iframe>")
+		#expect(math { Raw("") }.write() == "<math></math>")
 		#expect(picture {}.write() == "<picture></picture>")
 		#expect(object {}.write() == "<object></object>")
 		#expect(source().write() == "<source>")
@@ -128,6 +130,7 @@ struct TagRenderingTests {
 		#expect(output {}.write() == "<output></output>")
 		#expect(progress {}.write() == "<progress></progress>")
 		#expect(select {}.write() == "<select></select>")
+		#expect(selectedcontent().write() == "<selectedcontent></selectedcontent>")
 		#expect(textarea {}.write() == "<textarea></textarea>")
 
 		#expect(details {}.write() == "<details></details>")
