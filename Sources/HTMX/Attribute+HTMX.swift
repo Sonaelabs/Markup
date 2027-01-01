@@ -191,6 +191,37 @@ extension Attribute.hx {
 		let value = options.isEmpty ? "true" : options.joined(separator: " ")
 		return .init(name: "hx-boost", value: value)
 	}
+
+	/// Creates an `hx-preload` attribute, which starts the `GET` request on `mousedown` or `touchstart`.
+	///
+	/// Without triggers, the element needs `hx-get` or has to be a boosted link.
+	///
+	/// Needs the htmx extension `hx-preload.js`.
+	@inlinable public static var preload: Attribute<Tag> {
+		.init(name: "hx-preload")
+	}
+
+	/// Creates an `hx-preload` attribute, which starts the `GET` request on the events of the triggers.
+	///
+	/// Only the event name and `timeout` of a trigger are used, and `timeout` applies to all triggers.
+	/// `load`, `revealed`, `intersect` and `every` don't work here, because htmx only handles them for `hx-trigger`.
+	///
+	/// Needs the htmx extension `hx-preload.js`.
+	///
+	/// - Parameter triggers: The events that start the request.
+	@inlinable public static func preload(_ triggers: HTMX.Trigger...) -> Attribute<Tag> {
+		.init(name: "hx-preload", values: triggers, separator: ", ")
+	}
+
+	/// Creates an `hx-pending` attribute, which shows placeholder content while a request is running.
+	///
+	/// Needs the htmx extension `hx-pending.js`.
+	///
+	/// - Parameter selector: A CSS selector for the element, e.g. a `template`, whose content is shown.
+	///   Extended selectors such as `closest` and `find` aren't supported.
+	@inlinable public static func pending(_ selector: consuming String) -> Attribute<Tag> {
+		.init(name: "hx-pending", value: selector)
+	}
 }
 
 // MARK: - Misc

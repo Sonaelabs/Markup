@@ -402,6 +402,30 @@ struct HTMXTests {
 		#expect(html.write() == ##"<a href="/rooms" hx-boost="swap:outerSync target:#main select:#main">Rooms</a>"##)
 	}
 
+	@Test func `hx-preload`() {
+		expect(.hx.preload, "hx-preload", .empty)
+
+		expect(.hx.preload(.mouseOver),              "hx-preload", "mouseover")
+		expect(.hx.preload(.mouseOver, .touchStart), "hx-preload", "mouseover, touchstart")
+
+		expect(.hx.preload(.mouseOver.timeout(.seconds(10))),              "hx-preload", "mouseover timeout:10s")
+		expect(.hx.preload(.mouseOver.timeout(.milliseconds(1500))),       "hx-preload", "mouseover timeout:1500ms")
+		expect(.hx.preload(.mouseOver, .touchStart.timeout(.seconds(10))), "hx-preload", "mouseover, touchstart timeout:10s")
+
+		let bookings = a(.hx.get("/bookings"), .hx.preload) { "Bookings" }
+		#expect(bookings.write() == #"<a hx-get="/bookings" hx-preload>Bookings</a>"#)
+
+		let reports = a(.hx.get("/reports"), .hx.preload(.mouseOver.timeout(.seconds(10)))) { "Reports" }
+		#expect(reports.write() == #"<a hx-get="/reports" hx-preload="mouseover timeout:10s">Reports</a>"#)
+	}
+
+	@Test func `hx-pending`() {
+		expect(.hx.pending("#skeleton"), "hx-pending", "#skeleton")
+
+		let html = button(.hx.get("/list"), .hx.pending("#skeleton")) { "Load" }
+		#expect(html.write() == ##"<button hx-get="/list" hx-pending="#skeleton">Load</button>"##)
+	}
+
 	@Test func `hx-indicator`() {
 		expect(.hx.indicator(.closest(".foo")),         "hx-indicator", "closest .foo")
 		expect(.hx.indicator(.closest(".foo"), "#ind"), "hx-indicator", "closest .foo, #ind")
