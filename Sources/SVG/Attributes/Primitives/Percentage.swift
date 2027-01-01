@@ -35,3 +35,11 @@ public postfix func %<T: SVG.PercentRepresentable>(value: Double) -> T {
 public postfix func %<T: SVG.PercentRepresentable>(value: Int) -> T {
 	.init(rawValue: "\(value)%")
 }
+
+// MARK: -
+
+/// Negates a percentage, e.g. `-20%`. Swift applies `%` before `-`.
+public prefix func -<T: SVG.PercentRepresentable>(value: T) -> T {
+	let negated = value.rawValue.hasPrefix("-") ? String(value.rawValue.dropFirst()) : "-" + value.rawValue
+	return .init(rawValue: negated)
+}
