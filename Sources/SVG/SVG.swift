@@ -145,5 +145,6 @@ extension SVG {
 extension SVG {
 	public enum ClipPath: Tag { public static let name: StaticString = "clipPath" }
 	public enum Filter: Tag { public static let name: StaticString = "filter" }
+	public enum ForeignObject: Tag { public static let name: StaticString = "foreignObject" }
 	public enum View: Tag { public static let name: StaticString = "view" }
 }
