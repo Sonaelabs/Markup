@@ -3,6 +3,8 @@
 // Released under the MIT License.
 //
 
+public import HTML
+
 extension HTMX {
 
 	/// A type representing a request setting that an `hx-config` attribute changes for a single element.
