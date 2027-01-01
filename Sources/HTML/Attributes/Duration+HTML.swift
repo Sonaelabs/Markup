@@ -5,8 +5,8 @@
 
 extension Duration {
 
-	/// Formats duration as a CSS `<time>` value.
-	@usableFromInline var cssTime: String {
+	/// Formats duration as a CSS `<time>` value, which SVG animations also accept.
+	@usableFromInline package var cssTime: String {
 		let (seconds, attoseconds) = components
 
 		return if attoseconds == 0 {

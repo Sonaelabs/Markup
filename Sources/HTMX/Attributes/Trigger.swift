@@ -3,6 +3,8 @@
 // Released under the MIT License.
 //
 
+public import HTML
+
 extension HTMX {
 
 	/// A type representing an event trigger.
