@@ -13,6 +13,7 @@ let package = Package(
 		.library(name: "HTML", targets: ["HTML"]),
 		.library(name: "HTMX", targets: ["HTMX"]),
 		.library(name: "OpenGraph", targets: ["OpenGraph"]),
+		.library(name: "Sitemap", targets: ["Sitemap"]),
 		.library(name: "SVG", targets: ["SVG"]),
 	],
 
@@ -28,6 +29,11 @@ let package = Package(
 		]),
 
 		.target(name: "OpenGraph", dependencies: [
+			.target(name: "HTML"),
+		]),
+
+		.target(name: "Sitemap", dependencies: [
+			.target(name: "Markup"),
 			.target(name: "HTML"),
 		]),
 
@@ -55,6 +61,10 @@ let package = Package(
 		.testTarget(name: "OpenGraphTests", dependencies: [
 			.byName(name: "HTML"),
 			.byName(name: "OpenGraph"),
+		]),
+
+		.testTarget(name: "SitemapTests", dependencies: [
+			.byName(name: "Sitemap"),
 		]),
 
 		.testTarget(name: "SVGTests", dependencies: [
